@@ -1,0 +1,290 @@
+{
+ "contracts": 306,
+ "cleaning": {
+  "seconds": 0.3,
+  "chars_removed_share": 0.0467,
+  "rules_applied": {
+   "source_footer": 2109,
+   "page_number": 676,
+   "spaces": 101759,
+   "blank_lines": 6772
+  },
+  "gold_spans": 8392,
+  "gold_spans_changed_beyond_whitespace": 10,
+  "changed_spans_min_jaccard": 0.0,
+  "changed_spans_below_0_5": 2
+ },
+ "page_mapping": {
+  "pages_with_text": 5821,
+  "pages_located": 5821,
+  "located_share": 1.0,
+  "docs_in_reading_order": 306
+ },
+ "structure": {
+  "docs_with_3plus_sections": 269,
+  "sections_per_doc_median": 17
+ },
+ "tokens": {
+  "median": 6904,
+  "p90": 25058,
+  "max": 60376,
+  "docs_over": {
+   "1000": 288,
+   "2000": 265,
+   "4000": 206,
+   "8000": 137
+  }
+ },
+ "chunking": [
+  {
+   "strategy": "full",
+   "size": 0,
+   "overlap": 0,
+   "chunks_per_doc": 1.0,
+   "text_tokens_vs_full": 1.0,
+   "spans_cut": 0,
+   "spans_cut_share": 0.0,
+   "spans_longer_than_chunk": 0
+  },
+  {
+   "strategy": "fixed",
+   "size": 1000,
+   "overlap": 0,
+   "chunks_per_doc": 11.38,
+   "text_tokens_vs_full": 1.0,
+   "spans_cut": 411,
+   "spans_cut_share": 0.049,
+   "spans_longer_than_chunk": 0
+  },
+  {
+   "strategy": "fixed",
+   "size": 1000,
+   "overlap": 100,
+   "chunks_per_doc": 12.44,
+   "text_tokens_vs_full": 1.105,
+   "spans_cut": 52,
+   "spans_cut_share": 0.0062,
+   "spans_longer_than_chunk": 0
+  },
+  {
+   "strategy": "fixed",
+   "size": 2000,
+   "overlap": 0,
+   "chunks_per_doc": 5.92,
+   "text_tokens_vs_full": 1.0,
+   "spans_cut": 202,
+   "spans_cut_share": 0.0241,
+   "spans_longer_than_chunk": 0
+  },
+  {
+   "strategy": "fixed",
+   "size": 2000,
+   "overlap": 200,
+   "chunks_per_doc": 6.44,
+   "text_tokens_vs_full": 1.1,
+   "spans_cut": 6,
+   "spans_cut_share": 0.0007,
+   "spans_longer_than_chunk": 0
+  },
+  {
+   "strategy": "fixed",
+   "size": 4000,
+   "overlap": 0,
+   "chunks_per_doc": 3.2,
+   "text_tokens_vs_full": 1.0,
+   "spans_cut": 99,
+   "spans_cut_share": 0.0118,
+   "spans_longer_than_chunk": 0
+  },
+  {
+   "strategy": "fixed",
+   "size": 4000,
+   "overlap": 400,
+   "chunks_per_doc": 3.42,
+   "text_tokens_vs_full": 1.089,
+   "spans_cut": 0,
+   "spans_cut_share": 0.0,
+   "spans_longer_than_chunk": 0
+  },
+  {
+   "strategy": "fixed",
+   "size": 8000,
+   "overlap": 0,
+   "chunks_per_doc": 1.9,
+   "text_tokens_vs_full": 1.0,
+   "spans_cut": 46,
+   "spans_cut_share": 0.0055,
+   "spans_longer_than_chunk": 0
+  },
+  {
+   "strategy": "fixed",
+   "size": 8000,
+   "overlap": 800,
+   "chunks_per_doc": 1.97,
+   "text_tokens_vs_full": 1.071,
+   "spans_cut": 0,
+   "spans_cut_share": 0.0,
+   "spans_longer_than_chunk": 0
+  },
+  {
+   "strategy": "paragraph",
+   "size": 1000,
+   "overlap": 0,
+   "chunks_per_doc": 13.31,
+   "text_tokens_vs_full": 1.0,
+   "spans_cut": 52,
+   "spans_cut_share": 0.0062,
+   "spans_longer_than_chunk": 0
+  },
+  {
+   "strategy": "paragraph",
+   "size": 1000,
+   "overlap": 100,
+   "chunks_per_doc": 13.79,
+   "text_tokens_vs_full": 1.037,
+   "spans_cut": 34,
+   "spans_cut_share": 0.0041,
+   "spans_longer_than_chunk": 0
+  },
+  {
+   "strategy": "paragraph",
+   "size": 2000,
+   "overlap": 0,
+   "chunks_per_doc": 6.35,
+   "text_tokens_vs_full": 1.0,
+   "spans_cut": 25,
+   "spans_cut_share": 0.003,
+   "spans_longer_than_chunk": 0
+  },
+  {
+   "strategy": "paragraph",
+   "size": 2000,
+   "overlap": 200,
+   "chunks_per_doc": 6.6,
+   "text_tokens_vs_full": 1.047,
+   "spans_cut": 11,
+   "spans_cut_share": 0.0013,
+   "spans_longer_than_chunk": 0
+  },
+  {
+   "strategy": "paragraph",
+   "size": 4000,
+   "overlap": 0,
+   "chunks_per_doc": 3.28,
+   "text_tokens_vs_full": 1.0,
+   "spans_cut": 5,
+   "spans_cut_share": 0.0006,
+   "spans_longer_than_chunk": 0
+  },
+  {
+   "strategy": "paragraph",
+   "size": 4000,
+   "overlap": 400,
+   "chunks_per_doc": 3.42,
+   "text_tokens_vs_full": 1.053,
+   "spans_cut": 1,
+   "spans_cut_share": 0.0001,
+   "spans_longer_than_chunk": 0
+  },
+  {
+   "strategy": "paragraph",
+   "size": 8000,
+   "overlap": 0,
+   "chunks_per_doc": 1.92,
+   "text_tokens_vs_full": 1.0,
+   "spans_cut": 3,
+   "spans_cut_share": 0.0004,
+   "spans_longer_than_chunk": 0
+  },
+  {
+   "strategy": "paragraph",
+   "size": 8000,
+   "overlap": 800,
+   "chunks_per_doc": 1.97,
+   "text_tokens_vs_full": 1.059,
+   "spans_cut": 0,
+   "spans_cut_share": 0.0,
+   "spans_longer_than_chunk": 0
+  },
+  {
+   "strategy": "section",
+   "size": 1000,
+   "overlap": 0,
+   "chunks_per_doc": 13.8,
+   "text_tokens_vs_full": 1.0,
+   "spans_cut": 39,
+   "spans_cut_share": 0.0046,
+   "spans_longer_than_chunk": 0
+  },
+  {
+   "strategy": "section",
+   "size": 1000,
+   "overlap": 100,
+   "chunks_per_doc": 14.22,
+   "text_tokens_vs_full": 1.026,
+   "spans_cut": 32,
+   "spans_cut_share": 0.0038,
+   "spans_longer_than_chunk": 0
+  },
+  {
+   "strategy": "section",
+   "size": 2000,
+   "overlap": 0,
+   "chunks_per_doc": 6.68,
+   "text_tokens_vs_full": 1.0,
+   "spans_cut": 15,
+   "spans_cut_share": 0.0018,
+   "spans_longer_than_chunk": 0
+  },
+  {
+   "strategy": "section",
+   "size": 2000,
+   "overlap": 200,
+   "chunks_per_doc": 6.86,
+   "text_tokens_vs_full": 1.032,
+   "spans_cut": 14,
+   "spans_cut_share": 0.0017,
+   "spans_longer_than_chunk": 0
+  },
+  {
+   "strategy": "section",
+   "size": 4000,
+   "overlap": 0,
+   "chunks_per_doc": 3.42,
+   "text_tokens_vs_full": 1.0,
+   "spans_cut": 0,
+   "spans_cut_share": 0.0,
+   "spans_longer_than_chunk": 0
+  },
+  {
+   "strategy": "section",
+   "size": 4000,
+   "overlap": 400,
+   "chunks_per_doc": 3.51,
+   "text_tokens_vs_full": 1.037,
+   "spans_cut": 0,
+   "spans_cut_share": 0.0,
+   "spans_longer_than_chunk": 0
+  },
+  {
+   "strategy": "section",
+   "size": 8000,
+   "overlap": 0,
+   "chunks_per_doc": 1.97,
+   "text_tokens_vs_full": 1.0,
+   "spans_cut": 2,
+   "spans_cut_share": 0.0002,
+   "spans_longer_than_chunk": 0
+  },
+  {
+   "strategy": "section",
+   "size": 8000,
+   "overlap": 800,
+   "chunks_per_doc": 2.05,
+   "text_tokens_vs_full": 1.044,
+   "spans_cut": 0,
+   "spans_cut_share": 0.0,
+   "spans_longer_than_chunk": 0
+  }
+ ]
+}

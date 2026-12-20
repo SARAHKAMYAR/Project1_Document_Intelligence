@@ -1,0 +1,39 @@
+# Runs the unit and pipeline tests on every push / pull request.
+# No API key and no CUAD download needed: the LLM is replaced by a fake in tests, and tests that need
+# the raw CUAD files skip themselves.
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python: ["3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -r requirements.txt pyflakes
+      - run: python -m pyflakes src scripts tests
+      - run: python -m pytest -q
+      - name: CLI smoke test (no network)
+        run: PYTHONPATH=src python -m docintel --help
+
+  docker:
+    # Build verification: the image builds, starts, answers /health, rejects a request without a key.
+    # No model key is given, so no model call is made.
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t docintel:ci .
+      - run: docker run -d --name api -p 8000:8000 -e DOCINTEL_API_KEYS=ci-key docintel:ci
+      - run: |
+          for i in $(seq 1 20); do curl -sf localhost:8000/health && break; sleep 1; done
+          curl -sf localhost:8000/health | grep -q '"status":"ok"'
+          test "$(curl -s -o /dev/null -w '%{http_code}' -F file=@schema/field_registry.json localhost:8000/v1/extract)" = 401
+      - if: always()
+        run: docker logs api

@@ -1,0 +1,327 @@
+{
+ "split": "validation",
+ "contracts": 102,
+ "config": "default (frozen in Step 9)",
+ "span_errors": {
+  "fn: boundary: quote too long": 218,
+  "fn: boundary: quote too short": 183,
+  "fp: boundary (overlaps gold, Jaccard < 0.5)": 178,
+  "fp: false_alarm (no gold clause)": 99,
+  "fn: boundary: quote too short (all its words are in gold)": 69,
+  "fn: boundary: quote too long (contains all gold words)": 64,
+  "fn: missed_clause (model: not_found)": 49,
+  "fn: missed_span (other text of the field found)": 48,
+  "fn: missed_clause (model: not_processed)": 15,
+  "fp: extra_quote (no overlap with gold)": 7
+ },
+ "span_errors_by_field": {
+  "cap_on_liability": {
+   "fn: boundary: quote too long": 53,
+   "fn: boundary: quote too short": 29,
+   "fp: boundary (overlaps gold, Jaccard < 0.5)": 8,
+   "fn: missed_clause (model: not_processed)": 7,
+   "fn: boundary: quote too long (contains all gold words)": 5,
+   "fn: missed_clause (model: not_found)": 4,
+   "fn: boundary: quote too short (all its words are in gold)": 2,
+   "fp: false_alarm (no gold clause)": 2
+  },
+  "license_grant": {
+   "fn: boundary: quote too short": 58,
+   "fn: boundary: quote too long": 22,
+   "fn: boundary: quote too short (all its words are in gold)": 8,
+   "fp: boundary (overlaps gold, Jaccard < 0.5)": 8,
+   "fp: false_alarm (no gold clause)": 6,
+   "fn: boundary: quote too long (contains all gold words)": 1,
+   "fn: missed_span (other text of the field found)": 1
+  },
+  "audit_rights": {
+   "fn: boundary: quote too long": 61,
+   "fn: boundary: quote too short": 29,
+   "fp: false_alarm (no gold clause)": 5,
+   "fp: boundary (overlaps gold, Jaccard < 0.5)": 3,
+   "fn: missed_clause (model: not_found)": 2,
+   "fn: boundary: quote too long (contains all gold words)": 1,
+   "fn: boundary: quote too short (all its words are in gold)": 1
+  },
+  "parties": {
+   "fn: missed_span (other text of the field found)": 30,
+   "fp: boundary (overlaps gold, Jaccard < 0.5)": 29,
+   "fn: boundary: quote too long": 17,
+   "fn: boundary: quote too short (all its words are in gold)": 10,
+   "fn: boundary: quote too long (contains all gold words)": 7,
+   "fn: boundary: quote too short": 5,
+   "fp: extra_quote (no overlap with gold)": 3
+  },
+  "effective_date": {
+   "fp: boundary (overlaps gold, Jaccard < 0.5)": 25,
+   "fn: boundary: quote too long (contains all gold words)": 18,
+   "fn: missed_span (other text of the field found)": 13,
+   "fp: false_alarm (no gold clause)": 13,
+   "fn: boundary: quote too short (all its words are in gold)": 3,
+   "fp: extra_quote (no overlap with gold)": 3,
+   "fn: boundary: quote too long": 3,
+   "fn: boundary: quote too short": 2,
+   "fn: missed_clause (model: not_found)": 2
+  },
+  "exclusivity": {
+   "fp: false_alarm (no gold clause)": 35,
+   "fn: boundary: quote too short": 18,
+   "fn: boundary: quote too long": 14,
+   "fp: boundary (overlaps gold, Jaccard < 0.5)": 10,
+   "fn: missed_clause (model: not_found)": 2,
+   "fn: boundary: quote too short (all its words are in gold)": 2
+  },
+  "anti_assignment": {
+   "fn: boundary: quote too long": 25,
+   "fn: boundary: quote too short": 10,
+   "fp: boundary (overlaps gold, Jaccard < 0.5)": 10,
+   "fn: boundary: quote too long (contains all gold words)": 5,
+   "fn: missed_clause (model: not_found)": 5,
+   "fn: missed_clause (model: not_processed)": 5,
+   "fp: false_alarm (no gold clause)": 3,
+   "fn: missed_span (other text of the field found)": 1
+  },
+  "agreement_date": {
+   "fp: boundary (overlaps gold, Jaccard < 0.5)": 28,
+   "fn: boundary: quote too long (contains all gold words)": 17,
+   "fn: boundary: quote too short": 6,
+   "fn: missed_clause (model: not_found)": 6,
+   "fn: boundary: quote too long": 2,
+   "fp: false_alarm (no gold clause)": 2,
+   "fn: missed_span (other text of the field found)": 1,
+   "fn: boundary: quote too short (all its words are in gold)": 1
+  },
+  "expiration_date": {
+   "fp: boundary (overlaps gold, Jaccard < 0.5)": 20,
+   "fn: boundary: quote too short (all its words are in gold)": 16,
+   "fp: false_alarm (no gold clause)": 10,
+   "fn: boundary: quote too short": 7,
+   "fn: missed_clause (model: not_found)": 4,
+   "fn: boundary: quote too long (contains all gold words)": 2,
+   "fn: boundary: quote too long": 1,
+   "fn: missed_clause (model: not_processed)": 1
+  },
+  "warranty_duration": {
+   "fn: boundary: quote too long": 17,
+   "fn: missed_clause (model: not_found)": 15,
+   "fn: boundary: quote too short": 7,
+   "fp: false_alarm (no gold clause)": 3,
+   "fp: boundary (overlaps gold, Jaccard < 0.5)": 2,
+   "fn: boundary: quote too short (all its words are in gold)": 1,
+   "fn: missed_span (other text of the field found)": 1,
+   "fp: extra_quote (no overlap with gold)": 1,
+   "fn: boundary: quote too long (contains all gold words)": 1
+  },
+  "renewal_term": {
+   "fn: boundary: quote too short (all its words are in gold)": 12,
+   "fp: boundary (overlaps gold, Jaccard < 0.5)": 11,
+   "fp: false_alarm (no gold clause)": 5,
+   "fn: boundary: quote too short": 3,
+   "fn: missed_clause (model: not_processed)": 2,
+   "fn: missed_clause (model: not_found)": 1
+  },
+  "termination_for_convenience": {
+   "fp: false_alarm (no gold clause)": 8,
+   "fp: boundary (overlaps gold, Jaccard < 0.5)": 5,
+   "fn: boundary: quote too short": 5,
+   "fn: missed_clause (model: not_found)": 4,
+   "fn: boundary: quote too short (all its words are in gold)": 2,
+   "fn: boundary: quote too long": 2
+  },
+  "governing_law": {
+   "fp: boundary (overlaps gold, Jaccard < 0.5)": 8,
+   "fn: boundary: quote too short (all its words are in gold)": 7,
+   "fn: boundary: quote too short": 3,
+   "fn: missed_clause (model: not_found)": 2,
+   "fp: false_alarm (no gold clause)": 1,
+   "fn: boundary: quote too long (contains all gold words)": 1
+  },
+  "notice_to_terminate_renewal": {
+   "fp: false_alarm (no gold clause)": 6,
+   "fn: boundary: quote too short (all its words are in gold)": 4,
+   "fp: boundary (overlaps gold, Jaccard < 0.5)": 4,
+   "fn: missed_clause (model: not_found)": 1,
+   "fn: boundary: quote too short": 1
+  },
+  "document_name": {
+   "fp: boundary (overlaps gold, Jaccard < 0.5)": 7,
+   "fn: boundary: quote too long (contains all gold words)": 6,
+   "fn: missed_span (other text of the field found)": 1,
+   "fn: boundary: quote too long": 1,
+   "fn: missed_clause (model: not_found)": 1
+  }
+ },
+ "value_errors": {
+  "fp: extra item: name variant of a gold item": 38,
+  "fn: missed item": 37,
+  "fp: value but gold says absent": 21,
+  "fp: extra item: not in gold": 21,
+  "fp: wrong text": 13,
+  "fn: wrong text": 13,
+  "fn: missed (model: not_found)": 12,
+  "fn: missed: verifier removed a value": 11,
+  "fn: missed (model: ambiguous)": 9,
+  "fp: wrong date: month+day": 4,
+  "fn: wrong date: month+day": 4,
+  "fp: wrong date: day": 3,
+  "fn: wrong date: day": 3,
+  "fn: missed (model: not_processed)": 2,
+  "fp: wrong expiration: kind": 2,
+  "fn: wrong expiration: kind": 2,
+  "fp: wrong expiration: date": 2,
+  "fn: wrong expiration: date": 2,
+  "fn: missed field (model: not_found)": 2,
+  "fp: wrong renewal: kind": 1,
+  "fn: wrong renewal: kind": 1,
+  "fp: wrong renewal: duration": 1,
+  "fn: wrong renewal: duration": 1
+ },
+ "value_errors_by_field": {
+  "parties": {
+   "fp: extra item: name variant of a gold item": 36,
+   "fn: missed item": 31,
+   "fp: extra item: not in gold": 20
+  },
+  "document_name": {
+   "fp: wrong text": 13,
+   "fn: wrong text": 13,
+   "fn: missed (model: not_found)": 1
+  },
+  "expiration_date": {
+   "fp: value but gold says absent": 5,
+   "fn: missed (model: ambiguous)": 4,
+   "fn: missed: verifier removed a value": 3,
+   "fn: missed (model: not_found)": 3,
+   "fp: wrong expiration: kind": 2,
+   "fn: wrong expiration: kind": 2,
+   "fp: wrong expiration: date": 2,
+   "fn: wrong expiration: date": 2,
+   "fn: missed (model: not_processed)": 1
+  },
+  "agreement_date": {
+   "fn: missed (model: not_found)": 5,
+   "fp: wrong date: month+day": 4,
+   "fn: wrong date: month+day": 4,
+   "fp: wrong date: day": 3,
+   "fn: wrong date: day": 3,
+   "fn: missed: verifier removed a value": 3,
+   "fn: missed (model: ambiguous)": 1,
+   "fp: value but gold says absent": 1
+  },
+  "effective_date": {
+   "fp: value but gold says absent": 10,
+   "fn: missed: verifier removed a value": 5,
+   "fn: missed (model: ambiguous)": 4,
+   "fn: missed (model: not_found)": 1
+  },
+  "governing_law": {
+   "fn: missed item": 6,
+   "fp: extra item: name variant of a gold item": 2,
+   "fn: missed field (model: not_found)": 2,
+   "fp: extra item: not in gold": 1
+  },
+  "renewal_term": {
+   "fn: missed (model: not_processed)": 1,
+   "fn: missed (model: not_found)": 1,
+   "fp: value but gold says absent": 1,
+   "fp: wrong renewal: kind": 1,
+   "fn: wrong renewal: kind": 1,
+   "fp: wrong renewal: duration": 1,
+   "fn: wrong renewal: duration": 1
+  },
+  "notice_to_terminate_renewal": {
+   "fp: value but gold says absent": 4,
+   "fn: missed (model: not_found)": 1
+  }
+ },
+ "by_length_quartile": {
+  "Q1": {
+   "contracts": 25,
+   "chars_min": 1952,
+   "chars_max": 17886,
+   "input_tokens_mean": 5132,
+   "span_f1": 0.7842,
+   "span_recall": 0.8226,
+   "value_f1": 0.808
+  },
+  "Q2": {
+   "contracts": 25,
+   "chars_min": 18157,
+   "chars_max": 35504,
+   "input_tokens_mean": 8620,
+   "span_f1": 0.7619,
+   "span_recall": 0.7233,
+   "value_f1": 0.8588
+  },
+  "Q3": {
+   "contracts": 25,
+   "chars_min": 36602,
+   "chars_max": 68204,
+   "input_tokens_mean": 12694,
+   "span_f1": 0.7146,
+   "span_recall": 0.6356,
+   "value_f1": 0.8895
+  },
+  "Q4": {
+   "contracts": 27,
+   "chars_min": 69973,
+   "chars_max": 266213,
+   "input_tokens_mean": 27297,
+   "span_f1": 0.624,
+   "span_recall": 0.5082,
+   "value_f1": 0.8707
+  }
+ },
+ "span_recall_by_position": {
+  "start (first 10 %)": {
+   "gold_spans": 757,
+   "found": 607,
+   "recall": 0.8018
+  },
+  "end (last 10 %)": {
+   "gold_spans": 124,
+   "found": 63,
+   "recall": 0.5081
+  },
+  "middle": {
+   "gold_spans": 881,
+   "found": 446,
+   "recall": 0.5062
+  }
+ },
+ "clause_recall_by_third": {
+  "first third": {
+   "gold_spans": 196,
+   "found": 87,
+   "recall": 0.4439
+  },
+  "last third": {
+   "gold_spans": 245,
+   "found": 126,
+   "recall": 0.5143
+  },
+  "middle third": {
+   "gold_spans": 240,
+   "found": 84,
+   "recall": 0.35
+  }
+ },
+ "verifier_removed": {
+  "total": 21,
+  "right_by_gold": 9,
+  "wrong_by_gold": 10,
+  "no_gold": 2
+ },
+ "wrong_value_cases": 112,
+ "manual_review": {
+  "reviewer": "Claude (assistant), reading the contract text; 2026-12-20",
+  "cases": 25,
+  "labels": {
+   "model_error": 9,
+   "gold_issue": 6,
+   "convention": 5,
+   "verifier_too_strict": 3,
+   "scorer_limit": 2
+  }
+ }
+}

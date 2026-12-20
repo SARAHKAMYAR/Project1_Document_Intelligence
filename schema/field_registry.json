@@ -1,0 +1,543 @@
+[
+  {
+    "key": "document_name",
+    "cuad_name": "Document Name",
+    "group": null,
+    "mode": "clause_and_value",
+    "value_type": "text",
+    "has_cuad_value_gold": true,
+    "eval_levels": [
+      "presence",
+      "span",
+      "value"
+    ],
+    "cuad_answer_format": "Contract Name"
+  },
+  {
+    "key": "parties",
+    "cuad_name": "Parties",
+    "group": null,
+    "mode": "clause_and_value",
+    "value_type": "party_list",
+    "has_cuad_value_gold": true,
+    "eval_levels": [
+      "presence",
+      "span",
+      "value"
+    ],
+    "cuad_answer_format": "Entity or individual names"
+  },
+  {
+    "key": "agreement_date",
+    "cuad_name": "Agreement Date",
+    "group": 1,
+    "mode": "clause_and_value",
+    "value_type": "date",
+    "has_cuad_value_gold": true,
+    "eval_levels": [
+      "presence",
+      "span",
+      "value"
+    ],
+    "cuad_answer_format": "Date (mm/dd/yyyy)"
+  },
+  {
+    "key": "effective_date",
+    "cuad_name": "Effective Date",
+    "group": 1,
+    "mode": "clause_and_value",
+    "value_type": "date",
+    "has_cuad_value_gold": true,
+    "eval_levels": [
+      "presence",
+      "span",
+      "value"
+    ],
+    "cuad_answer_format": "Date (mm/dd/yyyy)"
+  },
+  {
+    "key": "expiration_date",
+    "cuad_name": "Expiration Date",
+    "group": 1,
+    "mode": "clause_and_value",
+    "value_type": "expiration",
+    "has_cuad_value_gold": true,
+    "eval_levels": [
+      "presence",
+      "span",
+      "value"
+    ],
+    "cuad_answer_format": "Date (mm/dd/yyyy) / Perpetual"
+  },
+  {
+    "key": "renewal_term",
+    "cuad_name": "Renewal Term",
+    "group": 1,
+    "mode": "clause_and_value",
+    "value_type": "renewal",
+    "has_cuad_value_gold": true,
+    "eval_levels": [
+      "presence",
+      "span",
+      "value"
+    ],
+    "cuad_answer_format": "[Successive] number of years/months / Perpetual"
+  },
+  {
+    "key": "notice_to_terminate_renewal",
+    "cuad_name": "Notice to Terminate Renewal",
+    "group": 1,
+    "mode": "clause_and_value",
+    "value_type": "duration",
+    "has_cuad_value_gold": true,
+    "eval_levels": [
+      "presence",
+      "span",
+      "value"
+    ],
+    "cuad_answer_format": "Number of days/months/year(s)"
+  },
+  {
+    "key": "governing_law",
+    "cuad_name": "Governing Law",
+    "group": null,
+    "mode": "clause_and_value",
+    "value_type": "jurisdiction_list",
+    "has_cuad_value_gold": true,
+    "eval_levels": [
+      "presence",
+      "span",
+      "value"
+    ],
+    "cuad_answer_format": "Name of a US State / non-US Province, Country"
+  },
+  {
+    "key": "warranty_duration",
+    "cuad_name": "Warranty Duration",
+    "group": null,
+    "mode": "clause_and_value",
+    "value_type": "duration_list",
+    "has_cuad_value_gold": false,
+    "eval_levels": [
+      "presence",
+      "span"
+    ],
+    "cuad_answer_format": "Number of months or years"
+  },
+  {
+    "key": "most_favored_nation",
+    "cuad_name": "Most Favored Nation",
+    "group": null,
+    "mode": "clause",
+    "value_type": "boolean",
+    "has_cuad_value_gold": false,
+    "eval_levels": [
+      "presence",
+      "span"
+    ],
+    "cuad_answer_format": "Yes/No"
+  },
+  {
+    "key": "non_compete",
+    "cuad_name": "Non-Compete",
+    "group": 2,
+    "mode": "clause",
+    "value_type": "boolean",
+    "has_cuad_value_gold": false,
+    "eval_levels": [
+      "presence",
+      "span"
+    ],
+    "cuad_answer_format": "Yes/No"
+  },
+  {
+    "key": "exclusivity",
+    "cuad_name": "Exclusivity",
+    "group": 2,
+    "mode": "clause",
+    "value_type": "boolean",
+    "has_cuad_value_gold": false,
+    "eval_levels": [
+      "presence",
+      "span"
+    ],
+    "cuad_answer_format": "Yes/No"
+  },
+  {
+    "key": "no_solicit_of_customers",
+    "cuad_name": "No-Solicit of Customers",
+    "group": 2,
+    "mode": "clause",
+    "value_type": "boolean",
+    "has_cuad_value_gold": false,
+    "eval_levels": [
+      "presence",
+      "span"
+    ],
+    "cuad_answer_format": "Yes/No"
+  },
+  {
+    "key": "competitive_restriction_exception",
+    "cuad_name": "Competitive Restriction Exception",
+    "group": 2,
+    "mode": "clause",
+    "value_type": "boolean",
+    "has_cuad_value_gold": false,
+    "eval_levels": [
+      "presence",
+      "span"
+    ],
+    "cuad_answer_format": "Yes/No"
+  },
+  {
+    "key": "no_solicit_of_employees",
+    "cuad_name": "No-Solicit of Employees",
+    "group": null,
+    "mode": "clause",
+    "value_type": "boolean",
+    "has_cuad_value_gold": false,
+    "eval_levels": [
+      "presence",
+      "span"
+    ],
+    "cuad_answer_format": "Yes/No"
+  },
+  {
+    "key": "non_disparagement",
+    "cuad_name": "Non-Disparagement",
+    "group": null,
+    "mode": "clause",
+    "value_type": "boolean",
+    "has_cuad_value_gold": false,
+    "eval_levels": [
+      "presence",
+      "span"
+    ],
+    "cuad_answer_format": "Yes/No"
+  },
+  {
+    "key": "termination_for_convenience",
+    "cuad_name": "Termination for Convenience",
+    "group": null,
+    "mode": "clause",
+    "value_type": "boolean",
+    "has_cuad_value_gold": false,
+    "eval_levels": [
+      "presence",
+      "span"
+    ],
+    "cuad_answer_format": "Yes/No"
+  },
+  {
+    "key": "rofr_rofo_rofn",
+    "cuad_name": "Right of First Refusal, Offer or Negotiation (ROFR/ROFO/ROFN)",
+    "group": null,
+    "mode": "clause",
+    "value_type": "boolean",
+    "has_cuad_value_gold": false,
+    "eval_levels": [
+      "presence",
+      "span"
+    ],
+    "cuad_answer_format": "Yes/No"
+  },
+  {
+    "key": "change_of_control",
+    "cuad_name": "Change of Control",
+    "group": 3,
+    "mode": "clause",
+    "value_type": "boolean",
+    "has_cuad_value_gold": false,
+    "eval_levels": [
+      "presence",
+      "span"
+    ],
+    "cuad_answer_format": "Yes/No"
+  },
+  {
+    "key": "anti_assignment",
+    "cuad_name": "Anti-Assignment",
+    "group": 3,
+    "mode": "clause",
+    "value_type": "boolean",
+    "has_cuad_value_gold": false,
+    "eval_levels": [
+      "presence",
+      "span"
+    ],
+    "cuad_answer_format": "Yes/No"
+  },
+  {
+    "key": "revenue_profit_sharing",
+    "cuad_name": "Revenue/Profit Sharing",
+    "group": null,
+    "mode": "clause",
+    "value_type": "boolean",
+    "has_cuad_value_gold": false,
+    "eval_levels": [
+      "presence",
+      "span"
+    ],
+    "cuad_answer_format": "Yes/No"
+  },
+  {
+    "key": "price_restriction",
+    "cuad_name": "Price Restriction",
+    "group": null,
+    "mode": "clause",
+    "value_type": "boolean",
+    "has_cuad_value_gold": false,
+    "eval_levels": [
+      "presence",
+      "span"
+    ],
+    "cuad_answer_format": "Yes/No"
+  },
+  {
+    "key": "minimum_commitment",
+    "cuad_name": "Minimum Commitment",
+    "group": null,
+    "mode": "clause",
+    "value_type": "boolean",
+    "has_cuad_value_gold": false,
+    "eval_levels": [
+      "presence",
+      "span"
+    ],
+    "cuad_answer_format": "Yes/No"
+  },
+  {
+    "key": "volume_restriction",
+    "cuad_name": "Volume Restriction",
+    "group": null,
+    "mode": "clause",
+    "value_type": "boolean",
+    "has_cuad_value_gold": false,
+    "eval_levels": [
+      "presence",
+      "span"
+    ],
+    "cuad_answer_format": "Yes/No"
+  },
+  {
+    "key": "ip_ownership_assignment",
+    "cuad_name": "IP Ownership Assignment",
+    "group": null,
+    "mode": "clause",
+    "value_type": "boolean",
+    "has_cuad_value_gold": false,
+    "eval_levels": [
+      "presence",
+      "span"
+    ],
+    "cuad_answer_format": "Yes/No"
+  },
+  {
+    "key": "joint_ip_ownership",
+    "cuad_name": "Joint IP Ownership",
+    "group": null,
+    "mode": "clause",
+    "value_type": "boolean",
+    "has_cuad_value_gold": false,
+    "eval_levels": [
+      "presence",
+      "span"
+    ],
+    "cuad_answer_format": "Yes/No"
+  },
+  {
+    "key": "license_grant",
+    "cuad_name": "License Grant",
+    "group": 4,
+    "mode": "clause",
+    "value_type": "boolean",
+    "has_cuad_value_gold": false,
+    "eval_levels": [
+      "presence",
+      "span"
+    ],
+    "cuad_answer_format": "Yes/No"
+  },
+  {
+    "key": "non_transferable_license",
+    "cuad_name": "Non-Transferable License",
+    "group": 4,
+    "mode": "clause",
+    "value_type": "boolean",
+    "has_cuad_value_gold": false,
+    "eval_levels": [
+      "presence",
+      "span"
+    ],
+    "cuad_answer_format": "Yes/No"
+  },
+  {
+    "key": "affiliate_ip_license_licensor",
+    "cuad_name": "Affiliate IP License-Licensor",
+    "group": 4,
+    "mode": "clause",
+    "value_type": "boolean",
+    "has_cuad_value_gold": false,
+    "eval_levels": [
+      "presence",
+      "span"
+    ],
+    "cuad_answer_format": "Yes/No"
+  },
+  {
+    "key": "affiliate_ip_license_licensee",
+    "cuad_name": "Affiliate IP License-Licensee",
+    "group": 4,
+    "mode": "clause",
+    "value_type": "boolean",
+    "has_cuad_value_gold": false,
+    "eval_levels": [
+      "presence",
+      "span"
+    ],
+    "cuad_answer_format": "Yes/No"
+  },
+  {
+    "key": "unlimited_license",
+    "cuad_name": "Unlimited/All-You-Can-Eat License",
+    "group": null,
+    "mode": "clause",
+    "value_type": "boolean",
+    "has_cuad_value_gold": false,
+    "eval_levels": [
+      "presence",
+      "span"
+    ],
+    "cuad_answer_format": "Yes/No"
+  },
+  {
+    "key": "irrevocable_or_perpetual_license",
+    "cuad_name": "Irrevocable or Perpetual License",
+    "group": 4,
+    "mode": "clause",
+    "value_type": "boolean",
+    "has_cuad_value_gold": false,
+    "eval_levels": [
+      "presence",
+      "span"
+    ],
+    "cuad_answer_format": "Yes/No"
+  },
+  {
+    "key": "source_code_escrow",
+    "cuad_name": "Source Code Escrow",
+    "group": null,
+    "mode": "clause",
+    "value_type": "boolean",
+    "has_cuad_value_gold": false,
+    "eval_levels": [
+      "presence",
+      "span"
+    ],
+    "cuad_answer_format": "Yes/No"
+  },
+  {
+    "key": "post_termination_services",
+    "cuad_name": "Post-Termination Services",
+    "group": null,
+    "mode": "clause",
+    "value_type": "boolean",
+    "has_cuad_value_gold": false,
+    "eval_levels": [
+      "presence",
+      "span"
+    ],
+    "cuad_answer_format": "Yes/No"
+  },
+  {
+    "key": "audit_rights",
+    "cuad_name": "Audit Rights",
+    "group": null,
+    "mode": "clause",
+    "value_type": "boolean",
+    "has_cuad_value_gold": false,
+    "eval_levels": [
+      "presence",
+      "span"
+    ],
+    "cuad_answer_format": "Yes/No"
+  },
+  {
+    "key": "uncapped_liability",
+    "cuad_name": "Uncapped Liability",
+    "group": 5,
+    "mode": "clause",
+    "value_type": "boolean",
+    "has_cuad_value_gold": false,
+    "eval_levels": [
+      "presence",
+      "span"
+    ],
+    "cuad_answer_format": "Yes/No"
+  },
+  {
+    "key": "cap_on_liability",
+    "cuad_name": "Cap on Liability",
+    "group": 5,
+    "mode": "clause",
+    "value_type": "boolean",
+    "has_cuad_value_gold": false,
+    "eval_levels": [
+      "presence",
+      "span"
+    ],
+    "cuad_answer_format": "Yes/No"
+  },
+  {
+    "key": "liquidated_damages",
+    "cuad_name": "Liquidated Damages",
+    "group": null,
+    "mode": "clause",
+    "value_type": "boolean",
+    "has_cuad_value_gold": false,
+    "eval_levels": [
+      "presence",
+      "span"
+    ],
+    "cuad_answer_format": "Yes/No"
+  },
+  {
+    "key": "insurance",
+    "cuad_name": "Insurance",
+    "group": null,
+    "mode": "clause",
+    "value_type": "boolean",
+    "has_cuad_value_gold": false,
+    "eval_levels": [
+      "presence",
+      "span"
+    ],
+    "cuad_answer_format": "Yes/No"
+  },
+  {
+    "key": "covenant_not_to_sue",
+    "cuad_name": "Covenant Not to Sue",
+    "group": null,
+    "mode": "clause",
+    "value_type": "boolean",
+    "has_cuad_value_gold": false,
+    "eval_levels": [
+      "presence",
+      "span"
+    ],
+    "cuad_answer_format": "Yes/No"
+  },
+  {
+    "key": "third_party_beneficiary",
+    "cuad_name": "Third Party Beneficiary",
+    "group": null,
+    "mode": "clause",
+    "value_type": "boolean",
+    "has_cuad_value_gold": false,
+    "eval_levels": [
+      "presence",
+      "span"
+    ],
+    "cuad_answer_format": "Yes/No"
+  }
+]

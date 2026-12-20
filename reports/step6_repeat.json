@@ -1,0 +1,44 @@
+{
+ "none": {
+  "run1": {
+   "span_f1": 0.6398,
+   "value_f1": 0.75
+  },
+  "run2": {
+   "span_f1": 0.6252,
+   "value_f1": 0.7451
+  },
+  "identical_answers": "0/20",
+  "run2_vs_run1_span": {
+   "low": -0.045,
+   "high": 0.016,
+   "share_better": 0.174
+  },
+  "run2_vs_run1_value": {
+   "low": -0.017,
+   "high": 0.009,
+   "share_better": 0.257
+  }
+ },
+ "basic": {
+  "run1": {
+   "span_f1": 0.6748,
+   "value_f1": 0.7616
+  },
+  "run2": {
+   "span_f1": 0.6686,
+   "value_f1": 0.7217
+  },
+  "identical_answers": "1/20",
+  "run2_vs_run1_span": {
+   "low": -0.04,
+   "high": 0.037,
+   "share_better": 0.423
+  },
+  "run2_vs_run1_value": {
+   "low": -0.066,
+   "high": 0.014,
+   "share_better": 0.123
+  }
+ }
+}

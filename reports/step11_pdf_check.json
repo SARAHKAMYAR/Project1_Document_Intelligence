@@ -1,0 +1,154 @@
+{
+ "contracts": 4,
+ "split": "dev",
+ "total": {
+  "pdf": {
+   "span": {
+    "f1": 0.553,
+    "tp": 52,
+    "fp": 10,
+    "fn": 74
+   },
+   "value": {
+    "f1": 0.98,
+    "tp": 24,
+    "fp": 0,
+    "fn": 1
+   }
+  },
+  "pdf_ws": {
+   "span": {
+    "f1": 0.553,
+    "tp": 52,
+    "fp": 10,
+    "fn": 74
+   },
+   "value": {
+    "f1": 0.98,
+    "tp": 24,
+    "fp": 0,
+    "fn": 1
+   }
+  },
+  "txt": {
+   "span": {
+    "f1": 0.615,
+    "tp": 59,
+    "fp": 7,
+    "fn": 67
+   },
+   "value": {
+    "f1": 0.98,
+    "tp": 24,
+    "fp": 0,
+    "fn": 1
+   }
+  }
+ },
+ "docs": [
+  {
+   "title": "CANOPETROLEUM,INC_12_13_2007-EX-10.1-Sponsorship Agreement",
+   "pages": 4,
+   "by_source": {
+    "native": 4,
+    "multimodal": 0,
+    "ocr": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "input_tokens": 5401,
+   "seconds_total": 2.912,
+   "review": "accepted",
+   "pdf": {
+    "span_f1": 0.692,
+    "value_f1": 1.0
+   },
+   "pdf_ws": {
+    "span_f1": 0.692,
+    "value_f1": 1.0
+   },
+   "txt": {
+    "span_f1": 0.72,
+    "value_f1": 1.0
+   }
+  },
+  {
+   "title": "CERES,INC_01_25_2012-EX-10.20-Collaboration Agreement",
+   "pages": 154,
+   "by_source": {
+    "native": 154,
+    "multimodal": 0,
+    "ocr": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "input_tokens": 81931,
+   "seconds_total": 5.836,
+   "review": "needs_review",
+   "pdf": {
+    "span_f1": 0.525,
+    "value_f1": 0.923
+   },
+   "pdf_ws": {
+    "span_f1": 0.525,
+    "value_f1": 0.923
+   },
+   "txt": {
+    "span_f1": 0.533,
+    "value_f1": 0.923
+   }
+  },
+  {
+   "title": "ClickstreamCorp_20200330_1-A_EX1A-6 MAT CTRCT_12089935_EX1A-6 MAT CTRCT_Development Agreement",
+   "pages": 11,
+   "by_source": {
+    "native": 11,
+    "multimodal": 0,
+    "ocr": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "input_tokens": 10542,
+   "seconds_total": 0.017,
+   "review": "accepted",
+   "pdf": {
+    "span_f1": 0.839,
+    "value_f1": 1.0
+   },
+   "pdf_ws": {
+    "span_f1": 0.839,
+    "value_f1": 1.0
+   },
+   "txt": {
+    "span_f1": 0.839,
+    "value_f1": 1.0
+   }
+  },
+  {
+   "title": "FOUNDATIONMEDICINE,INC_02_02_2015-EX-10.2-Collaboration Agreement",
+   "pages": 74,
+   "by_source": {
+    "native": 72,
+    "multimodal": 2,
+    "ocr": 0,
+    "empty": 0
+   },
+   "text_source": "multimodal",
+   "input_tokens": 42369,
+   "seconds_total": 6.424,
+   "review": "needs_review",
+   "pdf": {
+    "span_f1": 0.4,
+    "value_f1": 1.0
+   },
+   "pdf_ws": {
+    "span_f1": 0.4,
+    "value_f1": 1.0
+   },
+   "txt": {
+    "span_f1": 0.553,
+    "value_f1": 1.0
+   }
+  }
+ ]
+}

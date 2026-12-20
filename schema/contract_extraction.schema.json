@@ -1,0 +1,1499 @@
+{
+  "$defs": {
+    "Candidate_Duration_": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "#/$defs/Duration"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "value",
+        "evidence"
+      ],
+      "title": "Candidate[Duration]",
+      "type": "object"
+    },
+    "Candidate_Expiration_": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "#/$defs/Expiration"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "value",
+        "evidence"
+      ],
+      "title": "Candidate[Expiration]",
+      "type": "object"
+    },
+    "Candidate_PartialDate_": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "#/$defs/PartialDate"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "value",
+        "evidence"
+      ],
+      "title": "Candidate[PartialDate]",
+      "type": "object"
+    },
+    "Candidate_Renewal_": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "#/$defs/Renewal"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "value",
+        "evidence"
+      ],
+      "title": "Candidate[Renewal]",
+      "type": "object"
+    },
+    "Candidate_bool_": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "title": "Value",
+          "type": "boolean"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "value",
+        "evidence"
+      ],
+      "title": "Candidate[bool]",
+      "type": "object"
+    },
+    "Candidate_list_DurationItem__": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "items": {
+            "$ref": "#/$defs/DurationItem"
+          },
+          "title": "Value",
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "value",
+        "evidence"
+      ],
+      "title": "Candidate[list[DurationItem]]",
+      "type": "object"
+    },
+    "Candidate_list_JurisdictionItem__": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "items": {
+            "$ref": "#/$defs/JurisdictionItem"
+          },
+          "title": "Value",
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "value",
+        "evidence"
+      ],
+      "title": "Candidate[list[JurisdictionItem]]",
+      "type": "object"
+    },
+    "Candidate_list_Party__": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "items": {
+            "$ref": "#/$defs/Party"
+          },
+          "title": "Value",
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "value",
+        "evidence"
+      ],
+      "title": "Candidate[list[Party]]",
+      "type": "object"
+    },
+    "Candidate_str_": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "title": "Value",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "value",
+        "evidence"
+      ],
+      "title": "Candidate[str]",
+      "type": "object"
+    },
+    "DateDerivation": {
+      "additionalProperties": false,
+      "description": "Records how a date was computed, e.g. 'five years following the Effective Date'.",
+      "properties": {
+        "anchor": {
+          "enum": [
+            "effective_date",
+            "agreement_date"
+          ],
+          "title": "Anchor",
+          "type": "string"
+        },
+        "offset": {
+          "$ref": "#/$defs/Duration"
+        }
+      },
+      "required": [
+        "anchor",
+        "offset"
+      ],
+      "title": "DateDerivation",
+      "type": "object"
+    },
+    "DocumentInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "document_id": {
+          "minLength": 1,
+          "title": "Document Id",
+          "type": "string"
+        },
+        "source_filename": {
+          "minLength": 1,
+          "title": "Source Filename",
+          "type": "string"
+        },
+        "source_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Source Sha256",
+          "type": "string"
+        },
+        "text_sha256": {
+          "description": "Hash of the canonical text that all evidence offsets refer to.",
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Text Sha256",
+          "type": "string"
+        },
+        "text_source": {
+          "enum": [
+            "native_pdf",
+            "ocr",
+            "multimodal",
+            "cuad_txt"
+          ],
+          "title": "Text Source",
+          "type": "string"
+        },
+        "page_count": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page Count"
+        }
+      },
+      "required": [
+        "document_id",
+        "source_filename",
+        "source_sha256",
+        "text_sha256",
+        "text_source"
+      ],
+      "title": "DocumentInfo",
+      "type": "object"
+    },
+    "Duration": {
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "exclusiveMinimum": 0,
+          "title": "Amount",
+          "type": "number"
+        },
+        "unit": {
+          "$ref": "#/$defs/Unit"
+        }
+      },
+      "required": [
+        "amount",
+        "unit"
+      ],
+      "title": "Duration",
+      "type": "object"
+    },
+    "DurationItem": {
+      "additionalProperties": false,
+      "description": "A duration inside a list; points at the evidence that supports it.",
+      "properties": {
+        "amount": {
+          "exclusiveMinimum": 0,
+          "title": "Amount",
+          "type": "number"
+        },
+        "unit": {
+          "$ref": "#/$defs/Unit"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "amount",
+        "unit",
+        "evidence_ids"
+      ],
+      "title": "DurationItem",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "description": "A verbatim source span. ``text == document_text[char_start:char_end]``.",
+      "properties": {
+        "id": {
+          "description": "Unique within the field, e.g. 'e1'.",
+          "pattern": "^e[0-9]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "char_start": {
+          "minimum": 0,
+          "title": "Char Start",
+          "type": "integer"
+        },
+        "char_end": {
+          "exclusiveMinimum": 0,
+          "title": "Char End",
+          "type": "integer"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "1-based page; null if unknown.",
+          "title": "Page"
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "char_start",
+        "char_end"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "Expiration": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "date",
+            "perpetual"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "date": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PartialDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "derivation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DateDerivation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "Expiration",
+      "type": "object"
+    },
+    "Extensions": {
+      "additionalProperties": false,
+      "description": "Fields not annotated by CUAD (excluded from CUAD-based metrics).",
+      "properties": {
+        "initial_term": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FieldResult_Duration_"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "Extensions",
+      "type": "object"
+    },
+    "FieldResult_Duration_": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/Status"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Duration"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "candidates": {
+          "items": {
+            "$ref": "#/$defs/Candidate_Duration_"
+          },
+          "title": "Candidates",
+          "type": "array"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "FieldResult[Duration]",
+      "type": "object"
+    },
+    "FieldResult_Expiration_": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/Status"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Expiration"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "candidates": {
+          "items": {
+            "$ref": "#/$defs/Candidate_Expiration_"
+          },
+          "title": "Candidates",
+          "type": "array"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "FieldResult[Expiration]",
+      "type": "object"
+    },
+    "FieldResult_PartialDate_": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/Status"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PartialDate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "candidates": {
+          "items": {
+            "$ref": "#/$defs/Candidate_PartialDate_"
+          },
+          "title": "Candidates",
+          "type": "array"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "FieldResult[PartialDate]",
+      "type": "object"
+    },
+    "FieldResult_Renewal_": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/Status"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Renewal"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "candidates": {
+          "items": {
+            "$ref": "#/$defs/Candidate_Renewal_"
+          },
+          "title": "Candidates",
+          "type": "array"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "FieldResult[Renewal]",
+      "type": "object"
+    },
+    "FieldResult_bool_": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/Status"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "candidates": {
+          "items": {
+            "$ref": "#/$defs/Candidate_bool_"
+          },
+          "title": "Candidates",
+          "type": "array"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "FieldResult[bool]",
+      "type": "object"
+    },
+    "FieldResult_list_DurationItem__": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/Status"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/DurationItem"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "candidates": {
+          "items": {
+            "$ref": "#/$defs/Candidate_list_DurationItem__"
+          },
+          "title": "Candidates",
+          "type": "array"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "FieldResult[list[DurationItem]]",
+      "type": "object"
+    },
+    "FieldResult_list_JurisdictionItem__": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/Status"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/JurisdictionItem"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "candidates": {
+          "items": {
+            "$ref": "#/$defs/Candidate_list_JurisdictionItem__"
+          },
+          "title": "Candidates",
+          "type": "array"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "FieldResult[list[JurisdictionItem]]",
+      "type": "object"
+    },
+    "FieldResult_list_Party__": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/Status"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Party"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "candidates": {
+          "items": {
+            "$ref": "#/$defs/Candidate_list_Party__"
+          },
+          "title": "Candidates",
+          "type": "array"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "FieldResult[list[Party]]",
+      "type": "object"
+    },
+    "FieldResult_str_": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/Status"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "candidates": {
+          "items": {
+            "$ref": "#/$defs/Candidate_str_"
+          },
+          "title": "Candidates",
+          "type": "array"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "FieldResult[str]",
+      "type": "object"
+    },
+    "Fields": {
+      "additionalProperties": false,
+      "properties": {
+        "document_name": {
+          "$ref": "#/$defs/FieldResult_str_",
+          "description": "The name of the contract",
+          "title": "Document Name"
+        },
+        "parties": {
+          "$ref": "#/$defs/FieldResult_list_Party__",
+          "description": "The two or more parties who signed the contract",
+          "title": "Parties"
+        },
+        "agreement_date": {
+          "$ref": "#/$defs/FieldResult_PartialDate_",
+          "description": "The date of the contract",
+          "title": "Agreement Date"
+        },
+        "effective_date": {
+          "$ref": "#/$defs/FieldResult_PartialDate_",
+          "description": "The date when the contract is effective",
+          "title": "Effective Date"
+        },
+        "expiration_date": {
+          "$ref": "#/$defs/FieldResult_Expiration_",
+          "description": "On what date will the contract's initial term expire?",
+          "title": "Expiration Date"
+        },
+        "renewal_term": {
+          "$ref": "#/$defs/FieldResult_Renewal_",
+          "description": "What is the renewal term after the initial term expires? This includes automatic extensions and unilateral extensions with prior notice.",
+          "title": "Renewal Term"
+        },
+        "notice_to_terminate_renewal": {
+          "$ref": "#/$defs/FieldResult_Duration_",
+          "description": "What is the notice period required to terminate renewal?",
+          "title": "Notice to Terminate Renewal"
+        },
+        "governing_law": {
+          "$ref": "#/$defs/FieldResult_list_JurisdictionItem__",
+          "description": "Which state/country's law governs the interpretation of the contract?",
+          "title": "Governing Law"
+        },
+        "warranty_duration": {
+          "$ref": "#/$defs/FieldResult_list_DurationItem__",
+          "description": "What is the duration of any warranty against defects or errors in technology, products, or services provided under the contract?",
+          "title": "Warranty Duration"
+        },
+        "most_favored_nation": {
+          "$ref": "#/$defs/FieldResult_bool_",
+          "description": "Is there a clause that if a third party gets better terms on the licensing or sale of technology/goods/services described in the contract, the buyer of such technology/goods/services under the contract shall be entitled to those better terms?",
+          "title": "Most Favored Nation"
+        },
+        "non_compete": {
+          "$ref": "#/$defs/FieldResult_bool_",
+          "description": "Is there a restriction on the ability of a party to compete with the counterparty or operate in a certain geography or business or technology sector?",
+          "title": "Non-Compete"
+        },
+        "exclusivity": {
+          "$ref": "#/$defs/FieldResult_bool_",
+          "description": "Is there an exclusive dealing commitment with the counterparty? This includes a commitment to procure all \"requirements\" from one party of certain technology, goods, or services or a prohibition on licensing or selling technology, goods or services to third parties, or a prohibition on collaborating or working with other parties), whether during the contract or after the contract ends (or both).",
+          "title": "Exclusivity"
+        },
+        "no_solicit_of_customers": {
+          "$ref": "#/$defs/FieldResult_bool_",
+          "description": "Is a party restricted from contracting or soliciting customers or partners of the counterparty, whether during the contract or after the contract ends (or both)?",
+          "title": "No-Solicit of Customers"
+        },
+        "competitive_restriction_exception": {
+          "$ref": "#/$defs/FieldResult_bool_",
+          "description": "This category includes the exceptions or carveouts to Non-Compete, Exclusivity and No-Solicit of Customers above.",
+          "title": "Competitive Restriction Exception"
+        },
+        "no_solicit_of_employees": {
+          "$ref": "#/$defs/FieldResult_bool_",
+          "description": "Is there a restriction on a party's soliciting or hiring employees and/or contractors from the counterparty, whether during the contract or after the contract ends (or both)?",
+          "title": "No-Solicit of Employees"
+        },
+        "non_disparagement": {
+          "$ref": "#/$defs/FieldResult_bool_",
+          "description": "Is there a requirement on a party not to disparage the counterparty?",
+          "title": "Non-Disparagement"
+        },
+        "termination_for_convenience": {
+          "$ref": "#/$defs/FieldResult_bool_",
+          "description": "Can a party terminate this contract without cause (solely by giving a notice and allowing a waiting period to expire)?",
+          "title": "Termination for Convenience"
+        },
+        "rofr_rofo_rofn": {
+          "$ref": "#/$defs/FieldResult_bool_",
+          "description": "Is there a clause granting one party a right of first refusal, right of first offer or right of first negotiation to purchase, license, market, or distribute equity interest, technology, assets, products or services?",
+          "title": "Right of First Refusal, Offer or Negotiation (ROFR/ROFO/ROFN)"
+        },
+        "change_of_control": {
+          "$ref": "#/$defs/FieldResult_bool_",
+          "description": "Does one party have the right to terminate or is consent or notice required of the counterparty if such party undergoes a change of control, such as a merger, stock sale, transfer of all or substantially all of its assets or business, or assignment by operation of law?",
+          "title": "Change of Control"
+        },
+        "anti_assignment": {
+          "$ref": "#/$defs/FieldResult_bool_",
+          "description": "Is consent or notice required of a party if the contract is assigned to a third party?",
+          "title": "Anti-Assignment"
+        },
+        "revenue_profit_sharing": {
+          "$ref": "#/$defs/FieldResult_bool_",
+          "description": "Is one party required to share revenue or profit with the counterparty for any technology, goods, or services?",
+          "title": "Revenue/Profit Sharing"
+        },
+        "price_restriction": {
+          "$ref": "#/$defs/FieldResult_bool_",
+          "description": "Is there a restriction on the ability of a party to raise or reduce prices of technology, goods, or services provided?",
+          "title": "Price Restriction"
+        },
+        "minimum_commitment": {
+          "$ref": "#/$defs/FieldResult_bool_",
+          "description": "Is there a minimum order size or minimum amount or units per-time period that one party must buy from the counterparty under the contract?",
+          "title": "Minimum Commitment"
+        },
+        "volume_restriction": {
+          "$ref": "#/$defs/FieldResult_bool_",
+          "description": "Is there a fee increase or consent requirement, etc. if one party's use of the product/services exceeds certain threshold?",
+          "title": "Volume Restriction"
+        },
+        "ip_ownership_assignment": {
+          "$ref": "#/$defs/FieldResult_bool_",
+          "description": "Does intellectual property created by one party become the property of the counterparty, either per the terms of the contract or upon the occurrence of certain events?",
+          "title": "IP Ownership Assignment"
+        },
+        "joint_ip_ownership": {
+          "$ref": "#/$defs/FieldResult_bool_",
+          "description": "Is there any clause providing for joint or shared ownership of intellectual property between the parties to the contract?",
+          "title": "Joint IP Ownership"
+        },
+        "license_grant": {
+          "$ref": "#/$defs/FieldResult_bool_",
+          "description": "Does the contract contain a license granted by one party to its counterparty?",
+          "title": "License Grant"
+        },
+        "non_transferable_license": {
+          "$ref": "#/$defs/FieldResult_bool_",
+          "description": "Does the contract limit the ability of a party to transfer the license being granted to a third party?",
+          "title": "Non-Transferable License"
+        },
+        "affiliate_ip_license_licensor": {
+          "$ref": "#/$defs/FieldResult_bool_",
+          "description": "Does the contract contain a license grant by affiliates of the licensor or that includes intellectual property of affiliates of the licensor?",
+          "title": "Affiliate IP License-Licensor"
+        },
+        "affiliate_ip_license_licensee": {
+          "$ref": "#/$defs/FieldResult_bool_",
+          "description": "Does the contract contain a license grant to a licensee (incl. sublicensor) and the affiliates of such licensee/sublicensor?",
+          "title": "Affiliate IP License-Licensee"
+        },
+        "unlimited_license": {
+          "$ref": "#/$defs/FieldResult_bool_",
+          "description": "Is there a clause granting one party an \"enterprise,\" \"all you can eat\" or unlimited usage license?",
+          "title": "Unlimited/All-You-Can-Eat License"
+        },
+        "irrevocable_or_perpetual_license": {
+          "$ref": "#/$defs/FieldResult_bool_",
+          "description": "Does the contract contain a license grant that is irrevocable or perpetual?",
+          "title": "Irrevocable or Perpetual License"
+        },
+        "source_code_escrow": {
+          "$ref": "#/$defs/FieldResult_bool_",
+          "description": "Is one party required to deposit its source code into escrow with a third party, which can be released to the counterparty upon the occurrence of certain events (bankruptcy, insolvency, etc.)?",
+          "title": "Source Code Escrow"
+        },
+        "post_termination_services": {
+          "$ref": "#/$defs/FieldResult_bool_",
+          "description": "Is a party subject to obligations after the termination or expiration of a contract, including any post-termination transition, payment, transfer of IP, wind-down, last-buy, or similar commitments?",
+          "title": "Post-Termination Services"
+        },
+        "audit_rights": {
+          "$ref": "#/$defs/FieldResult_bool_",
+          "description": "Does a party have the right to audit the books, records, or physical locations of the counterparty to ensure compliance with the contract?",
+          "title": "Audit Rights"
+        },
+        "uncapped_liability": {
+          "$ref": "#/$defs/FieldResult_bool_",
+          "description": "Is a party's liability uncapped upon the breach of its obligation in the contract? This also includes uncap liability for a particular type of breach such as IP infringement or breach of confidentiality obligation.",
+          "title": "Uncapped Liability"
+        },
+        "cap_on_liability": {
+          "$ref": "#/$defs/FieldResult_bool_",
+          "description": "Does the contract include a cap on liability upon the breach of a party's obligation? This includes time limitation for the counterparty to bring claims or maximum amount for recovery.",
+          "title": "Cap on Liability"
+        },
+        "liquidated_damages": {
+          "$ref": "#/$defs/FieldResult_bool_",
+          "description": "Does the contract contain a clause that would award either party liquidated damages for breach or a fee upon the termination of a contract (termination fee)?",
+          "title": "Liquidated Damages"
+        },
+        "insurance": {
+          "$ref": "#/$defs/FieldResult_bool_",
+          "description": "Is there a requirement for insurance that must be maintained by one party for the benefit of the counterparty?",
+          "title": "Insurance"
+        },
+        "covenant_not_to_sue": {
+          "$ref": "#/$defs/FieldResult_bool_",
+          "description": "Is a party restricted from contesting the validity of the counterparty's ownership of intellectual property or otherwise bringing a claim against the counterparty for matters unrelated to the contract?",
+          "title": "Covenant Not to Sue"
+        },
+        "third_party_beneficiary": {
+          "$ref": "#/$defs/FieldResult_bool_",
+          "description": "Is there a non-contracting party who is a beneficiary to some or all of the clauses in the contract and therefore can enforce its rights against a contracting party?",
+          "title": "Third Party Beneficiary"
+        }
+      },
+      "required": [
+        "document_name",
+        "parties",
+        "agreement_date",
+        "effective_date",
+        "expiration_date",
+        "renewal_term",
+        "notice_to_terminate_renewal",
+        "governing_law",
+        "warranty_duration",
+        "most_favored_nation",
+        "non_compete",
+        "exclusivity",
+        "no_solicit_of_customers",
+        "competitive_restriction_exception",
+        "no_solicit_of_employees",
+        "non_disparagement",
+        "termination_for_convenience",
+        "rofr_rofo_rofn",
+        "change_of_control",
+        "anti_assignment",
+        "revenue_profit_sharing",
+        "price_restriction",
+        "minimum_commitment",
+        "volume_restriction",
+        "ip_ownership_assignment",
+        "joint_ip_ownership",
+        "license_grant",
+        "non_transferable_license",
+        "affiliate_ip_license_licensor",
+        "affiliate_ip_license_licensee",
+        "unlimited_license",
+        "irrevocable_or_perpetual_license",
+        "source_code_escrow",
+        "post_termination_services",
+        "audit_rights",
+        "uncapped_liability",
+        "cap_on_liability",
+        "liquidated_damages",
+        "insurance",
+        "covenant_not_to_sue",
+        "third_party_beneficiary"
+      ],
+      "title": "Fields",
+      "type": "object"
+    },
+    "Flag": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "title": "Field",
+          "type": "string"
+        },
+        "code": {
+          "$ref": "#/$defs/FlagCode"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "field",
+        "code",
+        "message"
+      ],
+      "title": "Flag",
+      "type": "object"
+    },
+    "FlagCode": {
+      "enum": [
+        "expiration_before_effective",
+        "derivation_mismatch",
+        "renewal_notice_without_renewal",
+        "license_subtype_without_grant",
+        "exception_without_restriction",
+        "fewer_than_two_parties",
+        "ambiguous_value",
+        "conflicting_values",
+        "not_processed",
+        "unsupported_evidence",
+        "possible_prompt_injection"
+      ],
+      "title": "FlagCode",
+      "type": "string"
+    },
+    "JurisdictionItem": {
+      "additionalProperties": false,
+      "description": "A governing law inside a list. Contracts can name several (e.g. one law for IP,\nanother for the rest): 13 of 510 CUAD answers list more than one.",
+      "properties": {
+        "country": {
+          "description": "ISO 3166-1 alpha-2, e.g. 'US'.",
+          "pattern": "^[A-Z]{2}$",
+          "title": "Country",
+          "type": "string"
+        },
+        "subdivision": {
+          "anyOf": [
+            {
+              "minLength": 2,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "State/province full name, e.g. 'Nevada'.",
+          "title": "Subdivision"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "country",
+        "evidence_ids"
+      ],
+      "title": "JurisdictionItem",
+      "type": "object"
+    },
+    "PartialDate": {
+      "additionalProperties": false,
+      "description": "A calendar date in which redacted components are null (CUAD writes '1/[]/2020').",
+      "properties": {
+        "year": {
+          "anyOf": [
+            {
+              "maximum": 2100,
+              "minimum": 1900,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Year"
+        },
+        "month": {
+          "anyOf": [
+            {
+              "maximum": 12,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Month"
+        },
+        "day": {
+          "anyOf": [
+            {
+              "maximum": 31,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Day"
+        }
+      },
+      "title": "PartialDate",
+      "type": "object"
+    },
+    "Party": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "Legal name as written, e.g. 'Acme Corp.'",
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "defined_term": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Short name the contract assigns, e.g. 'Acme'.",
+          "title": "Defined Term"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "evidence_ids"
+      ],
+      "title": "Party",
+      "type": "object"
+    },
+    "Renewal": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "duration",
+            "perpetual"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "duration": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Duration"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "successive": {
+          "default": false,
+          "description": "True for 'successive'/'additional' repeating renewal periods.",
+          "title": "Successive",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "Renewal",
+      "type": "object"
+    },
+    "Review": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "accepted",
+            "needs_review"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "flags": {
+          "items": {
+            "$ref": "#/$defs/Flag"
+          },
+          "title": "Flags",
+          "type": "array"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "Review",
+      "type": "object"
+    },
+    "RunInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "pipeline_version": {
+          "title": "Pipeline Version",
+          "type": "string"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "prompt_version": {
+          "title": "Prompt Version",
+          "type": "string"
+        },
+        "context_config": {
+          "title": "Context Config",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pipeline_version",
+        "model",
+        "prompt_version",
+        "context_config",
+        "created_at"
+      ],
+      "title": "RunInfo",
+      "type": "object"
+    },
+    "Status": {
+      "enum": [
+        "found",
+        "not_found",
+        "ambiguous",
+        "conflicting",
+        "not_processed"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "Unit": {
+      "enum": [
+        "day",
+        "week",
+        "month",
+        "year"
+      ],
+      "title": "Unit",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "document": {
+      "$ref": "#/$defs/DocumentInfo"
+    },
+    "run": {
+      "$ref": "#/$defs/RunInfo"
+    },
+    "fields": {
+      "$ref": "#/$defs/Fields"
+    },
+    "extensions": {
+      "$ref": "#/$defs/Extensions"
+    },
+    "review": {
+      "$ref": "#/$defs/Review"
+    }
+  },
+  "required": [
+    "document",
+    "run",
+    "fields",
+    "review"
+  ],
+  "title": "ContractExtraction",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contract_extraction.schema.json"
+}
