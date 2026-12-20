@@ -7,6 +7,11 @@ offsets and page, a normalized value (dates, durations, parties, jurisdictions) 
 Built in 13 measured steps. **Every number in this repository was measured**; the reports behind them are in
 `reports/`, and each step's doc says how to rebuild them. Total model cost: **$0** (Gemini free tier).
 
+![Demo: the CLI turns a CUAD contract PDF into JSON](docs/demo.gif)
+
+*Real run on a public CUAD contract (Clickstream / InfinixSoft development agreement, 11 pages); output not edited.
+Rebuild: `python scripts/make_demo_gif.py <contract.pdf>`.*
+
 ## Results (held-out CUAD test set, 102 contracts, measured once)
 
 | Metric | Test | 95 % CI | Validation (used for selection) |
