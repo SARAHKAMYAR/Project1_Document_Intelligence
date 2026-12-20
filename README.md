@@ -125,7 +125,7 @@ contract text, no file names and no keys; uploads are processed in memory and ne
 * Scanned input: span F1 −0.19, value F1 −0.09 (simulated scans, [docs/10 §6](docs/10_error_analysis_robustness.md)).
 * Prompt injection: one tested attack failed (0/20 hijacks) and is flagged; stronger attacks were not tested.
 * Free tier: about 250 contracts per day; one process, in-memory metrics.
-* CI workflow is written and its steps were run locally, but it has not run on GitHub (no repository yet).
+* CI runs on GitHub on every push: tests on Ubuntu + macOS, Python 3.12 + 3.14, and a Docker check; all pass.
 
 ## Steps
 
