@@ -3,6 +3,8 @@
 # the raw CUAD files skip themselves.
 name: tests
 on: [push, pull_request]
+permissions:
+  contents: read   # the jobs only read the code; the token can write nothing
 jobs:
   test:
     runs-on: ${{ matrix.os }}
