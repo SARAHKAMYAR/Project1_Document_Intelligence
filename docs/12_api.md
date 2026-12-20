@@ -115,8 +115,8 @@ Reliability: 30 requests over the two runs (8 valid + 7 invalid each): **14 / 16
 2. **docker** (after test): build the image, start it without a model key, `/health` must be ok,
    a request without a key must get 401.
 
-The docker job's commands were run locally against the built image: both checks pass. The workflow itself
-has **not run on GitHub**: the project has no git repository or remote yet. There is no deploy step
+The docker job's commands were run locally against the built image: both checks pass. Update: the project is now on
+GitHub and the workflow runs on every push; its first run passed (4 test jobs + docker). There is no deploy step
 ("CD"): there is no server to deploy to at $0. The image is the deployable unit.
 
 ## 7. Limits
