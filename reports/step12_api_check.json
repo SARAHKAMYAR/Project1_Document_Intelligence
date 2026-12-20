@@ -1,0 +1,156 @@
+{
+ "url_host": "local",
+ "pdfs": [
+  "CANOPETROLEUM,INC_12_13_2007-EX-10.1-Sponsorship Agreement.PDF",
+  "CERES,INC_01_25_2012-EX-10.20-Collaboration Agreement.PDF",
+  "ClickstreamCorp_20200330_1-A_EX1A-6 MAT CTRCT_12089935_EX1A-6 MAT CTRCT_Development Agreement.pdf",
+  "FOUNDATIONMEDICINE,INC_02_02_2015-EX-10.2-Collaboration Agreement.PDF"
+ ],
+ "sequential": {
+  "summary": {
+   "requests": 4,
+   "ok": 4,
+   "median_s": 5.68,
+   "max_s": 41.11
+  },
+  "rows": [
+   {
+    "status": 200,
+    "seconds": 2.86,
+    "bytes": 44728,
+    "server_seconds": 2.831,
+    "review": "accepted",
+    "pages": 4,
+    "text_source": "native_pdf",
+    "found": 8
+   },
+   {
+    "status": 200,
+    "seconds": 41.11,
+    "bytes": 1557129,
+    "server_seconds": 41.098,
+    "review": "needs_review",
+    "pages": 154,
+    "text_source": "native_pdf",
+    "found": 11
+   },
+   {
+    "status": 200,
+    "seconds": 2.54,
+    "bytes": 159628,
+    "server_seconds": 2.531,
+    "review": "accepted",
+    "pages": 11,
+    "text_source": "native_pdf",
+    "found": 11
+   },
+   {
+    "status": 200,
+    "seconds": 8.51,
+    "bytes": 1064706,
+    "server_seconds": 8.499,
+    "review": "needs_review",
+    "pages": 74,
+    "text_source": "multimodal",
+    "found": 10
+   }
+  ]
+ },
+ "parallel_4": {
+  "summary": {
+   "requests": 4,
+   "ok": 3,
+   "median_s": 3.42,
+   "max_s": 8.48
+  },
+  "wall_seconds": 17.7,
+  "rows": [
+   {
+    "status": 200,
+    "seconds": 2.53,
+    "bytes": 44728,
+    "server_seconds": 2.511,
+    "review": "accepted",
+    "pages": 4,
+    "text_source": "native_pdf",
+    "found": 8
+   },
+   {
+    "status": 200,
+    "seconds": 8.48,
+    "bytes": 1557129,
+    "server_seconds": 8.453,
+    "review": "needs_review",
+    "pages": 154,
+    "text_source": "native_pdf",
+    "found": 11
+   },
+   {
+    "status": 200,
+    "seconds": 3.42,
+    "bytes": 159628,
+    "server_seconds": 3.402,
+    "review": "needs_review",
+    "pages": 11,
+    "text_source": "native_pdf",
+    "found": 10
+   },
+   {
+    "status": 429,
+    "seconds": 17.7,
+    "bytes": 1064706,
+    "error": "model_quota_exhausted"
+   }
+  ]
+ },
+ "rejected": {
+  "no_key": {
+   "status": 401,
+   "error": "unauthorized",
+   "seconds": 0.01
+  },
+  "wrong_key": {
+   "status": 401,
+   "error": "unauthorized",
+   "seconds": 0.0
+  },
+  "empty": {
+   "status": 400,
+   "error": "empty_file",
+   "seconds": 0.0
+  },
+  "fake_pdf": {
+   "status": 415,
+   "error": "not_a_pdf",
+   "seconds": 0.0
+  },
+  "broken_pdf": {
+   "status": 422,
+   "error": "unreadable_pdf",
+   "seconds": 0.0
+  },
+  "docx": {
+   "status": 415,
+   "error": "unsupported_format",
+   "seconds": 0.0
+  },
+  "too_large_25MB": {
+   "status": 413,
+   "error": "file_too_large",
+   "seconds": 0.14
+  }
+ },
+ "health_counts": {
+  "requests": 13,
+  "ok": 7,
+  "rejected": 5,
+  "failed": 1
+ },
+ "resources": {
+  "idle_mem": "51.14MiB / 7.748GiB",
+  "peak_mem_mib": 139.0,
+  "peak_cpu_pct": 45.22,
+  "samples": 37,
+  "image_size": "518MB"
+ }
+}

@@ -1,0 +1,22 @@
+# core pipeline
+pydantic==2.14.4
+google-genai==3.9.0
+python-dotenv==1.2.4
+rapidfuzz==3.14.7
+numpy==2.5.5
+# PDF text and images (Steps 2-4)
+pypdf==7.3.1
+pypdfium2==5.15.2
+pillow==13.0.0
+# OCR comparison only (Step 3): tesseract binary needed; ocrmac works on macOS only
+pytesseract==0.3.13
+ocrmac==1.0.1; sys_platform == "darwin"
+# HTTP API (Step 12)
+fastapi==0.168.3
+uvicorn==0.58.0
+python-multipart==0.0.37
+# tests (httpx: FastAPI test client; pandas + scikit-learn: needed by the official CUAD evaluate.py that our span scorer is checked against)
+pytest==9.2.0
+httpx==0.29.0
+pandas==3.1.2
+scikit-learn==1.10.0

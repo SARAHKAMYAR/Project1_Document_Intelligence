@@ -1,0 +1,1447 @@
+{
+ "validation_docs": 102,
+ "subset_docs": 20,
+ "configs": {
+  "default@validation": {
+   "config": {
+    "name": "default",
+    "model": "gemini-3.5-flash-lite",
+    "strategy": "schema_few_shot",
+    "context": "basic",
+    "chunking": "full",
+    "postprocess": true,
+    "verify": true,
+    "tag": ""
+   },
+   "n_docs": 102,
+   "complete_docs": 102,
+   "failed_calls": 0,
+   "calls": 102,
+   "span": {
+    "p": 0.7971,
+    "r": 0.6334,
+    "f1": 0.7059,
+    "tp": 1116,
+    "fp": 284,
+    "fn": 646
+   },
+   "value": {
+    "p": 0.8464,
+    "r": 0.8546,
+    "f1": 0.8504,
+    "tp": 617,
+    "fp": 112,
+    "fn": 105
+   },
+   "presence_accuracy": 0.9105,
+   "span_f1_by_field": {
+    "document_name": 0.9216,
+    "parties": 0.8917,
+    "agreement_date": 0.6702,
+    "effective_date": 0.5444,
+    "expiration_date": 0.6667,
+    "renewal_term": 0.6383,
+    "notice_to_terminate_renewal": 0.7037,
+    "governing_law": 0.8804,
+    "warranty_duration": 0.1724,
+    "anti_assignment": 0.7009,
+    "license_grant": 0.5517,
+    "cap_on_liability": 0.5133,
+    "termination_for_convenience": 0.7045,
+    "audit_rights": 0.4516,
+    "exclusivity": 0.4
+   },
+   "value_f1_by_field": {
+    "document_name": 0.867,
+    "parties": 0.8016,
+    "agreement_date": 0.8621,
+    "effective_date": 0.8529,
+    "expiration_date": 0.8261,
+    "renewal_term": 0.9136,
+    "notice_to_terminate_renewal": 0.8936,
+    "governing_law": 0.9364
+   },
+   "schema_compliance": 0.8824,
+   "valid_json": 1.0,
+   "hallucination_rate_before_verify": 0.0401,
+   "quotes_not_in_document": 7,
+   "rejection_rate": 0.4314,
+   "not_processed_field_rate": 0.0046,
+   "input_tokens_per_doc": 13708,
+   "output_tokens_per_doc": 1288,
+   "llm_seconds_per_doc": 3.93,
+   "local_seconds_per_doc": 0.003,
+   "usd_per_1000_docs_paid_tier": 7.33
+  },
+  "default@subset": {
+   "config": {
+    "name": "default",
+    "model": "gemini-3.5-flash-lite",
+    "strategy": "schema_few_shot",
+    "context": "basic",
+    "chunking": "full",
+    "postprocess": true,
+    "verify": true,
+    "tag": ""
+   },
+   "n_docs": 20,
+   "complete_docs": 20,
+   "failed_calls": 0,
+   "calls": 20,
+   "span": {
+    "p": 0.8478,
+    "r": 0.6,
+    "f1": 0.7027,
+    "tp": 234,
+    "fp": 42,
+    "fn": 156
+   },
+   "value": {
+    "p": 0.8966,
+    "r": 0.8784,
+    "f1": 0.8874,
+    "tp": 130,
+    "fp": 15,
+    "fn": 18
+   },
+   "presence_accuracy": 0.9033,
+   "span_f1_by_field": {
+    "document_name": 1.0,
+    "parties": 0.9195,
+    "agreement_date": 0.8333,
+    "effective_date": 0.6286,
+    "expiration_date": 0.7429,
+    "renewal_term": 0.6957,
+    "notice_to_terminate_renewal": 0.875,
+    "governing_law": 0.8571,
+    "warranty_duration": 0.087,
+    "anti_assignment": 0.7692,
+    "license_grant": 0.4348,
+    "cap_on_liability": 0.6122,
+    "termination_for_convenience": 0.6154,
+    "audit_rights": 0.36,
+    "exclusivity": 0.4138
+   },
+   "value_f1_by_field": {
+    "document_name": 1.0,
+    "parties": 0.8182,
+    "agreement_date": 0.9375,
+    "effective_date": 0.9333,
+    "expiration_date": 0.9091,
+    "renewal_term": 0.8571,
+    "notice_to_terminate_renewal": 0.8571,
+    "governing_law": 0.8571
+   },
+   "schema_compliance": 0.9,
+   "valid_json": 1.0,
+   "hallucination_rate_before_verify": 0.0,
+   "quotes_not_in_document": 2,
+   "rejection_rate": 0.4,
+   "not_processed_field_rate": 0.01,
+   "input_tokens_per_doc": 14118,
+   "output_tokens_per_doc": 1328,
+   "llm_seconds_per_doc": 3.72,
+   "local_seconds_per_doc": 0.004,
+   "usd_per_1000_docs_paid_tier": 7.56
+  },
+  "default_rep1@validation": {
+   "config": {
+    "name": "default_rep1",
+    "model": "gemini-3.5-flash-lite",
+    "strategy": "schema_few_shot",
+    "context": "basic",
+    "chunking": "full",
+    "postprocess": true,
+    "verify": true,
+    "tag": "rep1"
+   },
+   "n_docs": 102,
+   "complete_docs": 102,
+   "failed_calls": 0,
+   "calls": 102,
+   "span": {
+    "p": 0.7907,
+    "r": 0.6345,
+    "f1": 0.704,
+    "tp": 1118,
+    "fp": 296,
+    "fn": 644
+   },
+   "value": {
+    "p": 0.8497,
+    "r": 0.8615,
+    "f1": 0.8556,
+    "tp": 622,
+    "fp": 110,
+    "fn": 100
+   },
+   "presence_accuracy": 0.919,
+   "span_f1_by_field": {
+    "document_name": 0.9216,
+    "parties": 0.8761,
+    "agreement_date": 0.6943,
+    "effective_date": 0.5193,
+    "expiration_date": 0.6952,
+    "renewal_term": 0.6383,
+    "notice_to_terminate_renewal": 0.717,
+    "governing_law": 0.8973,
+    "warranty_duration": 0.2069,
+    "anti_assignment": 0.6667,
+    "license_grant": 0.5617,
+    "cap_on_liability": 0.5487,
+    "termination_for_convenience": 0.7556,
+    "audit_rights": 0.4271,
+    "exclusivity": 0.3971
+   },
+   "value_f1_by_field": {
+    "document_name": 0.867,
+    "parties": 0.8153,
+    "agreement_date": 0.8989,
+    "effective_date": 0.8358,
+    "expiration_date": 0.7943,
+    "renewal_term": 0.925,
+    "notice_to_terminate_renewal": 0.8936,
+    "governing_law": 0.9364
+   },
+   "schema_compliance": 0.8529,
+   "valid_json": 1.0,
+   "hallucination_rate_before_verify": 0.0334,
+   "quotes_not_in_document": 6,
+   "rejection_rate": 0.4608,
+   "not_processed_field_rate": 0.0046,
+   "input_tokens_per_doc": 13708,
+   "output_tokens_per_doc": 1293,
+   "llm_seconds_per_doc": 3.16,
+   "local_seconds_per_doc": 0.003,
+   "usd_per_1000_docs_paid_tier": 7.34
+  },
+  "default_rep1@subset": {
+   "config": {
+    "name": "default_rep1",
+    "model": "gemini-3.5-flash-lite",
+    "strategy": "schema_few_shot",
+    "context": "basic",
+    "chunking": "full",
+    "postprocess": true,
+    "verify": true,
+    "tag": "rep1"
+   },
+   "n_docs": 20,
+   "complete_docs": 20,
+   "failed_calls": 0,
+   "calls": 20,
+   "span": {
+    "p": 0.8339,
+    "r": 0.6051,
+    "f1": 0.7013,
+    "tp": 236,
+    "fp": 47,
+    "fn": 154
+   },
+   "value": {
+    "p": 0.8904,
+    "r": 0.8784,
+    "f1": 0.8844,
+    "tp": 130,
+    "fp": 16,
+    "fn": 18
+   },
+   "presence_accuracy": 0.9,
+   "span_f1_by_field": {
+    "document_name": 1.0,
+    "parties": 0.9318,
+    "agreement_date": 0.7778,
+    "effective_date": 0.6111,
+    "expiration_date": 0.7778,
+    "renewal_term": 0.6087,
+    "notice_to_terminate_renewal": 0.875,
+    "governing_law": 0.8333,
+    "warranty_duration": 0.1739,
+    "anti_assignment": 0.7692,
+    "license_grant": 0.4348,
+    "cap_on_liability": 0.5833,
+    "termination_for_convenience": 0.6154,
+    "audit_rights": 0.3846,
+    "exclusivity": 0.4
+   },
+   "value_f1_by_field": {
+    "document_name": 1.0,
+    "parties": 0.8409,
+    "agreement_date": 0.9375,
+    "effective_date": 0.8387,
+    "expiration_date": 0.9091,
+    "renewal_term": 0.8571,
+    "notice_to_terminate_renewal": 0.8571,
+    "governing_law": 0.8571
+   },
+   "schema_compliance": 0.95,
+   "valid_json": 1.0,
+   "hallucination_rate_before_verify": 0.016,
+   "quotes_not_in_document": 3,
+   "rejection_rate": 0.45,
+   "not_processed_field_rate": 0.01,
+   "input_tokens_per_doc": 14118,
+   "output_tokens_per_doc": 1343,
+   "llm_seconds_per_doc": 3.26,
+   "local_seconds_per_doc": 0.004,
+   "usd_per_1000_docs_paid_tier": 7.59
+  },
+  "no_context@validation": {
+   "config": {
+    "name": "no_context",
+    "model": "gemini-3.5-flash-lite",
+    "strategy": "schema_few_shot",
+    "context": "none",
+    "chunking": "full",
+    "postprocess": true,
+    "verify": true,
+    "tag": ""
+   },
+   "n_docs": 102,
+   "complete_docs": 102,
+   "failed_calls": 0,
+   "calls": 102,
+   "span": {
+    "p": 0.7597,
+    "r": 0.5976,
+    "f1": 0.669,
+    "tp": 1053,
+    "fp": 333,
+    "fn": 709
+   },
+   "value": {
+    "p": 0.8469,
+    "r": 0.8657,
+    "f1": 0.8562,
+    "tp": 625,
+    "fp": 113,
+    "fn": 97
+   },
+   "presence_accuracy": 0.9124,
+   "span_f1_by_field": {
+    "document_name": 0.9163,
+    "parties": 0.8421,
+    "agreement_date": 0.7143,
+    "effective_date": 0.4891,
+    "expiration_date": 0.6559,
+    "renewal_term": 0.5591,
+    "notice_to_terminate_renewal": 0.5769,
+    "governing_law": 0.8432,
+    "warranty_duration": 0.1724,
+    "anti_assignment": 0.6667,
+    "license_grant": 0.5617,
+    "cap_on_liability": 0.4516,
+    "termination_for_convenience": 0.6742,
+    "audit_rights": 0.4084,
+    "exclusivity": 0.3134
+   },
+   "value_f1_by_field": {
+    "document_name": 0.8713,
+    "parties": 0.8064,
+    "agreement_date": 0.8764,
+    "effective_date": 0.8489,
+    "expiration_date": 0.8345,
+    "renewal_term": 0.9383,
+    "notice_to_terminate_renewal": 0.8936,
+    "governing_law": 0.9364
+   },
+   "schema_compliance": 0.8627,
+   "valid_json": 1.0,
+   "hallucination_rate_before_verify": 0.0347,
+   "quotes_not_in_document": 3,
+   "rejection_rate": 0.4118,
+   "not_processed_field_rate": 0.002,
+   "input_tokens_per_doc": 13219,
+   "output_tokens_per_doc": 1233,
+   "llm_seconds_per_doc": 3.12,
+   "local_seconds_per_doc": 0.003,
+   "usd_per_1000_docs_paid_tier": 7.05
+  },
+  "no_context@subset": {
+   "config": {
+    "name": "no_context",
+    "model": "gemini-3.5-flash-lite",
+    "strategy": "schema_few_shot",
+    "context": "none",
+    "chunking": "full",
+    "postprocess": true,
+    "verify": true,
+    "tag": ""
+   },
+   "n_docs": 20,
+   "complete_docs": 20,
+   "failed_calls": 0,
+   "calls": 20,
+   "span": {
+    "p": 0.7904,
+    "r": 0.5513,
+    "f1": 0.6495,
+    "tp": 215,
+    "fp": 57,
+    "fn": 175
+   },
+   "value": {
+    "p": 0.8912,
+    "r": 0.8851,
+    "f1": 0.8881,
+    "tp": 131,
+    "fp": 16,
+    "fn": 17
+   },
+   "presence_accuracy": 0.9033,
+   "span_f1_by_field": {
+    "document_name": 1.0,
+    "parties": 0.8876,
+    "agreement_date": 0.6842,
+    "effective_date": 0.6111,
+    "expiration_date": 0.6667,
+    "renewal_term": 0.5,
+    "notice_to_terminate_renewal": 0.625,
+    "governing_law": 0.7222,
+    "warranty_duration": 0.1739,
+    "anti_assignment": 0.7895,
+    "license_grant": 0.4118,
+    "cap_on_liability": 0.5217,
+    "termination_for_convenience": 0.5714,
+    "audit_rights": 0.32,
+    "exclusivity": 0.3571
+   },
+   "value_f1_by_field": {
+    "document_name": 1.0,
+    "parties": 0.8182,
+    "agreement_date": 0.875,
+    "effective_date": 0.9032,
+    "expiration_date": 0.9697,
+    "renewal_term": 0.9091,
+    "notice_to_terminate_renewal": 0.8571,
+    "governing_law": 0.8571
+   },
+   "schema_compliance": 0.85,
+   "valid_json": 1.0,
+   "hallucination_rate_before_verify": 0.0,
+   "quotes_not_in_document": 0,
+   "rejection_rate": 0.3,
+   "not_processed_field_rate": 0.0,
+   "input_tokens_per_doc": 13629,
+   "output_tokens_per_doc": 1262,
+   "llm_seconds_per_doc": 3.23,
+   "local_seconds_per_doc": 0.003,
+   "usd_per_1000_docs_paid_tier": 7.24
+  },
+  "zero_shot@validation": {
+   "config": {
+    "name": "zero_shot",
+    "model": "gemini-3.5-flash-lite",
+    "strategy": "zero_shot",
+    "context": "basic",
+    "chunking": "full",
+    "postprocess": true,
+    "verify": true,
+    "tag": ""
+   },
+   "n_docs": 102,
+   "complete_docs": 102,
+   "failed_calls": 0,
+   "calls": 102,
+   "span": {
+    "p": 0.7684,
+    "r": 0.6158,
+    "f1": 0.6837,
+    "tp": 1085,
+    "fp": 327,
+    "fn": 677
+   },
+   "value": {
+    "p": 0.8814,
+    "r": 0.8643,
+    "f1": 0.8727,
+    "tp": 624,
+    "fp": 84,
+    "fn": 98
+   },
+   "presence_accuracy": 0.8987,
+   "span_f1_by_field": {
+    "document_name": 0.9126,
+    "parties": 0.9474,
+    "agreement_date": 0.4694,
+    "effective_date": 0.4111,
+    "expiration_date": 0.6851,
+    "renewal_term": 0.5263,
+    "notice_to_terminate_renewal": 0.6667,
+    "governing_law": 0.9206,
+    "warranty_duration": 0.1846,
+    "anti_assignment": 0.6346,
+    "license_grant": 0.5175,
+    "cap_on_liability": 0.4803,
+    "termination_for_convenience": 0.6279,
+    "audit_rights": 0.4021,
+    "exclusivity": 0.3433
+   },
+   "value_f1_by_field": {
+    "document_name": 0.8824,
+    "parties": 0.8505,
+    "agreement_date": 0.8506,
+    "effective_date": 0.8444,
+    "expiration_date": 0.8321,
+    "renewal_term": 0.95,
+    "notice_to_terminate_renewal": 0.898,
+    "governing_law": 0.9545
+   },
+   "schema_compliance": 0.7353,
+   "valid_json": 1.0,
+   "hallucination_rate_before_verify": 0.0384,
+   "quotes_not_in_document": 3,
+   "rejection_rate": 0.4902,
+   "not_processed_field_rate": 0.0033,
+   "input_tokens_per_doc": 11271,
+   "output_tokens_per_doc": 1369,
+   "llm_seconds_per_doc": 3.69,
+   "local_seconds_per_doc": 0.004,
+   "usd_per_1000_docs_paid_tier": 6.8
+  },
+  "zero_shot@subset": {
+   "config": {
+    "name": "zero_shot",
+    "model": "gemini-3.5-flash-lite",
+    "strategy": "zero_shot",
+    "context": "basic",
+    "chunking": "full",
+    "postprocess": true,
+    "verify": true,
+    "tag": ""
+   },
+   "n_docs": 20,
+   "complete_docs": 20,
+   "failed_calls": 0,
+   "calls": 20,
+   "span": {
+    "p": 0.7885,
+    "r": 0.5641,
+    "f1": 0.6577,
+    "tp": 220,
+    "fp": 59,
+    "fn": 170
+   },
+   "value": {
+    "p": 0.9184,
+    "r": 0.9122,
+    "f1": 0.9153,
+    "tp": 135,
+    "fp": 12,
+    "fn": 13
+   },
+   "presence_accuracy": 0.8867,
+   "span_f1_by_field": {
+    "document_name": 1.0,
+    "parties": 0.9257,
+    "agreement_date": 0.6111,
+    "effective_date": 0.5556,
+    "expiration_date": 0.7778,
+    "renewal_term": 0.48,
+    "notice_to_terminate_renewal": 0.75,
+    "governing_law": 0.8649,
+    "warranty_duration": 0.24,
+    "anti_assignment": 0.5789,
+    "license_grant": 0.3636,
+    "cap_on_liability": 0.5106,
+    "termination_for_convenience": 0.4286,
+    "audit_rights": 0.36,
+    "exclusivity": 0.4286
+   },
+   "value_f1_by_field": {
+    "document_name": 1.0,
+    "parties": 0.8409,
+    "agreement_date": 0.9677,
+    "effective_date": 0.9032,
+    "expiration_date": 0.9697,
+    "renewal_term": 0.9524,
+    "notice_to_terminate_renewal": 0.8571,
+    "governing_law": 0.9189
+   },
+   "schema_compliance": 0.7,
+   "valid_json": 1.0,
+   "hallucination_rate_before_verify": 0.016,
+   "quotes_not_in_document": 0,
+   "rejection_rate": 0.4,
+   "not_processed_field_rate": 0.0067,
+   "input_tokens_per_doc": 11681,
+   "output_tokens_per_doc": 1390,
+   "llm_seconds_per_doc": 3.4,
+   "local_seconds_per_doc": 0.004,
+   "usd_per_1000_docs_paid_tier": 6.98
+  },
+  "chunks@subset": {
+   "config": {
+    "name": "chunks",
+    "model": "gemini-3.5-flash-lite",
+    "strategy": "schema_few_shot",
+    "context": "basic",
+    "chunking": "section",
+    "postprocess": true,
+    "verify": true,
+    "tag": ""
+   },
+   "n_docs": 20,
+   "complete_docs": 20,
+   "failed_calls": 0,
+   "calls": 70,
+   "span": {
+    "p": 0.7722,
+    "r": 0.6692,
+    "f1": 0.717,
+    "tp": 261,
+    "fp": 77,
+    "fn": 129
+   },
+   "value": {
+    "p": 0.8516,
+    "r": 0.8919,
+    "f1": 0.8713,
+    "tp": 132,
+    "fp": 23,
+    "fn": 16
+   },
+   "presence_accuracy": 0.9033,
+   "span_f1_by_field": {
+    "document_name": 0.9756,
+    "parties": 0.9385,
+    "agreement_date": 0.7,
+    "effective_date": 0.7179,
+    "expiration_date": 0.8,
+    "renewal_term": 0.75,
+    "notice_to_terminate_renewal": 0.875,
+    "governing_law": 0.8889,
+    "warranty_duration": 0.1667,
+    "anti_assignment": 0.6087,
+    "license_grant": 0.5714,
+    "cap_on_liability": 0.6154,
+    "termination_for_convenience": 0.6154,
+    "audit_rights": 0.4746,
+    "exclusivity": 0.4242
+   },
+   "value_f1_by_field": {
+    "document_name": 1.0,
+    "parties": 0.7677,
+    "agreement_date": 0.9375,
+    "effective_date": 0.9655,
+    "expiration_date": 0.9091,
+    "renewal_term": 0.8571,
+    "notice_to_terminate_renewal": 0.8571,
+    "governing_law": 0.8571
+   },
+   "schema_compliance": 0.9,
+   "valid_json": 1.0,
+   "hallucination_rate_before_verify": 0.0163,
+   "quotes_not_in_document": 2,
+   "rejection_rate": 0.4,
+   "not_processed_field_rate": 0.0067,
+   "input_tokens_per_doc": 23040,
+   "output_tokens_per_doc": 3152,
+   "llm_seconds_per_doc": 8.42,
+   "local_seconds_per_doc": 0.004,
+   "usd_per_1000_docs_paid_tier": 14.79
+  },
+  "flash_lite_3_1@validation": {
+   "config": {
+    "name": "flash_lite_3_1",
+    "model": "gemini-3.1-flash-lite",
+    "strategy": "schema_few_shot",
+    "context": "basic",
+    "chunking": "full",
+    "postprocess": true,
+    "verify": true,
+    "tag": ""
+   },
+   "n_docs": 102,
+   "complete_docs": 102,
+   "failed_calls": 0,
+   "calls": 102,
+   "span": {
+    "p": 0.7381,
+    "r": 0.6271,
+    "f1": 0.6781,
+    "tp": 1105,
+    "fp": 392,
+    "fn": 657
+   },
+   "value": {
+    "p": 0.869,
+    "r": 0.8726,
+    "f1": 0.8708,
+    "tp": 630,
+    "fp": 95,
+    "fn": 92
+   },
+   "presence_accuracy": 0.8941,
+   "span_f1_by_field": {
+    "document_name": 0.9366,
+    "parties": 0.9089,
+    "agreement_date": 0.4925,
+    "effective_date": 0.3915,
+    "expiration_date": 0.6813,
+    "renewal_term": 0.4301,
+    "notice_to_terminate_renewal": 0.6415,
+    "governing_law": 0.8925,
+    "warranty_duration": 0.1311,
+    "anti_assignment": 0.7434,
+    "license_grant": 0.5424,
+    "cap_on_liability": 0.502,
+    "termination_for_convenience": 0.7097,
+    "audit_rights": 0.4249,
+    "exclusivity": 0.3522
+   },
+   "value_f1_by_field": {
+    "document_name": 0.8824,
+    "parties": 0.834,
+    "agreement_date": 0.8989,
+    "effective_date": 0.8392,
+    "expiration_date": 0.8406,
+    "renewal_term": 0.9383,
+    "notice_to_terminate_renewal": 0.875,
+    "governing_law": 0.948
+   },
+   "schema_compliance": 0.8137,
+   "valid_json": 1.0,
+   "hallucination_rate_before_verify": 0.0359,
+   "quotes_not_in_document": 4,
+   "rejection_rate": 0.3922,
+   "not_processed_field_rate": 0.002,
+   "input_tokens_per_doc": 13708,
+   "output_tokens_per_doc": 1225,
+   "llm_seconds_per_doc": 2.82,
+   "local_seconds_per_doc": 0.003,
+   "usd_per_1000_docs_paid_tier": 5.26
+  },
+  "flash_lite_3_1@subset": {
+   "config": {
+    "name": "flash_lite_3_1",
+    "model": "gemini-3.1-flash-lite",
+    "strategy": "schema_few_shot",
+    "context": "basic",
+    "chunking": "full",
+    "postprocess": true,
+    "verify": true,
+    "tag": ""
+   },
+   "n_docs": 20,
+   "complete_docs": 20,
+   "failed_calls": 0,
+   "calls": 20,
+   "span": {
+    "p": 0.7303,
+    "r": 0.5692,
+    "f1": 0.6398,
+    "tp": 222,
+    "fp": 82,
+    "fn": 168
+   },
+   "value": {
+    "p": 0.9048,
+    "r": 0.8986,
+    "f1": 0.9017,
+    "tp": 133,
+    "fp": 14,
+    "fn": 15
+   },
+   "presence_accuracy": 0.8867,
+   "span_f1_by_field": {
+    "document_name": 1.0,
+    "parties": 0.9318,
+    "agreement_date": 0.5405,
+    "effective_date": 0.4103,
+    "expiration_date": 0.6486,
+    "renewal_term": 0.25,
+    "notice_to_terminate_renewal": 0.75,
+    "governing_law": 0.8421,
+    "warranty_duration": 0.16,
+    "anti_assignment": 0.7619,
+    "license_grant": 0.3944,
+    "cap_on_liability": 0.5714,
+    "termination_for_convenience": 0.6154,
+    "audit_rights": 0.3396,
+    "exclusivity": 0.3529
+   },
+   "value_f1_by_field": {
+    "document_name": 1.0,
+    "parties": 0.8182,
+    "agreement_date": 0.9677,
+    "effective_date": 0.9032,
+    "expiration_date": 1.0,
+    "renewal_term": 0.9091,
+    "notice_to_terminate_renewal": 0.8571,
+    "governing_law": 0.8571
+   },
+   "schema_compliance": 0.8,
+   "valid_json": 1.0,
+   "hallucination_rate_before_verify": 0.0234,
+   "quotes_not_in_document": 1,
+   "rejection_rate": 0.4,
+   "not_processed_field_rate": 0.0,
+   "input_tokens_per_doc": 14118,
+   "output_tokens_per_doc": 1279,
+   "llm_seconds_per_doc": 2.88,
+   "local_seconds_per_doc": 0.003,
+   "usd_per_1000_docs_paid_tier": 5.45
+  },
+  "flash_3_5@subset": {
+   "config": {
+    "name": "flash_3_5",
+    "model": "gemini-3.5-flash",
+    "strategy": "schema_few_shot",
+    "context": "basic",
+    "chunking": "full",
+    "postprocess": true,
+    "verify": true,
+    "tag": ""
+   },
+   "n_docs": 20,
+   "complete_docs": 20,
+   "failed_calls": 0,
+   "calls": 20,
+   "span": {
+    "p": 0.7588,
+    "r": 0.6615,
+    "f1": 0.7068,
+    "tp": 258,
+    "fp": 82,
+    "fn": 132
+   },
+   "value": {
+    "p": 0.8881,
+    "r": 0.8581,
+    "f1": 0.8729,
+    "tp": 127,
+    "fp": 16,
+    "fn": 21
+   },
+   "presence_accuracy": 0.8933,
+   "span_f1_by_field": {
+    "document_name": 1.0,
+    "parties": 0.904,
+    "agreement_date": 0.7368,
+    "effective_date": 0.5789,
+    "expiration_date": 0.7179,
+    "renewal_term": 0.75,
+    "notice_to_terminate_renewal": 0.9333,
+    "governing_law": 0.9143,
+    "warranty_duration": 0.2963,
+    "anti_assignment": 0.6957,
+    "license_grant": 0.5263,
+    "cap_on_liability": 0.6885,
+    "termination_for_convenience": 0.6154,
+    "audit_rights": 0.4444,
+    "exclusivity": 0.4255
+   },
+   "value_f1_by_field": {
+    "document_name": 1.0,
+    "parties": 0.8182,
+    "agreement_date": 0.7742,
+    "effective_date": 0.9032,
+    "expiration_date": 0.875,
+    "renewal_term": 0.8571,
+    "notice_to_terminate_renewal": 0.9231,
+    "governing_law": 0.9143
+   },
+   "schema_compliance": 0.9,
+   "valid_json": 1.0,
+   "hallucination_rate_before_verify": 0.0163,
+   "quotes_not_in_document": 1,
+   "rejection_rate": 0.5,
+   "not_processed_field_rate": 0.0033,
+   "input_tokens_per_doc": 14118,
+   "output_tokens_per_doc": 1532,
+   "llm_seconds_per_doc": 16.28,
+   "local_seconds_per_doc": 0.004,
+   "usd_per_1000_docs_paid_tier": null
+  },
+  "no_verify@validation": {
+   "config": {
+    "name": "no_verify",
+    "model": "gemini-3.5-flash-lite",
+    "strategy": "schema_few_shot",
+    "context": "basic",
+    "chunking": "full",
+    "postprocess": true,
+    "verify": false,
+    "tag": ""
+   },
+   "n_docs": 102,
+   "complete_docs": 102,
+   "failed_calls": 0,
+   "calls": 102,
+   "span": {
+    "p": 0.7971,
+    "r": 0.6334,
+    "f1": 0.7059,
+    "tp": 1116,
+    "fp": 284,
+    "fn": 646
+   },
+   "value": {
+    "p": 0.8358,
+    "r": 0.867,
+    "f1": 0.8511,
+    "tp": 626,
+    "fp": 123,
+    "fn": 96
+   },
+   "presence_accuracy": 0.9105,
+   "span_f1_by_field": {
+    "document_name": 0.9216,
+    "parties": 0.8917,
+    "agreement_date": 0.6702,
+    "effective_date": 0.5444,
+    "expiration_date": 0.6667,
+    "renewal_term": 0.6383,
+    "notice_to_terminate_renewal": 0.7037,
+    "governing_law": 0.8804,
+    "warranty_duration": 0.1724,
+    "anti_assignment": 0.7009,
+    "license_grant": 0.5517,
+    "cap_on_liability": 0.5133,
+    "termination_for_convenience": 0.7045,
+    "audit_rights": 0.4516,
+    "exclusivity": 0.4
+   },
+   "value_f1_by_field": {
+    "document_name": 0.867,
+    "parties": 0.8016,
+    "agreement_date": 0.8701,
+    "effective_date": 0.8732,
+    "expiration_date": 0.8451,
+    "renewal_term": 0.8706,
+    "notice_to_terminate_renewal": 0.8571,
+    "governing_law": 0.931
+   },
+   "schema_compliance": 0.8824,
+   "valid_json": 1.0,
+   "hallucination_rate_before_verify": 0.0401,
+   "quotes_not_in_document": 7,
+   "rejection_rate": 0.3235,
+   "not_processed_field_rate": 0.0046,
+   "input_tokens_per_doc": 13708,
+   "output_tokens_per_doc": 1288,
+   "llm_seconds_per_doc": 3.93,
+   "local_seconds_per_doc": 0.003,
+   "usd_per_1000_docs_paid_tier": 7.33
+  },
+  "no_verify@subset": {
+   "config": {
+    "name": "no_verify",
+    "model": "gemini-3.5-flash-lite",
+    "strategy": "schema_few_shot",
+    "context": "basic",
+    "chunking": "full",
+    "postprocess": true,
+    "verify": false,
+    "tag": ""
+   },
+   "n_docs": 20,
+   "complete_docs": 20,
+   "failed_calls": 0,
+   "calls": 20,
+   "span": {
+    "p": 0.8478,
+    "r": 0.6,
+    "f1": 0.7027,
+    "tp": 234,
+    "fp": 42,
+    "fn": 156
+   },
+   "value": {
+    "p": 0.8966,
+    "r": 0.8784,
+    "f1": 0.8874,
+    "tp": 130,
+    "fp": 15,
+    "fn": 18
+   },
+   "presence_accuracy": 0.9033,
+   "span_f1_by_field": {
+    "document_name": 1.0,
+    "parties": 0.9195,
+    "agreement_date": 0.8333,
+    "effective_date": 0.6286,
+    "expiration_date": 0.7429,
+    "renewal_term": 0.6957,
+    "notice_to_terminate_renewal": 0.875,
+    "governing_law": 0.8571,
+    "warranty_duration": 0.087,
+    "anti_assignment": 0.7692,
+    "license_grant": 0.4348,
+    "cap_on_liability": 0.6122,
+    "termination_for_convenience": 0.6154,
+    "audit_rights": 0.36,
+    "exclusivity": 0.4138
+   },
+   "value_f1_by_field": {
+    "document_name": 1.0,
+    "parties": 0.8182,
+    "agreement_date": 0.9375,
+    "effective_date": 0.9333,
+    "expiration_date": 0.9091,
+    "renewal_term": 0.8571,
+    "notice_to_terminate_renewal": 0.8571,
+    "governing_law": 0.8571
+   },
+   "schema_compliance": 0.9,
+   "valid_json": 1.0,
+   "hallucination_rate_before_verify": 0.0,
+   "quotes_not_in_document": 2,
+   "rejection_rate": 0.4,
+   "not_processed_field_rate": 0.01,
+   "input_tokens_per_doc": 14118,
+   "output_tokens_per_doc": 1328,
+   "llm_seconds_per_doc": 3.72,
+   "local_seconds_per_doc": 0.003,
+   "usd_per_1000_docs_paid_tier": 7.56
+  },
+  "no_postprocess@validation": {
+   "config": {
+    "name": "no_postprocess",
+    "model": "gemini-3.5-flash-lite",
+    "strategy": "schema_few_shot",
+    "context": "basic",
+    "chunking": "full",
+    "postprocess": false,
+    "verify": false,
+    "tag": ""
+   },
+   "n_docs": 102,
+   "complete_docs": 102,
+   "failed_calls": 0,
+   "calls": 102,
+   "span": {
+    "p": 0.7977,
+    "r": 0.6379,
+    "f1": 0.7089,
+    "tp": 1124,
+    "fp": 285,
+    "fn": 638
+   },
+   "value": {
+    "p": 0.8351,
+    "r": 0.8698,
+    "f1": 0.8521,
+    "tp": 628,
+    "fp": 124,
+    "fn": 94
+   },
+   "presence_accuracy": 0.9111,
+   "span_f1_by_field": {
+    "document_name": 0.9216,
+    "parties": 0.8932,
+    "agreement_date": 0.6597,
+    "effective_date": 0.5414,
+    "expiration_date": 0.6848,
+    "renewal_term": 0.6526,
+    "notice_to_terminate_renewal": 0.7037,
+    "governing_law": 0.8696,
+    "warranty_duration": 0.1724,
+    "anti_assignment": 0.7248,
+    "license_grant": 0.5517,
+    "cap_on_liability": 0.5198,
+    "termination_for_convenience": 0.7126,
+    "audit_rights": 0.4516,
+    "exclusivity": 0.403
+   },
+   "value_f1_by_field": {
+    "document_name": 0.867,
+    "parties": 0.8016,
+    "agreement_date": 0.8701,
+    "effective_date": 0.8671,
+    "expiration_date": 0.8531,
+    "renewal_term": 0.8837,
+    "notice_to_terminate_renewal": 0.8571,
+    "governing_law": 0.931
+   },
+   "schema_compliance": 0.8824,
+   "valid_json": 1.0,
+   "hallucination_rate_before_verify": null,
+   "quotes_not_in_document": 0,
+   "rejection_rate": null,
+   "not_processed_field_rate": 0.0,
+   "input_tokens_per_doc": 13708,
+   "output_tokens_per_doc": 1288,
+   "llm_seconds_per_doc": 3.93,
+   "local_seconds_per_doc": 0.002,
+   "usd_per_1000_docs_paid_tier": 7.33
+  },
+  "no_postprocess@subset": {
+   "config": {
+    "name": "no_postprocess",
+    "model": "gemini-3.5-flash-lite",
+    "strategy": "schema_few_shot",
+    "context": "basic",
+    "chunking": "full",
+    "postprocess": false,
+    "verify": false,
+    "tag": ""
+   },
+   "n_docs": 20,
+   "complete_docs": 20,
+   "failed_calls": 0,
+   "calls": 20,
+   "span": {
+    "p": 0.8489,
+    "r": 0.6051,
+    "f1": 0.7066,
+    "tp": 236,
+    "fp": 42,
+    "fn": 154
+   },
+   "value": {
+    "p": 0.8973,
+    "r": 0.8851,
+    "f1": 0.8912,
+    "tp": 131,
+    "fp": 15,
+    "fn": 17
+   },
+   "presence_accuracy": 0.9,
+   "span_f1_by_field": {
+    "document_name": 1.0,
+    "parties": 0.9257,
+    "agreement_date": 0.8333,
+    "effective_date": 0.6286,
+    "expiration_date": 0.7222,
+    "renewal_term": 0.75,
+    "notice_to_terminate_renewal": 0.875,
+    "governing_law": 0.8571,
+    "warranty_duration": 0.087,
+    "anti_assignment": 0.7692,
+    "license_grant": 0.4348,
+    "cap_on_liability": 0.6122,
+    "termination_for_convenience": 0.6154,
+    "audit_rights": 0.36,
+    "exclusivity": 0.4286
+   },
+   "value_f1_by_field": {
+    "document_name": 1.0,
+    "parties": 0.8182,
+    "agreement_date": 0.9375,
+    "effective_date": 0.9333,
+    "expiration_date": 0.9091,
+    "renewal_term": 0.9091,
+    "notice_to_terminate_renewal": 0.8571,
+    "governing_law": 0.8571
+   },
+   "schema_compliance": 0.9,
+   "valid_json": 1.0,
+   "hallucination_rate_before_verify": null,
+   "quotes_not_in_document": 0,
+   "rejection_rate": null,
+   "not_processed_field_rate": 0.0,
+   "input_tokens_per_doc": 14118,
+   "output_tokens_per_doc": 1328,
+   "llm_seconds_per_doc": 3.72,
+   "local_seconds_per_doc": 0.003,
+   "usd_per_1000_docs_paid_tier": 7.56
+  },
+  "hybrid@subset": {
+   "span": {
+    "p": 0.7819,
+    "r": 0.6436,
+    "f1": 0.706,
+    "tp": 251,
+    "fp": 70,
+    "fn": 139
+   },
+   "value": {
+    "p": 0.8966,
+    "r": 0.8784,
+    "f1": 0.8874,
+    "tp": 130,
+    "fp": 15,
+    "fn": 18
+   },
+   "presence_accuracy": 0.91,
+   "span_f1_by_field": {
+    "document_name": 1.0,
+    "parties": 0.9195,
+    "agreement_date": 0.8333,
+    "effective_date": 0.6286,
+    "expiration_date": 0.7429,
+    "renewal_term": 0.6957,
+    "notice_to_terminate_renewal": 0.875,
+    "governing_law": 0.8571,
+    "warranty_duration": 0.087,
+    "anti_assignment": 0.6087,
+    "license_grant": 0.5714,
+    "cap_on_liability": 0.6154,
+    "termination_for_convenience": 0.6154,
+    "audit_rights": 0.4746,
+    "exclusivity": 0.4242
+   },
+   "input_tokens_per_doc": 37158,
+   "output_tokens_per_doc": 4480,
+   "usd_per_1000_docs_paid_tier": 22.35
+  }
+ },
+ "vs_default": {
+  "default_rep1@validation vs default@validation": {
+   "span": {
+    "low": -0.017,
+    "high": 0.013,
+    "share_better": 0.441
+   },
+   "value": {
+    "low": -0.005,
+    "high": 0.015,
+    "share_better": 0.853
+   }
+  },
+  "default_rep1@subset vs default@subset": {
+   "span": {
+    "low": -0.02,
+    "high": 0.02,
+    "share_better": 0.447
+   },
+   "value": {
+    "low": -0.02,
+    "high": 0.02,
+    "share_better": 0.349
+   }
+  },
+  "no_context@validation vs default@validation": {
+   "span": {
+    "low": -0.056,
+    "high": -0.017,
+    "share_better": 0.0
+   },
+   "value": {
+    "low": -0.003,
+    "high": 0.014,
+    "share_better": 0.909
+   }
+  },
+  "no_context@subset vs default@subset": {
+   "span": {
+    "low": -0.101,
+    "high": -0.007,
+    "share_better": 0.014
+   },
+   "value": {
+    "low": -0.012,
+    "high": 0.014,
+    "share_better": 0.535
+   }
+  },
+  "zero_shot@validation vs default@validation": {
+   "span": {
+    "low": -0.042,
+    "high": -0.001,
+    "share_better": 0.021
+   },
+   "value": {
+    "low": -0.001,
+    "high": 0.054,
+    "share_better": 0.964
+   }
+  },
+  "zero_shot@subset vs default@subset": {
+   "span": {
+    "low": -0.091,
+    "high": -0.005,
+    "share_better": 0.013
+   },
+   "value": {
+    "low": 0.006,
+    "high": 0.053,
+    "share_better": 0.994
+   }
+  },
+  "chunks@subset vs default@subset": {
+   "span": {
+    "low": -0.023,
+    "high": 0.054,
+    "share_better": 0.753
+   },
+   "value": {
+    "low": -0.035,
+    "high": 0.003,
+    "share_better": 0.045
+   }
+  },
+  "flash_lite_3_1@validation vs default@validation": {
+   "span": {
+    "low": -0.05,
+    "high": -0.005,
+    "share_better": 0.008
+   },
+   "value": {
+    "low": -0.001,
+    "high": 0.048,
+    "share_better": 0.969
+   }
+  },
+  "flash_lite_3_1@subset vs default@subset": {
+   "span": {
+    "low": -0.1,
+    "high": -0.029,
+    "share_better": 0.0
+   },
+   "value": {
+    "low": -0.007,
+    "high": 0.047,
+    "share_better": 0.847
+   }
+  },
+  "flash_3_5@subset vs default@subset": {
+   "span": {
+    "low": -0.036,
+    "high": 0.044,
+    "share_better": 0.561
+   },
+   "value": {
+    "low": -0.039,
+    "high": 0.008,
+    "share_better": 0.101
+   }
+  },
+  "no_verify@validation vs default@validation": {
+   "span": {
+    "low": 0.0,
+    "high": 0.0,
+    "share_better": 0.0
+   },
+   "value": {
+    "low": -0.006,
+    "high": 0.007,
+    "share_better": 0.576
+   }
+  },
+  "no_verify@subset vs default@subset": {
+   "span": {
+    "low": 0.0,
+    "high": 0.0,
+    "share_better": 0.0
+   },
+   "value": {
+    "low": 0.0,
+    "high": 0.0,
+    "share_better": 0.0
+   }
+  },
+  "no_postprocess@validation vs default@validation": {
+   "span": {
+    "low": -0.001,
+    "high": 0.007,
+    "share_better": 0.95
+   },
+   "value": {
+    "low": -0.005,
+    "high": 0.008,
+    "share_better": 0.684
+   }
+  },
+  "no_postprocess@subset vs default@subset": {
+   "span": {
+    "low": -0.001,
+    "high": 0.01,
+    "share_better": 0.894
+   },
+   "value": {
+    "low": 0.0,
+    "high": 0.012,
+    "share_better": 0.645
+   }
+  },
+  "hybrid@subset vs default@subset": {
+   "span": {
+    "low": -0.024,
+    "high": 0.038,
+    "share_better": 0.551
+   },
+   "value": {
+    "low": 0.0,
+    "high": 0.0,
+    "share_better": 0.0
+   }
+  }
+ },
+ "gemma_partial": {
+  "subset_contracts": 20,
+  "finished": 8,
+  "titles": [
+   "BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT",
+   "LEGACYTECHNOLOGYHOLDINGS,INC_12_09_2005-EX-10.2-DISTRIBUTOR AGREEMENT",
+   "Loop Industries, Inc. - Marketing Agreement",
+   "NETZEEINC_11_14_2002-EX-10.3-MAINTENANCE AGREEMENT",
+   "SteelVaultCorp_20081224_10-K_EX-10.16_3074935_EX-10.16_Affiliate Agreement",
+   "VNUE,INC_07_10_2015-EX-10.1-SPONSORSHIP AGREEMENT",
+   "VnueInc_20150914_8-K_EX-10.1_9259571_EX-10.1_Promotion Agreement",
+   "WELLSFARGOMORTGAGEBACKEDSECURITIES2006-6TRUST_05_11_2006-EX-10.3-Yield Maintenance Agreement"
+  ],
+  "not_finished": {
+   "BELLICUMPHARMACEUTICALS,INC_05_07_2019-EX-10.1-Supply Agreement": "429 input tokens per minute",
+   "CardlyticsInc_20180112_S-1_EX-10.16_11002987_EX-10.16_Maintenance Agreement1": "429 input tokens per minute",
+   "FIDELITYNATIONALINFORMATIONSERVICES,INC_08_05_2009-EX-10.3-INTELLECTUAL PROPERTY AGREEMENT": "429 input tokens per minute",
+   "Freecook_20180605_S-1_EX-10.3_11233807_EX-10.3_Hosting Agreement": "503 server busy",
+   "GpaqAcquisitionHoldingsInc_20200123_S-4A_EX-10.6_11951677_EX-10.6_License Agreement": "429 input tokens per minute",
+   "INKTOMICORP_06_08_1998-EX-10.14-SOFTWARE HOSTING AGREEMENT": "429 input tokens per minute",
+   "INTRICONCORP_03_10_2009-EX-10.22-Strategic Alliance Agreement": "429 input tokens per minute",
+   "RandWorldwideInc_20010402_8-KA_EX-10.2_2102464_EX-10.2_Co-Branding Agreement": "429 input tokens per minute",
+   "TomOnlineInc_20060501_20-F_EX-4.46_749700_EX-4.46_Co-Branding Agreement": "429 input tokens per minute",
+   "UsioInc_20040428_SB-2_EX-10.11_1723988_EX-10.11_Affiliate Agreement 2": "503 server busy",
+   "VISIUMTECHNOLOGIES,INC_10_20_2004-EX-10.20-DISTRIBUTOR AGREEMENT": "429 input tokens per minute",
+   "XLITECHNOLOGIES,INC_12_02_2015-EX-10.02-STRATEGIC ALLIANCE AGREEMENT": "503 server busy"
+  },
+  "gemma": {
+   "span": {
+    "p": 0.7117,
+    "r": 0.767,
+    "f1": 0.7383,
+    "tp": 79,
+    "fp": 32,
+    "fn": 24
+   },
+   "value": {
+    "p": 0.95,
+    "r": 0.95,
+    "f1": 0.95,
+    "tp": 57,
+    "fp": 3,
+    "fn": 3
+   },
+   "schema_compliance": 1.0,
+   "input_tokens_per_doc": 10801,
+   "output_tokens_per_doc": 3190,
+   "llm_seconds_per_doc": 136.66
+  },
+  "default_same_contracts": {
+   "span": {
+    "p": 0.8137,
+    "r": 0.8058,
+    "f1": 0.8098,
+    "tp": 83,
+    "fp": 19,
+    "fn": 20
+   },
+   "value": {
+    "p": 0.9344,
+    "r": 0.95,
+    "f1": 0.9421,
+    "tp": 57,
+    "fp": 4,
+    "fn": 3
+   },
+   "schema_compliance": 0.875,
+   "input_tokens_per_doc": 7550,
+   "output_tokens_per_doc": 1223,
+   "llm_seconds_per_doc": 3.49
+  },
+  "gemma_vs_default": {
+   "span": {
+    "low": -0.147,
+    "high": 0.004,
+    "share_better": 0.033
+   },
+   "value": {
+    "low": 0.0,
+    "high": 0.026,
+    "share_better": 0.67
+   }
+  }
+ }
+}

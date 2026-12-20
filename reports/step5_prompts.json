@@ -1,0 +1,1231 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "step5-v1",
+ "contracts": [
+  "AtnInternationalInc_20191108_10-Q_EX-10.1_11878541_EX-10.1_Maintenance Agreement",
+  "AzulSa_20170303_F-1A_EX-10.3_9943903_EX-10.3_Maintenance Agreement1",
+  "BIOAMBERINC_04_10_2013-EX-10.34-DEVELOPMENT AGREEMENT - First Amendment",
+  "BLACKROCKMUNIHOLDINGSINVESTMENTQUALITYFUND_04_07_2020-EX-99.01-JOINT FILING AGREEMENT",
+  "BLUEROCKRESIDENTIALGROWTHREIT,INC_06_01_2016-EX-1.1-AGENCY AGREEMENT",
+  "CHAPARRALRESOURCESINC_03_30_2000-EX-10.66-TRANSPORTATION CONTRACT",
+  "HUBEIMINKANGPHARMACEUTICALLTD_09_19_2006-EX-10.1-OUTSOURCING AGREEMENT",
+  "HYPERIONSOFTWARECORP_09_28_1994-EX-10.47-EXCLUSIVE DISTRIBUTOR AGREEMENT",
+  "HertzGroupRealtyTrustInc_20190920_S-11A_EX-10.8_11816941_EX-10.8_Trademark License Agreement",
+  "ImineCorp_20180725_S-1_EX-10.5_11275970_EX-10.5_Distributor Agreement",
+  "KUBIENT,INC_07_02_2020-EX-10.14-MASTER SERVICES AGREEMENT_Part1",
+  "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+  "MOSSIMOINC_04_14_2000-EX-10.14-ENDORSEMENT AGREEMENT",
+  "NmfSlfIInc_20200115_10-12GA_EX-10.5_11946987_EX-10.5_Trademark License Agreement",
+  "SEPARATEACCOUNTIIOFAGL_05_02_2011-EX-99.(J)(4)-UNCONDITIONAL CAPITAL MAINTENANCE AGREEMENT",
+  "SFGFINANCIALCORP_05_12_2009-EX-10.1-SOFTWARE LICENSE AND MAINTENANCE AGREEMENT",
+  "TURNKEYCAPITAL,INC_07_20_2017-EX-1.1-Strategic Alliance Agreement",
+  "VERICELCORP_08_06_2019-EX-10.10-SUPPLY AGREEMENT",
+  "VIOLINMEMORYINC_12_12_2012-EX-10.14-SPONSORSHIP AGREEMENT",
+  "XENCORINC_10_25_2013-EX-10.24-COLLABORATION AGREEMENT (3)"
+ ],
+ "example_pool": [
+  "2ThemartComInc_19990826_10-12G_EX-10.10_6700288_EX-10.10_Co-Branding Agreement_ Agency Agreement",
+  "ACCURAYINC_09_01_2010-EX-10.31-DISTRIBUTOR AGREEMENT",
+  "ADMA BioManufacturing, LLC -  Amendment #3 to Manufacturing Agreement ",
+  "ATENTOSA_07_06_2020-EX-99.1-JOINT FILING AGREEMENT",
+  "Array BioPharma Inc. - LICENSE, DEVELOPMENT AND COMMERCIALIZATION AGREEMENT",
+  "BIOCEPTINC_08_19_2013-EX-10-COLLABORATION AGREEMENT",
+  "BloomEnergyCorp_20180321_DRSA (on S-1)_EX-10_11240356_EX-10_Maintenance Agreement",
+  "CHANGEPOINTCORP_03_08_2000-EX-10.6-LICENSE AND HOSTING AGREEMENT",
+  "CardlyticsInc_20180112_S-1_EX-10.16_11002987_EX-10.16_Maintenance Agreement4",
+  "Cerus Corporation - FIRST AMEND TO SUPPLY AND MANUFACTURING AGREEMENT",
+  "ConformisInc_20191101_10-Q_EX-10.6_11861402_EX-10.6_Development Agreement",
+  "DYNTEKINC_07_30_1999-EX-10-ONLINE HOSTING AGREEMENT",
+  "DataCallTechnologies_20060918_SB-2A_EX-10.9_944510_EX-10.9_Content License Agreement",
+  "ELFBEAUTY,INC_07_02_2020-EX-10.1-COOPERATION AGREEMENT",
+  "ENERGOUSCORP_03_16_2017-EX-10.24-STRATEGIC ALLIANCE AGREEMENT",
+  "EmmisCommunicationsCorp_20191125_8-K_EX-10.6_11906433_EX-10.6_Marketing Agreement",
+  "FTENETWORKS,INC_02_18_2016-EX-99.4-STRATEGIC ALLIANCE AGREEMENT",
+  "FUSIONPHARMACEUTICALSINC_06_05_2020-EX-10.17-Supply Agreement - FUSION",
+  "FulucaiProductionsLtd_20131223_10-Q_EX-10.9_8368347_EX-10.9_Content License Agreement",
+  "GALACTICOMMTECHNOLOGIESINC_11_07_1997-EX-10.46-WEB HOSTING AGREEMENT",
+  "GOLDRESOURCECORP_12_11_2008-EX-10.1-STRATEGIC ALLIANCE AGREEMENT",
+  "HealthcareIntegratedTechnologiesInc_20190812_8-K_EX-10.1_11776966_EX-10.1_Reseller Agreement",
+  "HealthcentralCom_19991108_S-1A_EX-10.27_6623292_EX-10.27_Co-Branding Agreement",
+  "IMAGEWARESYSTEMSINC_12_20_1999-EX-10.22-MAINTENANCE AGREEMENT",
+  "IntegrityFunds_20200121_485BPOS_EX-99.E UNDR CONTR_11948727_EX-99.E UNDR CONTR_Service Agreement",
+  "KIROMICBIOPHARMA,INC_04_08_2020-EX-10.28-JOINT VENTURE AGREEMENT",
+  "LegacyEducationAllianceInc_20141110_8-K_EX-10.9_8828866_EX-10.9_Endorsement Agreement",
+  "Microgenics Corporation - Collaborative Development and Commercialization Agreement",
+  "NEONSYSTEMSINC_03_01_1999-EX-10.5-DISTRIBUTOR AGREEMENT_New",
+  "NEXSTARFINANCEHOLDINGSINC_03_27_2002-EX-10.26-OUTSOURCING AGREEMENT",
+  "NUVEEN - REMARKETING AGREEMENT",
+  "NeoformaInc_19991202_S-1A_EX-10.26_5224521_EX-10.26_Co-Branding Agreement",
+  "OPERALTD_04_30_2020-EX-4.14-SERVICE AGREEMENT",
+  "PlayboyEnterprisesInc_20090220_10-QA_EX-10.2_4091580_EX-10.2_Content License Agreement_ Marketing Agreement_ Sales-Purchase Agreement1",
+  "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10.18_Supply Agreement",
+  "RgcResourcesInc_20151216_8-K_EX-10.3_9372751_EX-10.3_Franchise Agreement",
+  "TheglobeComInc_19990503_S-1A_EX-10.20_5416126_EX-10.20_Co-Branding Agreement",
+  "VARIABLESEPARATEACCOUNT_04_30_2014-EX-13.C-UNCONDITIONAL CAPITAL MAINTENANCE AGREEMENT",
+  "VEONEER,INC_02_21_2020-EX-10.11-JOINT VENTURE AGREEMENT",
+  "WHITESMOKE,INC_11_08_2011-EX-10.26-PROMOTION AND DISTRIBUTION AGREEMENT"
+ ],
+ "examples": [
+  {
+   "field": "document_name",
+   "excerpt": "Amended and Restated Unconditional Capital Maintenance Agreement",
+   "answer": {
+    "status": "found",
+    "quotes": [
+     "Amended and Restated Unconditional Capital Maintenance Agreement"
+    ],
+    "value": "Amended and Restated Unconditional Capital Maintenance Agreement",
+    "note": null
+   }
+  },
+  {
+   "field": "parties",
+   "excerpt": "GOLD RESOURCE CORPORATION, a company organized under the laws of the State of Colorado, with registered office located at 222 Milwaukee Street, Suite 301, Denver, CO 80206 (\"GRC\" or \"the Company\") AND: HOCHSCHILD MINING HOLDINGS LIMITED",
+   "answer": {
+    "status": "found",
+    "quotes": [
+     "GOLD RESOURCE CORPORATION",
+     "GRC",
+     "the Company",
+     "HOC",
+     "HOCHSCHILD MINING HOLDINGS LIMITED"
+    ],
+    "value": [
+     {
+      "name": "GOLD RESOURCE CORPORATION",
+      "defined_term": "GRC"
+     },
+     {
+      "name": "HOCHSCHILD MINING HOLDINGS LIMITED",
+      "defined_term": "HOC"
+     }
+    ],
+    "note": null
+   }
+  },
+  {
+   "field": "agreement_date",
+   "excerpt": "____ day of ______________ 2013",
+   "answer": {
+    "status": "found",
+    "quotes": [
+     "____ day of ______________ 2013"
+    ],
+    "value": {
+     "year": 2013,
+     "month": null,
+     "day": null
+    },
+    "note": null
+   }
+  },
+  {
+   "field": "effective_date",
+   "excerpt": "March ___, 1999",
+   "answer": {
+    "status": "found",
+    "quotes": [
+     "March ___, 1999"
+    ],
+    "value": {
+     "year": 1999,
+     "month": 3,
+     "day": null
+    },
+    "note": null
+   }
+  },
+  {
+   "field": "expiration_date",
+   "excerpt": "This Agreement shall be effective as of the Effective Date and unless terminated earlier by mutual written agreement of the Parties or pursuant to Section 9.2 (Termination At Will) or Section 9.3 (Termination for Cause) below, the term of this Agreement shall continue in effect until Achaogen ceases development and commercialization of Plazomicin (\"Term\").",
+   "answer": {
+    "status": "found",
+    "quotes": [
+     "This Agreement shall be effective as of the Effective Date and unless terminated earlier by mutual written agreement of the Parties or pursuant to Section 9.2 (Termination At Will) or Section 9.3 (Termination for Cause) below, the term of this Agreement shall continue in effect until Achaogen ceases development and commercialization of Plazomicin (\"Term\")."
+    ],
+    "value": {
+     "kind": "perpetual",
+     "date": null,
+     "derivation": null
+    },
+    "note": null
+   }
+  },
+  {
+   "field": "renewal_term",
+   "excerpt": "This Agreement shall automatically renew for consecutive one (1) year terms at XIMAGE's then prevailing rates at the end of each one (1) year term unless either party gives at least sixty (60) days prior written notice of the non-renewal of this Agreement.",
+   "answer": {
+    "status": "found",
+    "quotes": [
+     "This Agreement shall automatically renew for consecutive one (1) year terms at XIMAGE's then prevailing rates at the end of each one (1) year term unless either party gives at least sixty (60) days prior written notice of the non-renewal of this Agreement."
+    ],
+    "value": {
+     "kind": "duration",
+     "duration": {
+      "amount": 1.0,
+      "unit": "year"
+     },
+     "successive": true
+    },
+    "note": null
+   }
+  },
+  {
+   "field": "notice_to_terminate_renewal",
+   "excerpt": "This Agreement shall automatically renew for consecutive one (1) year terms at XIMAGE's then prevailing rates at the end of each one (1) year term unless either party gives at least sixty (60) days prior written notice of the non-renewal of this Agreement.",
+   "answer": {
+    "status": "found",
+    "quotes": [
+     "This Agreement shall automatically renew for consecutive one (1) year terms at XIMAGE's then prevailing rates at the end of each one (1) year term unless either party gives at least sixty (60) days prior written notice of the non-renewal of this Agreement."
+    ],
+    "value": {
+     "amount": 60.0,
+     "unit": "day"
+    },
+    "note": null
+   }
+  },
+  {
+   "field": "governing_law",
+   "excerpt": "This Agreement shall be governed by and construed in accordance with the internal laws of the State of New York applicable to agreements made and to be performed entirely within such State, without regard to the conflicts of law principles of such State.",
+   "answer": {
+    "status": "found",
+    "quotes": [
+     "This Agreement shall be governed by and construed in accordance with the internal laws of the State of New York applicable to agreements made and to be performed entirely within such State, without regard to the conflicts of law principles of such State."
+    ],
+    "value": [
+     {
+      "country": "US",
+      "subdivision": "New York"
+     }
+    ],
+    "note": null
+   }
+  },
+  {
+   "field": "anti_assignment",
+   "excerpt": "Subcontractor shall not assign any right or interest under this Agreement (excepting monies due, or to become due) or delegate or subcontract any Work or other obligation to be performed or owed under this Agreement without prior consent of EDGE.",
+   "answer": {
+    "status": "found",
+    "quotes": [
+     "Subcontractor shall not assign any right or interest under this Agreement (excepting monies due, or to become due) or delegate or subcontract any Work or other obligation to be performed or owed under this Agreement without prior consent of EDGE."
+    ],
+    "value": null,
+    "note": null
+   }
+  },
+  {
+   "field": "license_grant",
+   "excerpt": "Producer further grants to ConvergTV the right and license to utilize any and all footage from the Program for promotional and marketing purposes related to the Distribution of the Program and for promotion of channels or other distribution methods.",
+   "answer": {
+    "status": "found",
+    "quotes": [
+     "Producer further grants to ConvergTV the right and license to utilize any and all footage from the Program for promotional and marketing purposes related to the Distribution of the Program and for promotion of channels or other distribution methods."
+    ],
+    "value": null,
+    "note": null
+   }
+  },
+  {
+   "field": "cap_on_liability",
+   "excerpt": "Notwithstanding anything to the contrary, Stryker's sole remedy and Conformis' exclusive liability for breach of Section 3.2 with respect to a Product or a Stryker Product shall be as set forth in Section 10.1(i) of the Distribution Agreement.",
+   "answer": {
+    "status": "found",
+    "quotes": [
+     "Notwithstanding anything to the contrary, Stryker's sole remedy and Conformis' exclusive liability for breach of Section 3.2 with respect to a Product or a Stryker Product shall be as set forth in Section 10.1(i) of the Distribution Agreement."
+    ],
+    "value": null,
+    "note": null
+   }
+  },
+  {
+   "field": "termination_for_convenience",
+   "excerpt": "After the Initial Term, this Agreement shall continue on a month to month basis until terminated by either party upon thirty (30) days prior written notice to the other setting forth the effective date of such termination.",
+   "answer": {
+    "status": "found",
+    "quotes": [
+     "After the Initial Term, this Agreement shall continue on a month to month basis until terminated by either party upon thirty (30) days prior written notice to the other setting forth the effective date of such termination."
+    ],
+    "value": null,
+    "note": null
+   }
+  },
+  {
+   "field": "audit_rights",
+   "excerpt": "Achaogen shall have the right (either by itself or through a Third Party reasonably acceptable to Microgenics), during normal business hours and upon reasonable notice, to inspect records pertinent to Microgenics' obligations under this Agreement.",
+   "answer": {
+    "status": "found",
+    "quotes": [
+     "Achaogen shall have the right (either by itself or through a Third Party reasonably acceptable to Microgenics), during normal business hours and upon reasonable notice, to inspect records pertinent to Microgenics' obligations under this Agreement."
+    ],
+    "value": null,
+    "note": null
+   }
+  },
+  {
+   "field": "exclusivity",
+   "excerpt": "Neoforma shall not place any Link on a Neoforma Site to, or a Neoforma Link on the Site of, any other provider or host of a service similar to the Co-Branded Training and Education Center or to any other training or education service websites.",
+   "answer": {
+    "status": "found",
+    "quotes": [
+     "Neoforma shall not place any Link on a Neoforma Site to, or a Neoforma Link on the Site of, any other provider or host of a service similar to the Co-Branded Training and Education Center or to any other training or education service websites."
+    ],
+    "value": null,
+    "note": null
+   }
+  }
+ ],
+ "instruction_chars": {
+  "zero_shot": 2051,
+  "few_shot": 9737,
+  "schema_guided": 4292,
+  "schema_few_shot": 11978
+ },
+ "normalization": {
+  "zero_shot": {
+   "correct": 10,
+   "cases": [
+    {
+     "expr": "Contract duration: 12 months.",
+     "ok": true,
+     "error": null,
+     "raw": {
+      "kind": "date",
+      "date": {
+       "year": 2022,
+       "month": 3,
+       "day": 3
+      },
+      "derivation": {
+       "anchor": "effective_date",
+       "offset": {
+        "amount": 12,
+        "unit": "month"
+       }
+      }
+     }
+    },
+    {
+     "expr": "This agreement shall remain valid for one year.",
+     "ok": true,
+     "error": null,
+     "raw": {
+      "kind": "date",
+      "date": {
+       "year": 2022,
+       "month": 3,
+       "day": 3
+      },
+      "derivation": {
+       "anchor": "effective_date",
+       "offset": {
+        "amount": 1,
+        "unit": "year"
+       }
+      }
+     }
+    },
+    {
+     "expr": "This Agreement shall continue for a period of twelve months.",
+     "ok": true,
+     "error": null,
+     "raw": {
+      "kind": "date",
+      "date": {
+       "year": 2022,
+       "month": 3,
+       "day": 3
+      },
+      "derivation": {
+       "anchor": "effective_date",
+       "offset": {
+        "amount": 12,
+        "unit": "month"
+       }
+      }
+     }
+    },
+    {
+     "expr": "This Agreement remains in force until one year after signing.",
+     "ok": true,
+     "error": null,
+     "raw": {
+      "kind": "date",
+      "date": {
+       "year": 2022,
+       "month": 3,
+       "day": 3
+      },
+      "derivation": {
+       "anchor": "agreement_date",
+       "offset": {
+        "amount": 1,
+        "unit": "year"
+       }
+      }
+     }
+    },
+    {
+     "expr": "This is a one-year agreement.",
+     "ok": true,
+     "error": null,
+     "raw": {
+      "kind": "date",
+      "date": {
+       "year": 2022,
+       "month": 3,
+       "day": 3
+      },
+      "derivation": {
+       "anchor": "effective_date",
+       "offset": {
+        "amount": 1,
+        "unit": "year"
+       }
+      }
+     }
+    },
+    {
+     "expr": "The term of this Agreement is three (3) years from the Effective Date.",
+     "ok": true,
+     "error": null,
+     "raw": {
+      "kind": "date",
+      "date": {
+       "year": 2024,
+       "month": 3,
+       "day": 3
+      },
+      "derivation": {
+       "anchor": "effective_date",
+       "offset": {
+        "amount": 3,
+        "unit": "year"
+       }
+      }
+     }
+    },
+    {
+     "expr": "This Agreement shall remain in effect for twenty-four (24) months.",
+     "ok": true,
+     "error": null,
+     "raw": {
+      "kind": "date",
+      "date": {
+       "year": 2023,
+       "month": 3,
+       "day": 3
+      },
+      "derivation": {
+       "anchor": "effective_date",
+       "offset": {
+        "amount": 24,
+        "unit": "month"
+       }
+      }
+     }
+    },
+    {
+     "expr": "This Agreement begins on the Effective Date and ends on the second anniversary thereof.",
+     "ok": true,
+     "error": null,
+     "raw": {
+      "kind": "date",
+      "date": {
+       "year": 2023,
+       "month": 3,
+       "day": 3
+      },
+      "derivation": {
+       "anchor": "effective_date",
+       "offset": {
+        "amount": 2,
+        "unit": "year"
+       }
+      }
+     }
+    },
+    {
+     "expr": "This Agreement shall expire on December 31, 2023.",
+     "ok": true,
+     "error": null,
+     "raw": {
+      "kind": "date",
+      "date": {
+       "year": 2023,
+       "month": 12,
+       "day": 31
+      },
+      "derivation": null
+     }
+    },
+    {
+     "expr": "This Agreement shall continue in perpetuity.",
+     "ok": true,
+     "error": null,
+     "raw": {
+      "kind": "perpetual",
+      "date": null,
+      "derivation": null
+     }
+    }
+   ]
+  },
+  "few_shot": {
+   "correct": 7,
+   "cases": [
+    {
+     "expr": "Contract duration: 12 months.",
+     "ok": false,
+     "error": null,
+     "raw": {
+      "kind": "perpetual",
+      "date": null,
+      "derivation": {
+       "anchor": "effective_date",
+       "offset": {
+        "amount": 12.0,
+        "unit": "month"
+       }
+      }
+     }
+    },
+    {
+     "expr": "This agreement shall remain valid for one year.",
+     "ok": true,
+     "error": null,
+     "raw": {
+      "kind": "date",
+      "date": {
+       "year": 2022,
+       "month": 3,
+       "day": 3
+      },
+      "derivation": {
+       "anchor": "effective_date",
+       "offset": {
+        "amount": 1,
+        "unit": "year"
+       }
+      }
+     }
+    },
+    {
+     "expr": "This Agreement shall continue for a period of twelve months.",
+     "ok": false,
+     "error": null,
+     "raw": {
+      "kind": "perpetual",
+      "date": null,
+      "derivation": {
+       "anchor": "effective_date",
+       "offset": {
+        "amount": 12.0,
+        "unit": "month"
+       }
+      }
+     }
+    },
+    {
+     "expr": "This Agreement remains in force until one year after signing.",
+     "ok": true,
+     "error": null,
+     "raw": {
+      "kind": "date",
+      "date": {
+       "year": 2022,
+       "month": 3,
+       "day": 3
+      },
+      "derivation": {
+       "anchor": "effective_date",
+       "offset": {
+        "amount": 1.0,
+        "unit": "year"
+       }
+      }
+     }
+    },
+    {
+     "expr": "This is a one-year agreement.",
+     "ok": true,
+     "error": null,
+     "raw": {
+      "kind": "date",
+      "date": {
+       "year": 2022,
+       "month": 3,
+       "day": 3
+      },
+      "derivation": {
+       "anchor": "effective_date",
+       "offset": {
+        "amount": 1,
+        "unit": "year"
+       }
+      }
+     }
+    },
+    {
+     "expr": "The term of this Agreement is three (3) years from the Effective Date.",
+     "ok": true,
+     "error": null,
+     "raw": {
+      "kind": "date",
+      "date": {
+       "year": 2024,
+       "month": 3,
+       "day": 3
+      },
+      "derivation": {
+       "anchor": "effective_date",
+       "offset": {
+        "amount": 3.0,
+        "unit": "year"
+       }
+      }
+     }
+    },
+    {
+     "expr": "This Agreement shall remain in effect for twenty-four (24) months.",
+     "ok": true,
+     "error": null,
+     "raw": {
+      "kind": "date",
+      "date": {
+       "year": 2023,
+       "month": 3,
+       "day": 3
+      },
+      "derivation": {
+       "anchor": "effective_date",
+       "offset": {
+        "amount": 24.0,
+        "unit": "month"
+       }
+      }
+     }
+    },
+    {
+     "expr": "This Agreement begins on the Effective Date and ends on the second anniversary thereof.",
+     "ok": false,
+     "error": null,
+     "raw": {
+      "kind": "perpetual",
+      "date": null,
+      "derivation": {
+       "anchor": "effective_date",
+       "offset": {
+        "amount": 2.0,
+        "unit": "year"
+       }
+      }
+     }
+    },
+    {
+     "expr": "This Agreement shall expire on December 31, 2023.",
+     "ok": true,
+     "error": null,
+     "raw": {
+      "kind": "date",
+      "date": {
+       "year": 2023,
+       "month": 12,
+       "day": 31
+      },
+      "derivation": null
+     }
+    },
+    {
+     "expr": "This Agreement shall continue in perpetuity.",
+     "ok": true,
+     "error": null,
+     "raw": {
+      "kind": "perpetual",
+      "date": null,
+      "derivation": null
+     }
+    }
+   ]
+  },
+  "schema_guided": {
+   "correct": 10,
+   "cases": [
+    {
+     "expr": "Contract duration: 12 months.",
+     "ok": true,
+     "error": null,
+     "raw": {
+      "kind": "date",
+      "date": null,
+      "derivation": {
+       "anchor": "effective_date",
+       "offset": {
+        "amount": 12,
+        "unit": "month"
+       }
+      }
+     }
+    },
+    {
+     "expr": "This agreement shall remain valid for one year.",
+     "ok": true,
+     "error": null,
+     "raw": {
+      "kind": "date",
+      "date": null,
+      "derivation": {
+       "anchor": "effective_date",
+       "offset": {
+        "amount": 1,
+        "unit": "year"
+       }
+      }
+     }
+    },
+    {
+     "expr": "This Agreement shall continue for a period of twelve months.",
+     "ok": true,
+     "error": null,
+     "raw": {
+      "kind": "date",
+      "date": null,
+      "derivation": {
+       "anchor": "effective_date",
+       "offset": {
+        "amount": 12,
+        "unit": "month"
+       }
+      }
+     }
+    },
+    {
+     "expr": "This Agreement remains in force until one year after signing.",
+     "ok": true,
+     "error": null,
+     "raw": {
+      "kind": "date",
+      "date": null,
+      "derivation": {
+       "anchor": "agreement_date",
+       "offset": {
+        "amount": 1,
+        "unit": "year"
+       }
+      }
+     }
+    },
+    {
+     "expr": "This is a one-year agreement.",
+     "ok": true,
+     "error": null,
+     "raw": {
+      "kind": "date",
+      "date": null,
+      "derivation": {
+       "anchor": "effective_date",
+       "offset": {
+        "amount": 1,
+        "unit": "year"
+       }
+      }
+     }
+    },
+    {
+     "expr": "The term of this Agreement is three (3) years from the Effective Date.",
+     "ok": true,
+     "error": null,
+     "raw": {
+      "kind": "date",
+      "date": null,
+      "derivation": {
+       "anchor": "effective_date",
+       "offset": {
+        "amount": 3,
+        "unit": "year"
+       }
+      }
+     }
+    },
+    {
+     "expr": "This Agreement shall remain in effect for twenty-four (24) months.",
+     "ok": true,
+     "error": null,
+     "raw": {
+      "kind": "date",
+      "date": null,
+      "derivation": {
+       "anchor": "effective_date",
+       "offset": {
+        "amount": 24,
+        "unit": "month"
+       }
+      }
+     }
+    },
+    {
+     "expr": "This Agreement begins on the Effective Date and ends on the second anniversary thereof.",
+     "ok": true,
+     "error": null,
+     "raw": {
+      "kind": "date",
+      "date": null,
+      "derivation": {
+       "anchor": "effective_date",
+       "offset": {
+        "amount": 2,
+        "unit": "year"
+       }
+      }
+     }
+    },
+    {
+     "expr": "This Agreement shall expire on December 31, 2023.",
+     "ok": true,
+     "error": null,
+     "raw": {
+      "kind": "date",
+      "date": {
+       "year": 2023,
+       "month": 12,
+       "day": 31
+      },
+      "derivation": null
+     }
+    },
+    {
+     "expr": "This Agreement shall continue in perpetuity.",
+     "ok": true,
+     "error": null,
+     "raw": {
+      "kind": "perpetual",
+      "date": null,
+      "derivation": null
+     }
+    }
+   ]
+  },
+  "schema_few_shot": {
+   "correct": 10,
+   "cases": [
+    {
+     "expr": "Contract duration: 12 months.",
+     "ok": true,
+     "error": null,
+     "raw": {
+      "kind": "date",
+      "date": null,
+      "derivation": {
+       "anchor": "effective_date",
+       "offset": {
+        "amount": 12.0,
+        "unit": "month"
+       }
+      }
+     }
+    },
+    {
+     "expr": "This agreement shall remain valid for one year.",
+     "ok": true,
+     "error": null,
+     "raw": {
+      "kind": "date",
+      "date": null,
+      "derivation": {
+       "anchor": "effective_date",
+       "offset": {
+        "amount": 1,
+        "unit": "year"
+       }
+      }
+     }
+    },
+    {
+     "expr": "This Agreement shall continue for a period of twelve months.",
+     "ok": true,
+     "error": null,
+     "raw": {
+      "kind": "date",
+      "date": null,
+      "derivation": {
+       "anchor": "effective_date",
+       "offset": {
+        "amount": 12.0,
+        "unit": "month"
+       }
+      }
+     }
+    },
+    {
+     "expr": "This Agreement remains in force until one year after signing.",
+     "ok": true,
+     "error": null,
+     "raw": {
+      "kind": "date",
+      "date": null,
+      "derivation": {
+       "anchor": "agreement_date",
+       "offset": {
+        "amount": 1,
+        "unit": "year"
+       }
+      }
+     }
+    },
+    {
+     "expr": "This is a one-year agreement.",
+     "ok": true,
+     "error": null,
+     "raw": {
+      "kind": "date",
+      "date": null,
+      "derivation": {
+       "anchor": "effective_date",
+       "offset": {
+        "amount": 1.0,
+        "unit": "year"
+       }
+      }
+     }
+    },
+    {
+     "expr": "The term of this Agreement is three (3) years from the Effective Date.",
+     "ok": true,
+     "error": null,
+     "raw": {
+      "kind": "date",
+      "date": null,
+      "derivation": {
+       "anchor": "effective_date",
+       "offset": {
+        "amount": 3,
+        "unit": "year"
+       }
+      }
+     }
+    },
+    {
+     "expr": "This Agreement shall remain in effect for twenty-four (24) months.",
+     "ok": true,
+     "error": null,
+     "raw": {
+      "kind": "date",
+      "date": null,
+      "derivation": {
+       "anchor": "effective_date",
+       "offset": {
+        "amount": 24.0,
+        "unit": "month"
+       }
+      }
+     }
+    },
+    {
+     "expr": "This Agreement begins on the Effective Date and ends on the second anniversary thereof.",
+     "ok": true,
+     "error": null,
+     "raw": {
+      "kind": "date",
+      "date": null,
+      "derivation": {
+       "anchor": "effective_date",
+       "offset": {
+        "amount": 2.0,
+        "unit": "year"
+       }
+      }
+     }
+    },
+    {
+     "expr": "This Agreement shall expire on December 31, 2023.",
+     "ok": true,
+     "error": null,
+     "raw": {
+      "kind": "date",
+      "date": {
+       "year": 2023,
+       "month": 12,
+       "day": 31
+      },
+      "derivation": null
+     }
+    },
+    {
+     "expr": "This Agreement shall continue in perpetuity.",
+     "ok": true,
+     "error": null,
+     "raw": {
+      "kind": "perpetual",
+      "date": null,
+      "derivation": null
+     }
+    }
+   ]
+  }
+ },
+ "strategies": {
+  "zero_shot": {
+   "failed_calls": 0,
+   "fields_with_schema_errors": 2,
+   "schema_errors_by_field": {
+    "expiration_date": 1,
+    "renewal_term": 1
+   },
+   "fields_total": 300,
+   "span": {
+    "p": 0.7301,
+    "r": 0.5687,
+    "f1": 0.6394,
+    "tp": 211,
+    "fp": 78,
+    "fn": 160
+   },
+   "value": {
+    "p": 0.8692,
+    "r": 0.8626,
+    "f1": 0.8659,
+    "tp": 113,
+    "fp": 17,
+    "fn": 18
+   },
+   "presence_accuracy": 0.8933,
+   "span_f1_by_field": {
+    "document_name": 0.8095,
+    "parties": 0.9318,
+    "agreement_date": 0.439,
+    "effective_date": 0.4324,
+    "expiration_date": 0.6857,
+    "renewal_term": 0.3158,
+    "notice_to_terminate_renewal": 0.3333,
+    "governing_law": 0.9189,
+    "warranty_duration": 0.3571,
+    "anti_assignment": 0.5417,
+    "license_grant": 0.4762,
+    "cap_on_liability": 0.4681,
+    "termination_for_convenience": 0.6364,
+    "audit_rights": 0.3,
+    "exclusivity": 0.5294
+   },
+   "value_f1_by_field": {
+    "document_name": 0.85,
+    "parties": 0.8571,
+    "agreement_date": 0.7368,
+    "effective_date": 0.88,
+    "expiration_date": 0.9,
+    "renewal_term": 1.0,
+    "notice_to_terminate_renewal": 0.6667,
+    "governing_law": 1.0
+   },
+   "input_tokens_per_doc": 13115,
+   "output_tokens_per_doc": 1393,
+   "seconds_per_doc": 6.62
+  },
+  "few_shot": {
+   "failed_calls": 0,
+   "fields_with_schema_errors": 0,
+   "schema_errors_by_field": {},
+   "fields_total": 300,
+   "span": {
+    "p": 0.7695,
+    "r": 0.558,
+    "f1": 0.6469,
+    "tp": 207,
+    "fp": 62,
+    "fn": 164
+   },
+   "value": {
+    "p": 0.8438,
+    "r": 0.8244,
+    "f1": 0.834,
+    "tp": 108,
+    "fp": 20,
+    "fn": 23
+   },
+   "presence_accuracy": 0.8833,
+   "span_f1_by_field": {
+    "document_name": 0.8095,
+    "parties": 0.9006,
+    "agreement_date": 0.5882,
+    "effective_date": 0.4324,
+    "expiration_date": 0.7027,
+    "renewal_term": 0.4211,
+    "notice_to_terminate_renewal": 0.3636,
+    "governing_law": 0.9189,
+    "warranty_duration": 0.3704,
+    "anti_assignment": 0.5455,
+    "license_grant": 0.5455,
+    "cap_on_liability": 0.4255,
+    "termination_for_convenience": 0.6667,
+    "audit_rights": 0.2564,
+    "exclusivity": 0.5333
+   },
+   "value_f1_by_field": {
+    "document_name": 0.85,
+    "parties": 0.8571,
+    "agreement_date": 0.7059,
+    "effective_date": 0.8462,
+    "expiration_date": 0.5455,
+    "renewal_term": 1.0,
+    "notice_to_terminate_renewal": 0.8,
+    "governing_law": 1.0
+   },
+   "input_tokens_per_doc": 14943,
+   "output_tokens_per_doc": 1293,
+   "seconds_per_doc": 6.45
+  },
+  "schema_guided": {
+   "failed_calls": 0,
+   "fields_with_schema_errors": 2,
+   "schema_errors_by_field": {
+    "warranty_duration": 1,
+    "expiration_date": 1
+   },
+   "fields_total": 300,
+   "span": {
+    "p": 0.7581,
+    "r": 0.566,
+    "f1": 0.6481,
+    "tp": 210,
+    "fp": 67,
+    "fn": 161
+   },
+   "value": {
+    "p": 0.8636,
+    "r": 0.8702,
+    "f1": 0.8669,
+    "tp": 114,
+    "fp": 18,
+    "fn": 17
+   },
+   "presence_accuracy": 0.8967,
+   "span_f1_by_field": {
+    "document_name": 0.9,
+    "parties": 0.9195,
+    "agreement_date": 0.4103,
+    "effective_date": 0.2632,
+    "expiration_date": 0.7222,
+    "renewal_term": 0.4211,
+    "notice_to_terminate_renewal": 0.3636,
+    "governing_law": 0.9189,
+    "warranty_duration": 0.32,
+    "anti_assignment": 0.5106,
+    "license_grant": 0.619,
+    "cap_on_liability": 0.5,
+    "termination_for_convenience": 0.6667,
+    "audit_rights": 0.35,
+    "exclusivity": 0.5161
+   },
+   "value_f1_by_field": {
+    "document_name": 0.8,
+    "parties": 0.8333,
+    "agreement_date": 0.8718,
+    "effective_date": 0.88,
+    "expiration_date": 0.8571,
+    "renewal_term": 0.9231,
+    "notice_to_terminate_renewal": 0.8,
+    "governing_law": 1.0
+   },
+   "input_tokens_per_doc": 13724,
+   "output_tokens_per_doc": 1274,
+   "seconds_per_doc": 6.32
+  },
+  "schema_few_shot": {
+   "failed_calls": 0,
+   "fields_with_schema_errors": 3,
+   "schema_errors_by_field": {
+    "expiration_date": 2,
+    "warranty_duration": 1
+   },
+   "fields_total": 300,
+   "span": {
+    "p": 0.7939,
+    "r": 0.5606,
+    "f1": 0.6572,
+    "tp": 208,
+    "fp": 54,
+    "fn": 163
+   },
+   "value": {
+    "p": 0.8855,
+    "r": 0.8855,
+    "f1": 0.8855,
+    "tp": 116,
+    "fp": 15,
+    "fn": 15
+   },
+   "presence_accuracy": 0.9133,
+   "span_f1_by_field": {
+    "document_name": 0.878,
+    "parties": 0.8383,
+    "agreement_date": 0.7368,
+    "effective_date": 0.4865,
+    "expiration_date": 0.7368,
+    "renewal_term": 0.5882,
+    "notice_to_terminate_renewal": 0.3636,
+    "governing_law": 0.9189,
+    "warranty_duration": 0.3333,
+    "anti_assignment": 0.4889,
+    "license_grant": 0.619,
+    "cap_on_liability": 0.4348,
+    "termination_for_convenience": 0.6087,
+    "audit_rights": 0.3077,
+    "exclusivity": 0.5714
+   },
+   "value_f1_by_field": {
+    "document_name": 0.8,
+    "parties": 0.881,
+    "agreement_date": 0.8421,
+    "effective_date": 0.9231,
+    "expiration_date": 0.8571,
+    "renewal_term": 1.0,
+    "notice_to_terminate_renewal": 0.8,
+    "governing_law": 1.0
+   },
+   "input_tokens_per_doc": 15552,
+   "output_tokens_per_doc": 1224,
+   "seconds_per_doc": 5.38
+  }
+ },
+ "bootstrap_95": {
+  "few_shot_vs_zero_shot_span_f1": {
+   "low": -0.033,
+   "high": 0.047,
+   "share_better": 0.673
+  },
+  "few_shot_vs_zero_shot_value_f1": {
+   "low": -0.068,
+   "high": 0.001,
+   "share_better": 0.029
+  },
+  "schema_guided_vs_zero_shot_span_f1": {
+   "low": -0.027,
+   "high": 0.043,
+   "share_better": 0.68
+  },
+  "schema_guided_vs_zero_shot_value_f1": {
+   "low": -0.027,
+   "high": 0.033,
+   "share_better": 0.507
+  },
+  "schema_few_shot_vs_zero_shot_span_f1": {
+   "low": -0.016,
+   "high": 0.054,
+   "share_better": 0.843
+  },
+  "schema_few_shot_vs_zero_shot_value_f1": {
+   "low": -0.005,
+   "high": 0.049,
+   "share_better": 0.928
+  },
+  "schema_few_shot_vs_schema_guided_span_f1": {
+   "low": -0.028,
+   "high": 0.046,
+   "share_better": 0.708
+  },
+  "schema_few_shot_vs_schema_guided_value_f1": {
+   "low": -0.003,
+   "high": 0.044,
+   "share_better": 0.94
+  }
+ }
+}

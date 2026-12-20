@@ -1,0 +1,38 @@
+{
+ "split": "validation",
+ "docs": 102,
+ "cache_misses": 0,
+ "span_f1": 0.7059,
+ "value_f1": 0.8575,
+ "presence_accuracy": 0.9105,
+ "review_rate": 0.4314,
+ "schema_issue_doc_rate": 0.1176,
+ "unsupported_per_doc": 0.363,
+ "span_f1_by_field": {
+  "document_name": 0.9216,
+  "parties": 0.8917,
+  "agreement_date": 0.6702,
+  "effective_date": 0.5444,
+  "expiration_date": 0.6667,
+  "renewal_term": 0.6383,
+  "notice_to_terminate_renewal": 0.7037,
+  "governing_law": 0.8804,
+  "warranty_duration": 0.1724,
+  "anti_assignment": 0.7009,
+  "license_grant": 0.5517,
+  "cap_on_liability": 0.5133,
+  "termination_for_convenience": 0.7045,
+  "audit_rights": 0.4516,
+  "exclusivity": 0.4
+ },
+ "value_f1_by_field": {
+  "document_name": 0.867,
+  "parties": 0.8224,
+  "agreement_date": 0.8621,
+  "effective_date": 0.8529,
+  "expiration_date": 0.8261,
+  "renewal_term": 0.9136,
+  "notice_to_terminate_renewal": 0.8936,
+  "governing_law": 0.9364
+ }
+}

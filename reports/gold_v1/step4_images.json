@@ -1,0 +1,74 @@
+{
+ "pages": 30,
+ "orientation": {
+  "checks": 120,
+  "correct": 120,
+  "failed_no_answer": 0,
+  "accuracy": 1.0,
+  "by_angle": {
+   "0": 30,
+   "90": 30,
+   "180": 30,
+   "270": 30
+  },
+  "seconds_per_page": 0.502
+ },
+ "fix_tesseract": {
+  "cer_mean": 0.0266,
+  "spans_kept": 0.9835,
+  "s_per_page": 1.8
+ },
+ "enh_binarize_tesseract": {
+  "cer_mean": 0.2502,
+  "spans_kept": 0.3554,
+  "s_per_page": 0.96
+ },
+ "enh_contrast_tesseract": {
+  "cer_mean": 0.0689,
+  "spans_kept": 0.9669,
+  "s_per_page": 1.09
+ },
+ "enh_contrast_upscale_tesseract": {
+  "cer_mean": 0.0468,
+  "spans_kept": 0.9835,
+  "s_per_page": 1.94
+ },
+ "fix_applevision": {
+  "cer_mean": 0.081,
+  "spans_kept": 0.876,
+  "s_per_page": 1.8
+ },
+ "enh_binarize_applevision": {
+  "cer_mean": 0.4407,
+  "spans_kept": 0.2727,
+  "s_per_page": 0.91
+ },
+ "enh_contrast_applevision": {
+  "cer_mean": 0.0561,
+  "spans_kept": 0.9587,
+  "s_per_page": 1.11
+ },
+ "enh_contrast_upscale_applevision": {
+  "cer_mean": 0.0576,
+  "spans_kept": 0.9256,
+  "s_per_page": 1.44
+ },
+ "baseline_step3": {
+  "tesseract_scan": {
+   "cer_mean": 0.0393,
+   "spans_kept": 0.9752
+  },
+  "tesseract_rotated": {
+   "cer_mean": 0.8578,
+   "spans_kept": 0.0
+  },
+  "applevision_scan": {
+   "cer_mean": 0.0443,
+   "spans_kept": 0.9174
+  },
+  "applevision_rotated": {
+   "cer_mean": 0.0856,
+   "spans_kept": 0.8926
+  }
+ }
+}

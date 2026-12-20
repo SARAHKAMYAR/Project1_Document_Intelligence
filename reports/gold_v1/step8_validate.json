@@ -1,0 +1,99 @@
+{
+ "structure": {
+  "answers_without_structural_issue": "16/20",
+  "issue_codes": {
+   "invalid_value": 6,
+   "found_without_value": 2
+  }
+ },
+ "facts_before_repair": {
+  "issue_codes": {
+   "unsupported_value": 5,
+   "quote_not_in_document": 1
+  },
+  "found_values_by_support_and_gold": {
+   "supported|right": 95,
+   "supported|wrong": 9,
+   "unsupported|wrong": 3
+  },
+  "examples": [
+   {
+    "title": "FuelcellEnergyInc_20191106_8-K_EX-10.1_1",
+    "field": "agreement_date",
+    "wrong_by_gold": true,
+    "issue": "value {\"year\": 2019, \"month\": 10, \"day\": 31} is not stated in the evidence"
+   },
+   {
+    "title": "PareteumCorp_20081001_8-K_EX-99.1_265480",
+    "field": "effective_date",
+    "wrong_by_gold": true,
+    "issue": "value {\"year\": 2008, \"month\": 9, \"day\": 17} is not stated in the evidence"
+   },
+   {
+    "title": "PenntexMidstreamPartnersLp_20150416_S-1A",
+    "field": "expiration_date",
+    "wrong_by_gold": true,
+    "issue": "value {\"kind\": \"date\", \"date\": {\"year\": 2030, \"month\": 4, \"day\": 14}, \"derivation\": {\"anchor\": \"effective_date\", \"offset\": {\"amount\": 15.0, \"unit\": \"year\"}}} is not stated in the evidence"
+   }
+  ]
+ },
+ "repair": {
+  "docs_with_repairable_issues": 7,
+  "repair_accepted": 5,
+  "issues_before": 14,
+  "issues_after": 3,
+  "extra_tokens_per_doc": 20678,
+  "seconds_per_doc_incl_repair": 8.19
+ },
+ "scores": {
+  "post_processed": {
+   "span_f1": 0.6636,
+   "value_p": 0.9055,
+   "value_r": 0.6571,
+   "value_f1": 0.7616
+  },
+  "verified": {
+   "span_f1": 0.6636,
+   "value_p": 0.9274,
+   "value_r": 0.6571,
+   "value_f1": 0.7692
+  },
+  "verified_repaired": {
+   "span_f1": 0.6626,
+   "value_p": 0.9274,
+   "value_r": 0.6571,
+   "value_f1": 0.7692
+  }
+ },
+ "verified_vs_pp_value": {
+  "low": 0.0,
+  "high": 0.019,
+  "share_better": 0.958
+ },
+ "repaired_vs_verified_value": {
+  "low": 0.0,
+  "high": 0.0,
+  "share_better": 0.0
+ },
+ "review": {
+  "documents": {
+   "accepted": 11,
+   "needs_review": 9
+  },
+  "documents_without_repair": {
+   "accepted": 11,
+   "needs_review": 9
+  },
+  "flag_codes": {
+   "ambiguous_value": 16,
+   "unsupported_evidence": 3,
+   "not_processed": 1
+  },
+  "value_fields_by_flag_and_gold": {
+   "not_flagged|ok": 129,
+   "not_flagged|error": 13,
+   "flagged|error": 3,
+   "flagged|ok": 2
+  }
+ }
+}

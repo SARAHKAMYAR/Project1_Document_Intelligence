@@ -1,0 +1,213 @@
+{
+ "source": "CUAD v1 (CC BY 4.0), dev example pool of Step 5",
+ "examples": [
+  {
+   "field": "document_name",
+   "excerpt": "Amended and Restated Unconditional Capital Maintenance Agreement",
+   "answer": {
+    "status": "found",
+    "quotes": [
+     "Amended and Restated Unconditional Capital Maintenance Agreement"
+    ],
+    "value": "Amended and Restated Unconditional Capital Maintenance Agreement",
+    "note": null
+   }
+  },
+  {
+   "field": "parties",
+   "excerpt": "GOLD RESOURCE CORPORATION, a company organized under the laws of the State of Colorado, with registered office located at 222 Milwaukee Street, Suite 301, Denver, CO 80206 (\"GRC\" or \"the Company\") AND: HOCHSCHILD MINING HOLDINGS LIMITED",
+   "answer": {
+    "status": "found",
+    "quotes": [
+     "GOLD RESOURCE CORPORATION",
+     "GRC",
+     "the Company",
+     "HOC",
+     "HOCHSCHILD MINING HOLDINGS LIMITED"
+    ],
+    "value": [
+     {
+      "name": "GOLD RESOURCE CORPORATION",
+      "defined_term": "GRC"
+     },
+     {
+      "name": "HOCHSCHILD MINING HOLDINGS LIMITED",
+      "defined_term": "HOC"
+     }
+    ],
+    "note": null
+   }
+  },
+  {
+   "field": "agreement_date",
+   "excerpt": "____ day of ______________ 2013",
+   "answer": {
+    "status": "found",
+    "quotes": [
+     "____ day of ______________ 2013"
+    ],
+    "value": {
+     "year": 2013,
+     "month": null,
+     "day": null
+    },
+    "note": null
+   }
+  },
+  {
+   "field": "effective_date",
+   "excerpt": "March ___, 1999",
+   "answer": {
+    "status": "found",
+    "quotes": [
+     "March ___, 1999"
+    ],
+    "value": {
+     "year": 1999,
+     "month": 3,
+     "day": null
+    },
+    "note": null
+   }
+  },
+  {
+   "field": "expiration_date",
+   "excerpt": "This Agreement shall be effective as of the Effective Date and unless terminated earlier by mutual written agreement of the Parties or pursuant to Section 9.2 (Termination At Will) or Section 9.3 (Termination for Cause) below, the term of this Agreement shall continue in effect until Achaogen ceases development and commercialization of Plazomicin (\"Term\").",
+   "answer": {
+    "status": "found",
+    "quotes": [
+     "This Agreement shall be effective as of the Effective Date and unless terminated earlier by mutual written agreement of the Parties or pursuant to Section 9.2 (Termination At Will) or Section 9.3 (Termination for Cause) below, the term of this Agreement shall continue in effect until Achaogen ceases development and commercialization of Plazomicin (\"Term\")."
+    ],
+    "value": {
+     "kind": "perpetual",
+     "date": null,
+     "derivation": null
+    },
+    "note": null
+   }
+  },
+  {
+   "field": "renewal_term",
+   "excerpt": "This Agreement shall automatically renew for consecutive one (1) year terms at XIMAGE's then prevailing rates at the end of each one (1) year term unless either party gives at least sixty (60) days prior written notice of the non-renewal of this Agreement.",
+   "answer": {
+    "status": "found",
+    "quotes": [
+     "This Agreement shall automatically renew for consecutive one (1) year terms at XIMAGE's then prevailing rates at the end of each one (1) year term unless either party gives at least sixty (60) days prior written notice of the non-renewal of this Agreement."
+    ],
+    "value": {
+     "kind": "duration",
+     "duration": {
+      "amount": 1.0,
+      "unit": "year"
+     },
+     "successive": true
+    },
+    "note": null
+   }
+  },
+  {
+   "field": "notice_to_terminate_renewal",
+   "excerpt": "This Agreement shall automatically renew for consecutive one (1) year terms at XIMAGE's then prevailing rates at the end of each one (1) year term unless either party gives at least sixty (60) days prior written notice of the non-renewal of this Agreement.",
+   "answer": {
+    "status": "found",
+    "quotes": [
+     "This Agreement shall automatically renew for consecutive one (1) year terms at XIMAGE's then prevailing rates at the end of each one (1) year term unless either party gives at least sixty (60) days prior written notice of the non-renewal of this Agreement."
+    ],
+    "value": {
+     "amount": 60.0,
+     "unit": "day"
+    },
+    "note": null
+   }
+  },
+  {
+   "field": "governing_law",
+   "excerpt": "This Agreement shall be governed by and construed in accordance with the internal laws of the State of New York applicable to agreements made and to be performed entirely within such State, without regard to the conflicts of law principles of such State.",
+   "answer": {
+    "status": "found",
+    "quotes": [
+     "This Agreement shall be governed by and construed in accordance with the internal laws of the State of New York applicable to agreements made and to be performed entirely within such State, without regard to the conflicts of law principles of such State."
+    ],
+    "value": [
+     {
+      "country": "US",
+      "subdivision": "New York"
+     }
+    ],
+    "note": null
+   }
+  },
+  {
+   "field": "anti_assignment",
+   "excerpt": "Subcontractor shall not assign any right or interest under this Agreement (excepting monies due, or to become due) or delegate or subcontract any Work or other obligation to be performed or owed under this Agreement without prior consent of EDGE.",
+   "answer": {
+    "status": "found",
+    "quotes": [
+     "Subcontractor shall not assign any right or interest under this Agreement (excepting monies due, or to become due) or delegate or subcontract any Work or other obligation to be performed or owed under this Agreement without prior consent of EDGE."
+    ],
+    "value": null,
+    "note": null
+   }
+  },
+  {
+   "field": "license_grant",
+   "excerpt": "Producer further grants to ConvergTV the right and license to utilize any and all footage from the Program for promotional and marketing purposes related to the Distribution of the Program and for promotion of channels or other distribution methods.",
+   "answer": {
+    "status": "found",
+    "quotes": [
+     "Producer further grants to ConvergTV the right and license to utilize any and all footage from the Program for promotional and marketing purposes related to the Distribution of the Program and for promotion of channels or other distribution methods."
+    ],
+    "value": null,
+    "note": null
+   }
+  },
+  {
+   "field": "cap_on_liability",
+   "excerpt": "Notwithstanding anything to the contrary, Stryker's sole remedy and Conformis' exclusive liability for breach of Section 3.2 with respect to a Product or a Stryker Product shall be as set forth in Section 10.1(i) of the Distribution Agreement.",
+   "answer": {
+    "status": "found",
+    "quotes": [
+     "Notwithstanding anything to the contrary, Stryker's sole remedy and Conformis' exclusive liability for breach of Section 3.2 with respect to a Product or a Stryker Product shall be as set forth in Section 10.1(i) of the Distribution Agreement."
+    ],
+    "value": null,
+    "note": null
+   }
+  },
+  {
+   "field": "termination_for_convenience",
+   "excerpt": "After the Initial Term, this Agreement shall continue on a month to month basis until terminated by either party upon thirty (30) days prior written notice to the other setting forth the effective date of such termination.",
+   "answer": {
+    "status": "found",
+    "quotes": [
+     "After the Initial Term, this Agreement shall continue on a month to month basis until terminated by either party upon thirty (30) days prior written notice to the other setting forth the effective date of such termination."
+    ],
+    "value": null,
+    "note": null
+   }
+  },
+  {
+   "field": "audit_rights",
+   "excerpt": "Achaogen shall have the right (either by itself or through a Third Party reasonably acceptable to Microgenics), during normal business hours and upon reasonable notice, to inspect records pertinent to Microgenics' obligations under this Agreement.",
+   "answer": {
+    "status": "found",
+    "quotes": [
+     "Achaogen shall have the right (either by itself or through a Third Party reasonably acceptable to Microgenics), during normal business hours and upon reasonable notice, to inspect records pertinent to Microgenics' obligations under this Agreement."
+    ],
+    "value": null,
+    "note": null
+   }
+  },
+  {
+   "field": "exclusivity",
+   "excerpt": "Neoforma shall not place any Link on a Neoforma Site to, or a Neoforma Link on the Site of, any other provider or host of a service similar to the Co-Branded Training and Education Center or to any other training or education service websites.",
+   "answer": {
+    "status": "found",
+    "quotes": [
+     "Neoforma shall not place any Link on a Neoforma Site to, or a Neoforma Link on the Site of, any other provider or host of a service similar to the Co-Branded Training and Education Center or to any other training or education service websites."
+    ],
+    "value": null,
+    "note": null
+   }
+  }
+ ]
+}

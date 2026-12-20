@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+data/raw/cuad_v1/
+data/raw/cuad_split/
+.env
+data/interim/
+.DS_Store
+*.egg-info/

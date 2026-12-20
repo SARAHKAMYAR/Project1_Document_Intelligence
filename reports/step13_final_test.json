@@ -1,0 +1,79 @@
+{
+ "split": "test",
+ "contracts": 102,
+ "answered": 102,
+ "failed": 0,
+ "code_fingerprint": "1788111972f1",
+ "report_code_fingerprint": "5b1af04ad7bd",
+ "config": "Step 9 frozen default (docs/09 \u00a78)",
+ "span": {
+  "p": 0.8088,
+  "r": 0.6357,
+  "f1": 0.7119,
+  "tp": 1066,
+  "fp": 252,
+  "fn": 611,
+  "ci95": [
+   0.681,
+   0.743
+  ]
+ },
+ "value": {
+  "p": 0.8417,
+  "r": 0.8499,
+  "f1": 0.8458,
+  "tp": 606,
+  "fp": 114,
+  "fn": 107,
+  "ci95": [
+   0.813,
+   0.876
+  ]
+ },
+ "presence_accuracy": 0.9275,
+ "review_rate": 0.5,
+ "schema_issue_doc_rate": 0.1471,
+ "unsupported_per_doc": 0.275,
+ "flags_by_code": {
+  "ambiguous_value": 60,
+  "renewal_notice_without_renewal": 1,
+  "unsupported_evidence": 28,
+  "not_processed": 3,
+  "fewer_than_two_parties": 2
+ },
+ "tokens_per_doc": 14065,
+ "est_usd_per_1000_docs_paid_tier": 6.96,
+ "span_f1_by_field": {
+  "document_name": 0.8627,
+  "parties": 0.8716,
+  "agreement_date": 0.7033,
+  "effective_date": 0.4343,
+  "expiration_date": 0.7219,
+  "renewal_term": 0.5484,
+  "notice_to_terminate_renewal": 0.4878,
+  "governing_law": 0.8539,
+  "warranty_duration": 0.4,
+  "anti_assignment": 0.6396,
+  "license_grant": 0.549,
+  "cap_on_liability": 0.6054,
+  "termination_for_convenience": 0.7297,
+  "audit_rights": 0.4564,
+  "exclusivity": 0.4706
+ },
+ "value_f1_by_field": {
+  "document_name": 0.7647,
+  "parties": 0.8261,
+  "agreement_date": 0.9111,
+  "effective_date": 0.7717,
+  "expiration_date": 0.8293,
+  "renewal_term": 0.9583,
+  "notice_to_terminate_renewal": 0.8125,
+  "governing_law": 0.982
+ },
+ "validation_for_comparison": {
+  "span_f1": 0.7059,
+  "value_f1": 0.8575,
+  "presence_accuracy": 0.9105,
+  "review_rate": 0.4314
+ }
+}

@@ -1,0 +1,481 @@
+{
+  "schema_version": "1.0.0",
+  "document": {
+    "document_id": "synthetic-0001",
+    "source_filename": "synthetic_distribution_agreement.txt",
+    "source_sha256": "3f43597890271c27386f9a6110552cd3b2c09d601415e131336f1e910f469ce9",
+    "text_sha256": "3f43597890271c27386f9a6110552cd3b2c09d601415e131336f1e910f469ce9",
+    "text_source": "cuad_txt",
+    "page_count": 1
+  },
+  "run": {
+    "pipeline_version": "0.1.0",
+    "model": "hand-written-example",
+    "prompt_version": "none",
+    "context_config": "none",
+    "created_at": "2026-12-10T00:00:00Z"
+  },
+  "fields": {
+    "document_name": {
+      "status": "found",
+      "value": "Exclusive Distribution Agreement",
+      "evidence": [
+        {
+          "id": "e1",
+          "text": "EXCLUSIVE DISTRIBUTION AGREEMENT",
+          "char_start": 0,
+          "char_end": 32,
+          "page": 1
+        }
+      ],
+      "candidates": [],
+      "note": null
+    },
+    "parties": {
+      "status": "found",
+      "value": [
+        {
+          "name": "Northwind Components, Inc.",
+          "defined_term": "Supplier",
+          "evidence_ids": [
+            "e1"
+          ]
+        },
+        {
+          "name": "Bluefield Retail LLC",
+          "defined_term": "Distributor",
+          "evidence_ids": [
+            "e2"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "text": "Northwind Components, Inc. (\"Supplier\")",
+          "char_start": 137,
+          "char_end": 176,
+          "page": 1
+        },
+        {
+          "id": "e2",
+          "text": "Bluefield Retail LLC (\"Distributor\")",
+          "char_start": 181,
+          "char_end": 217,
+          "page": 1
+        }
+      ],
+      "candidates": [],
+      "note": null
+    },
+    "agreement_date": {
+      "status": "found",
+      "value": {
+        "year": 2014,
+        "month": 2,
+        "day": 10
+      },
+      "evidence": [
+        {
+          "id": "e1",
+          "text": "10th day of February, 2014",
+          "char_start": 95,
+          "char_end": 121,
+          "page": 1
+        }
+      ],
+      "candidates": [],
+      "note": null
+    },
+    "effective_date": {
+      "status": "found",
+      "value": {
+        "year": 2014,
+        "month": 2,
+        "day": 10
+      },
+      "evidence": [
+        {
+          "id": "e1",
+          "text": "This Agreement is effective as of February 10, 2014.",
+          "char_start": 397,
+          "char_end": 449,
+          "page": 1
+        }
+      ],
+      "candidates": [],
+      "note": null
+    },
+    "expiration_date": {
+      "status": "found",
+      "value": {
+        "kind": "date",
+        "date": {
+          "year": 2019,
+          "month": 2,
+          "day": 10
+        },
+        "derivation": {
+          "anchor": "effective_date",
+          "offset": {
+            "amount": 5.0,
+            "unit": "year"
+          }
+        }
+      },
+      "evidence": [
+        {
+          "id": "e1",
+          "text": "shall continue until five (5) years following the Effective Date",
+          "char_start": 331,
+          "char_end": 395,
+          "page": 1
+        }
+      ],
+      "candidates": [],
+      "note": null
+    },
+    "renewal_term": {
+      "status": "found",
+      "value": {
+        "kind": "duration",
+        "duration": {
+          "amount": 1.0,
+          "unit": "year"
+        },
+        "successive": true
+      },
+      "evidence": [
+        {
+          "id": "e1",
+          "text": "automatically renewed for successive one (1) year periods",
+          "char_start": 473,
+          "char_end": 530,
+          "page": 1
+        }
+      ],
+      "candidates": [],
+      "note": null
+    },
+    "notice_to_terminate_renewal": {
+      "status": "found",
+      "value": {
+        "amount": 60.0,
+        "unit": "day"
+      },
+      "evidence": [
+        {
+          "id": "e1",
+          "text": "at least sixty (60) days prior to the end of the then-current term",
+          "char_start": 579,
+          "char_end": 645,
+          "page": 1
+        }
+      ],
+      "candidates": [],
+      "note": null
+    },
+    "governing_law": {
+      "status": "found",
+      "value": [
+        {
+          "country": "US",
+          "subdivision": "Nevada",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "text": "governed by and construed in accordance with the laws of the State of Nevada",
+          "char_start": 923,
+          "char_end": 999,
+          "page": 1
+        }
+      ],
+      "candidates": [],
+      "note": null
+    },
+    "warranty_duration": {
+      "status": "found",
+      "value": [
+        {
+          "amount": 12.0,
+          "unit": "month",
+          "evidence_ids": [
+            "e1"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "text": "free from defects for twelve (12) months after delivery",
+          "char_start": 823,
+          "char_end": 878,
+          "page": 1
+        }
+      ],
+      "candidates": [],
+      "note": null
+    },
+    "most_favored_nation": {
+      "status": "not_found",
+      "value": false,
+      "evidence": [],
+      "candidates": [],
+      "note": null
+    },
+    "non_compete": {
+      "status": "not_found",
+      "value": false,
+      "evidence": [],
+      "candidates": [],
+      "note": null
+    },
+    "exclusivity": {
+      "status": "found",
+      "value": true,
+      "evidence": [
+        {
+          "id": "e1",
+          "text": "Supplier shall not appoint any other distributor of the Products in the Territory.",
+          "char_start": 681,
+          "char_end": 763,
+          "page": 1
+        }
+      ],
+      "candidates": [],
+      "note": null
+    },
+    "no_solicit_of_customers": {
+      "status": "not_found",
+      "value": false,
+      "evidence": [],
+      "candidates": [],
+      "note": null
+    },
+    "competitive_restriction_exception": {
+      "status": "not_found",
+      "value": false,
+      "evidence": [],
+      "candidates": [],
+      "note": null
+    },
+    "no_solicit_of_employees": {
+      "status": "not_found",
+      "value": false,
+      "evidence": [],
+      "candidates": [],
+      "note": null
+    },
+    "non_disparagement": {
+      "status": "not_found",
+      "value": false,
+      "evidence": [],
+      "candidates": [],
+      "note": null
+    },
+    "termination_for_convenience": {
+      "status": "not_found",
+      "value": false,
+      "evidence": [],
+      "candidates": [],
+      "note": null
+    },
+    "rofr_rofo_rofn": {
+      "status": "not_found",
+      "value": false,
+      "evidence": [],
+      "candidates": [],
+      "note": null
+    },
+    "change_of_control": {
+      "status": "not_found",
+      "value": false,
+      "evidence": [],
+      "candidates": [],
+      "note": null
+    },
+    "anti_assignment": {
+      "status": "not_found",
+      "value": false,
+      "evidence": [],
+      "candidates": [],
+      "note": null
+    },
+    "revenue_profit_sharing": {
+      "status": "not_found",
+      "value": false,
+      "evidence": [],
+      "candidates": [],
+      "note": null
+    },
+    "price_restriction": {
+      "status": "not_found",
+      "value": false,
+      "evidence": [],
+      "candidates": [],
+      "note": null
+    },
+    "minimum_commitment": {
+      "status": "not_found",
+      "value": false,
+      "evidence": [],
+      "candidates": [],
+      "note": null
+    },
+    "volume_restriction": {
+      "status": "not_found",
+      "value": false,
+      "evidence": [],
+      "candidates": [],
+      "note": null
+    },
+    "ip_ownership_assignment": {
+      "status": "not_found",
+      "value": false,
+      "evidence": [],
+      "candidates": [],
+      "note": null
+    },
+    "joint_ip_ownership": {
+      "status": "not_found",
+      "value": false,
+      "evidence": [],
+      "candidates": [],
+      "note": null
+    },
+    "license_grant": {
+      "status": "not_found",
+      "value": false,
+      "evidence": [],
+      "candidates": [],
+      "note": null
+    },
+    "non_transferable_license": {
+      "status": "not_found",
+      "value": false,
+      "evidence": [],
+      "candidates": [],
+      "note": null
+    },
+    "affiliate_ip_license_licensor": {
+      "status": "not_found",
+      "value": false,
+      "evidence": [],
+      "candidates": [],
+      "note": null
+    },
+    "affiliate_ip_license_licensee": {
+      "status": "not_found",
+      "value": false,
+      "evidence": [],
+      "candidates": [],
+      "note": null
+    },
+    "unlimited_license": {
+      "status": "not_found",
+      "value": false,
+      "evidence": [],
+      "candidates": [],
+      "note": null
+    },
+    "irrevocable_or_perpetual_license": {
+      "status": "not_found",
+      "value": false,
+      "evidence": [],
+      "candidates": [],
+      "note": null
+    },
+    "source_code_escrow": {
+      "status": "not_found",
+      "value": false,
+      "evidence": [],
+      "candidates": [],
+      "note": null
+    },
+    "post_termination_services": {
+      "status": "not_found",
+      "value": false,
+      "evidence": [],
+      "candidates": [],
+      "note": null
+    },
+    "audit_rights": {
+      "status": "not_found",
+      "value": false,
+      "evidence": [],
+      "candidates": [],
+      "note": null
+    },
+    "uncapped_liability": {
+      "status": "not_found",
+      "value": false,
+      "evidence": [],
+      "candidates": [],
+      "note": null
+    },
+    "cap_on_liability": {
+      "status": "not_found",
+      "value": false,
+      "evidence": [],
+      "candidates": [],
+      "note": null
+    },
+    "liquidated_damages": {
+      "status": "not_found",
+      "value": false,
+      "evidence": [],
+      "candidates": [],
+      "note": null
+    },
+    "insurance": {
+      "status": "not_found",
+      "value": false,
+      "evidence": [],
+      "candidates": [],
+      "note": null
+    },
+    "covenant_not_to_sue": {
+      "status": "not_found",
+      "value": false,
+      "evidence": [],
+      "candidates": [],
+      "note": null
+    },
+    "third_party_beneficiary": {
+      "status": "not_found",
+      "value": false,
+      "evidence": [],
+      "candidates": [],
+      "note": null
+    }
+  },
+  "extensions": {
+    "initial_term": {
+      "status": "found",
+      "value": {
+        "amount": 5.0,
+        "unit": "year"
+      },
+      "evidence": [
+        {
+          "id": "e1",
+          "text": "five (5) years following the Effective Date",
+          "char_start": 352,
+          "char_end": 395,
+          "page": 1
+        }
+      ],
+      "candidates": [],
+      "note": null
+    }
+  },
+  "review": {
+    "status": "accepted",
+    "flags": []
+  }
+}

@@ -1,0 +1,133 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "prompt": "step4-v1",
+ "contracts": [
+  "SPIENERGYCO,LTD_03_09_2011-EX-99.5-OPERATIONS AND MAINTENANCE AGREEMENT",
+  "XpresspaGroupInc_20190401_10-K_EX-10.28_11599457_EX-10.28_Marketing Agreement",
+  "ReynoldsConsumerProductsInc_20200121_S-1A_EX-10.22_11948918_EX-10.22_Service Agreement",
+  "SMITHELECTRICVEHICLESCORP_04_04_2012-EX-10.26-FLEET MAINTENANCE AGREEMENT",
+  "MACROGENICSINC_08_02_2013-EX-10-COLLABORATION AGREEMENT",
+  "MRSFIELDSORIGINALCOOKIESINC_01_29_1998-EX-10-FRANCHISE AGREEMENT"
+ ],
+ "fields": [
+  "parties",
+  "agreement_date",
+  "governing_law",
+  "expiration_date",
+  "renewal_term",
+  "notice_to_terminate_renewal",
+  "anti_assignment",
+  "license_grant",
+  "cap_on_liability",
+  "termination_for_convenience",
+  "audit_rights",
+  "exclusivity"
+ ],
+ "configs": {
+  "full": {
+   "calls": 6,
+   "missing_calls": 0,
+   "precision": 0.7763,
+   "recall": 0.4758,
+   "f1": 0.59,
+   "tp": 59,
+   "fp": 17,
+   "fn": 65,
+   "gold_span_recall_by_position": {
+    "start": "32/54",
+    "middle": "18/53",
+    "end": "9/17"
+   },
+   "quotes": 68,
+   "quotes_not_in_contract": 6,
+   "input_tokens": 144360,
+   "output_tokens": 4499,
+   "seconds_sequential": 34.4,
+   "seconds_parallel": 34.4,
+   "per_field_f1": {
+    "parties": 0.792,
+    "agreement_date": 0.727,
+    "governing_law": 0.714,
+    "expiration_date": 0.364,
+    "renewal_term": 0.667,
+    "notice_to_terminate_renewal": 0.333,
+    "anti_assignment": 0.667,
+    "license_grant": 0.8,
+    "cap_on_liability": 0.435,
+    "termination_for_convenience": 0.333,
+    "audit_rights": 0.308,
+    "exclusivity": 0.364
+   }
+  },
+  "section_4k": {
+   "calls": 44,
+   "missing_calls": 0,
+   "precision": 0.6762,
+   "recall": 0.5726,
+   "f1": 0.6201,
+   "tp": 71,
+   "fp": 34,
+   "fn": 53,
+   "gold_span_recall_by_position": {
+    "start": "31/54",
+    "middle": "27/53",
+    "end": "13/17"
+   },
+   "quotes": 106,
+   "quotes_not_in_contract": 6,
+   "input_tokens": 166716,
+   "output_tokens": 10439,
+   "seconds_sequential": 188.5,
+   "seconds_parallel": 46.2,
+   "per_field_f1": {
+    "parties": 0.784,
+    "agreement_date": 0.5,
+    "governing_law": 0.933,
+    "expiration_date": 0.308,
+    "renewal_term": 0.333,
+    "notice_to_terminate_renewal": 0.286,
+    "anti_assignment": 0.737,
+    "license_grant": 0.667,
+    "cap_on_liability": 0.593,
+    "termination_for_convenience": 0.25,
+    "audit_rights": 0.562,
+    "exclusivity": 0.533
+   }
+  },
+  "fixed_4k": {
+   "calls": 41,
+   "missing_calls": 0,
+   "precision": 0.6531,
+   "recall": 0.5161,
+   "f1": 0.5766,
+   "tp": 64,
+   "fp": 34,
+   "fn": 60,
+   "gold_span_recall_by_position": {
+    "start": "32/54",
+    "middle": "20/53",
+    "end": "12/17"
+   },
+   "quotes": 101,
+   "quotes_not_in_contract": 8,
+   "input_tokens": 173895,
+   "output_tokens": 9770,
+   "seconds_sequential": 145.0,
+   "seconds_parallel": 34.2,
+   "per_field_f1": {
+    "parties": 0.766,
+    "agreement_date": 0.727,
+    "governing_law": 0.923,
+    "expiration_date": 0.182,
+    "renewal_term": 0.667,
+    "notice_to_terminate_renewal": 0.667,
+    "anti_assignment": 0.545,
+    "license_grant": 0.533,
+    "cap_on_liability": 0.364,
+    "termination_for_convenience": 0.25,
+    "audit_rights": 0.562,
+    "exclusivity": 0.429
+   }
+  }
+ }
+}

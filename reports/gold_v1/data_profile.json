@@ -1,0 +1,412 @@
+{
+ "contracts": 510,
+ "spans": 13823,
+ "contract_types": {
+  "Affiliate": 10,
+  "Agency": 13,
+  "Co-Branding": 22,
+  "Collaboration": 26,
+  "Consulting": 11,
+  "Development": 29,
+  "Distributor": 32,
+  "Endorsement": 24,
+  "Franchise": 15,
+  "Hosting": 20,
+  "IP": 17,
+  "Joint Venture": 23,
+  "License": 33,
+  "Maintenance": 34,
+  "Manufacturing": 17,
+  "Marketing": 17,
+  "Non-Compete/No-Solicit": 3,
+  "Outsourcing": 18,
+  "Promotion": 12,
+  "Reseller": 12,
+  "Service": 28,
+  "Sponsorship": 31,
+  "Strategic Alliance": 32,
+  "Supply": 18,
+  "Transportation": 13
+ },
+ "chars": {
+  "min": 645,
+  "p25": 16402,
+  "median": 32861,
+  "p75": 66253,
+  "p95": 161626,
+  "max": 338211,
+  "mean": 52563
+ },
+ "text_flags": {
+  "redaction_markers": 150,
+  "confidential_treatment_legend": 131,
+  "source_footer_lines": 180,
+  "non_ascii": 209
+ },
+ "split_sizes": {
+  "dev": 306,
+  "validation": 102,
+  "test": 102
+ },
+ "split_seed": 1384,
+ "near_duplicate_pairs": [
+  [
+   1.0,
+   "ADUROBIOTECH,INC_06_02_2020-EX-10.7-CONSULTING AGREEMENT",
+   "ADUROBIOTECH,INC_06_02_2020-EX-10.7-CONSULTING AGREEMENT(1)"
+  ],
+  [
+   0.8895,
+   "ChinaRealEstateInformationCorp_20090929_F-1_EX-10.32_4771615_EX-10.32_Content License Agreement",
+   "LejuHoldingsLtd_20140121_DRS (on F-1)_EX-10.26_8473102_EX-10.26_Content License Agreement1"
+  ],
+  [
+   0.8147,
+   "ARMSTRONGFLOORING,INC_01_07_2019-EX-10.2-INTELLECTUAL PROPERTY AGREEMENT",
+   "ArmstrongFlooringInc_20190107_8-K_EX-10.2_11471795_EX-10.2_Intellectual Property Agreement"
+  ],
+  [
+   0.7109,
+   "IdeanomicsInc_20151124_8-K_EX-10.2_9354744_EX-10.2_Content License Agreement",
+   "IdeanomicsInc_20160330_10-K_EX-10.26_9512211_EX-10.26_Content License Agreement"
+  ],
+  [
+   0.6082,
+   "NETGEAR,INC_04_21_2003-EX-10.16- AMENDMENT #2 TO THE DISTRIBUTION AGREEMENT",
+   "NETGEAR,INC_04_21_2003-EX-10.16-AMENDMENT TO THE DISTRIBUTOR AGREEMENT BETWEEN INGRAM MICRO AND NETGEAR"
+  ],
+  [
+   0.5957,
+   "INTELLIGENTHIGHWAYSOLUTIONS,INC_01_18_2018-EX-10.1-Strategic Alliance Agreement",
+   "SIBANNAC,INC_12_04_2017-EX-2.1-Strategic Alliance Agreement"
+  ],
+  [
+   0.5145,
+   "SEPARATEACCOUNTIIOFAGL_05_02_2011-EX-99.(J)(4)-UNCONDITIONAL CAPITAL MAINTENANCE AGREEMENT",
+   "VARIABLESEPARATEACCOUNT_04_30_2014-EX-13.C-UNCONDITIONAL CAPITAL MAINTENANCE AGREEMENT"
+  ]
+ ],
+ "cross_subset_pairs": [
+  [
+   0.7109,
+   "IdeanomicsInc_20151124_8-K_EX-10.2_9354744_EX-10.2_Content License Agreement",
+   "IdeanomicsInc_20160330_10-K_EX-10.26_9512211_EX-10.26_Content License Agreement",
+   "test",
+   "dev"
+  ]
+ ],
+ "positives_by_subset": {
+  "document_name": {
+   "dev": 306,
+   "validation": 102,
+   "test": 102
+  },
+  "parties": {
+   "dev": 305,
+   "validation": 102,
+   "test": 102
+  },
+  "agreement_date": {
+   "dev": 282,
+   "validation": 95,
+   "test": 93
+  },
+  "effective_date": {
+   "dev": 242,
+   "validation": 78,
+   "test": 70
+  },
+  "expiration_date": {
+   "dev": 251,
+   "validation": 84,
+   "test": 78
+  },
+  "renewal_term": {
+   "dev": 107,
+   "validation": 43,
+   "test": 26
+  },
+  "notice_to_terminate_renewal": {
+   "dev": 71,
+   "validation": 24,
+   "test": 16
+  },
+  "governing_law": {
+   "dev": 267,
+   "validation": 87,
+   "test": 83
+  },
+  "warranty_duration": {
+   "dev": 49,
+   "validation": 16,
+   "test": 10
+  },
+  "most_favored_nation": {
+   "dev": 19,
+   "validation": 6,
+   "test": 3
+  },
+  "non_compete": {
+   "dev": 72,
+   "validation": 24,
+   "test": 23
+  },
+  "exclusivity": {
+   "dev": 118,
+   "validation": 29,
+   "test": 33
+  },
+  "no_solicit_of_customers": {
+   "dev": 19,
+   "validation": 8,
+   "test": 7
+  },
+  "competitive_restriction_exception": {
+   "dev": 46,
+   "validation": 14,
+   "test": 16
+  },
+  "no_solicit_of_employees": {
+   "dev": 38,
+   "validation": 11,
+   "test": 10
+  },
+  "non_disparagement": {
+   "dev": 21,
+   "validation": 10,
+   "test": 7
+  },
+  "termination_for_convenience": {
+   "dev": 120,
+   "validation": 34,
+   "test": 29
+  },
+  "rofr_rofo_rofn": {
+   "dev": 52,
+   "validation": 16,
+   "test": 17
+  },
+  "change_of_control": {
+   "dev": 73,
+   "validation": 22,
+   "test": 26
+  },
+  "anti_assignment": {
+   "dev": 223,
+   "validation": 79,
+   "test": 72
+  },
+  "revenue_profit_sharing": {
+   "dev": 97,
+   "validation": 34,
+   "test": 35
+  },
+  "price_restriction": {
+   "dev": 10,
+   "validation": 5,
+   "test": 0
+  },
+  "minimum_commitment": {
+   "dev": 101,
+   "validation": 32,
+   "test": 32
+  },
+  "volume_restriction": {
+   "dev": 48,
+   "validation": 17,
+   "test": 17
+  },
+  "ip_ownership_assignment": {
+   "dev": 79,
+   "validation": 22,
+   "test": 23
+  },
+  "joint_ip_ownership": {
+   "dev": 28,
+   "validation": 11,
+   "test": 7
+  },
+  "license_grant": {
+   "dev": 149,
+   "validation": 56,
+   "test": 50
+  },
+  "non_transferable_license": {
+   "dev": 85,
+   "validation": 31,
+   "test": 22
+  },
+  "affiliate_ip_license_licensor": {
+   "dev": 11,
+   "validation": 6,
+   "test": 6
+  },
+  "affiliate_ip_license_licensee": {
+   "dev": 36,
+   "validation": 11,
+   "test": 12
+  },
+  "unlimited_license": {
+   "dev": 10,
+   "validation": 4,
+   "test": 3
+  },
+  "irrevocable_or_perpetual_license": {
+   "dev": 41,
+   "validation": 16,
+   "test": 13
+  },
+  "source_code_escrow": {
+   "dev": 8,
+   "validation": 4,
+   "test": 1
+  },
+  "post_termination_services": {
+   "dev": 114,
+   "validation": 39,
+   "test": 29
+  },
+  "audit_rights": {
+   "dev": 133,
+   "validation": 43,
+   "test": 38
+  },
+  "uncapped_liability": {
+   "dev": 76,
+   "validation": 22,
+   "test": 13
+  },
+  "cap_on_liability": {
+   "dev": 175,
+   "validation": 56,
+   "test": 44
+  },
+  "liquidated_damages": {
+   "dev": 36,
+   "validation": 11,
+   "test": 14
+  },
+  "insurance": {
+   "dev": 96,
+   "validation": 38,
+   "test": 32
+  },
+  "covenant_not_to_sue": {
+   "dev": 58,
+   "validation": 18,
+   "test": 24
+  },
+  "third_party_beneficiary": {
+   "dev": 21,
+   "validation": 5,
+   "test": 6
+  }
+ },
+ "yes_no_answer_vs_spans_mismatch": {
+  "insurance": 1,
+  "third_party_beneficiary": 1
+ },
+ "gold_value_status": {
+  "document_name": {
+   "value": 510
+  },
+  "parties": {
+   "value": 509,
+   "absent": 1
+  },
+  "agreement_date": {
+   "value": 457,
+   "absent": 38,
+   "redacted": 6,
+   "unresolved": 7,
+   "inconsistent": 2
+  },
+  "effective_date": {
+   "value": 351,
+   "absent": 117,
+   "unresolved": 34,
+   "redacted": 5,
+   "inconsistent": 3
+  },
+  "expiration_date": {
+   "value": 323,
+   "redacted": 4,
+   "absent": 95,
+   "inconsistent": 2,
+   "unresolved": 86
+  },
+  "renewal_term": {
+   "value": 157,
+   "absent": 331,
+   "inconsistent": 3,
+   "unresolved": 16,
+   "redacted": 2,
+   "unparseable": 1
+  },
+  "notice_to_terminate_renewal": {
+   "value": 99,
+   "absent": 398,
+   "unresolved": 11,
+   "inconsistent": 1,
+   "redacted": 1
+  },
+  "governing_law": {
+   "value": 428,
+   "absent": 70,
+   "unresolved": 6,
+   "unparseable": 1,
+   "redacted": 2,
+   "inconsistent": 3
+  }
+ },
+ "gold_value_notes": {
+  "parties": {
+   "collective_reference_skipped": 45,
+   "party_from_collective_reference": 9
+  },
+  "agreement_date": {
+   "two_digit_year": 415,
+   "spans_without_answer": 7,
+   "answer_without_spans": 2
+  },
+  "effective_date": {
+   "two_digit_year": 320,
+   "spans_without_answer": 34,
+   "answer_without_spans": 3
+  },
+  "expiration_date": {
+   "two_digit_year": 240,
+   "answer_without_spans": 2,
+   "spans_without_answer": 86,
+   "day_month_swapped": 1
+  },
+  "renewal_term": {
+   "renewal_count_2": 3,
+   "answer_without_spans": 3,
+   "spans_without_answer": 16,
+   "perpetual_with_extra_text": 1,
+   "renewal_count_10": 2,
+   "renewal_count_4": 1,
+   "renewal_count_3": 1
+  },
+  "notice_to_terminate_renewal": {
+   "spans_without_answer": 11,
+   "answer_without_spans": 1
+  },
+  "governing_law": {
+   "spans_without_answer": 6,
+   "not_a_jurisdiction": 4,
+   "answer_without_spans": 3
+  }
+ },
+ "pdf": {
+  "pages_total": 9348,
+  "pages_median": 11,
+  "pages_p95": 60,
+  "pages_max": 154,
+  "pages_without_text": 142,
+  "scanned_docs": 0,
+  "rotated_pages": 0,
+  "errors": 0
+ }
+}
