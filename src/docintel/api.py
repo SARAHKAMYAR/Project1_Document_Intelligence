@@ -98,7 +98,7 @@ def _setup_logging():
 
 def create_app(service: Service | None = None) -> FastAPI:
     _setup_logging()
-    app = FastAPI(title="Document Intelligence API", version=API_VERSION,
+    app = FastAPI(title="Contract Intelligence API", version=API_VERSION,
                   description="Contract PDF -> validated, evidence-backed JSON (15 CUAD fields). " + DATA_NOTICE)
     app.state.service = service           # created lazily so importing the module needs no settings
 

@@ -1,4 +1,4 @@
-"""Output contract of the Document Intelligence pipeline (schema v1.0.0).
+"""Output contract of the Contract Intelligence pipeline (schema v1.0.0).
 
 Design rules (see docs/01_task_definition.md for the reasoning):
 * Every one of the 41 CUAD categories is always present in the output, with an

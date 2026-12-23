@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "docintel"
 version = "0.12.0"
-description = "Contract PDF -> validated, evidence-backed JSON (15 CUAD fields)"
+description = "Contract Intelligence: contract PDF -> validated, evidence-backed JSON (15 CUAD fields)"
 requires-python = ">=3.11"
 dependencies = [
   "pydantic>=2.14", "google-genai>=3.9", "python-dotenv>=1.2", "rapidfuzz>=3.14",

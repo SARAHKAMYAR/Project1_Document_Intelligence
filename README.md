@@ -1,4 +1,11 @@
-# Legal Document Intelligence (CUAD)
+# Contract Intelligence
+
+[![tests](https://github.com/SARAHKAMYAR/contract-intelligence/actions/workflows/tests.yml/badge.svg)](https://github.com/SARAHKAMYAR/contract-intelligence/actions/workflows/tests.yml)
+![Python 3.12 | 3.14](https://img.shields.io/badge/python-3.12%20%7C%203.14-blue)
+![Test span F1 0.712](https://img.shields.io/badge/test%20span%20F1-0.712-informational)
+![Test value F1 0.846](https://img.shields.io/badge/test%20value%20F1-0.846-informational)
+
+**Evidence-backed extraction from legal contracts**: PDF → validated JSON, measured on CUAD.
 
 Turns commercial contracts (PDF) into **validated, evidence-backed JSON**: 15 key fields of the
 [CUAD v1](https://www.atticusprojectai.org/cuad) dataset (CC BY 4.0), each with the exact quote, its character
