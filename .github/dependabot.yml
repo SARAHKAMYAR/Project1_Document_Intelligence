@@ -1,0 +1,23 @@
+# Dependabot version updates: one weekly check, small number of open PRs.
+# Each PR runs the normal CI (tests + docker). Merge only when CI passes; a package update can
+# change extraction output, so run scripts/regression.py locally before merging pipeline packages.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: docker
+    directory: "/"
+    schedule:
+      interval: weekly
