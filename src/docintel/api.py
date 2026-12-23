@@ -59,6 +59,10 @@ def _env_int(name: str, default: int) -> int:
     return int(os.environ.get(name, default))
 
 
+MIN_KEY_LENGTH = 16
+PLACEHOLDER_KEYS = {"change-me", "changeme", "your-key", "secret", "password", "test", "api-key"}
+
+
 class Service:
     """Holds settings, the pipeline and the concurrency limit. One per app."""
 
@@ -67,6 +71,10 @@ class Service:
         self.auth = os.environ.get("DOCINTEL_AUTH", "on").lower() != "off"
         if self.auth and not self.keys:
             raise RuntimeError("set DOCINTEL_API_KEYS (or DOCINTEL_AUTH=off for local development)")
+        weak = [k for k in self.keys if len(k) < MIN_KEY_LENGTH or k.lower() in PLACEHOLDER_KEYS]
+        if self.auth and weak:
+            raise RuntimeError(f"DOCINTEL_API_KEYS: every key needs at least {MIN_KEY_LENGTH} characters and must not "
+                               "be an example value; make one with: openssl rand -hex 16")
         if not self.auth:
             log.warning("authentication is OFF - local development only")
         self.max_bytes = _env_int("DOCINTEL_MAX_MB", 20) * 1024 * 1024

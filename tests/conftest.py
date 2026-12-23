@@ -14,7 +14,7 @@ from test_pipeline import FakeLLM, answer  # noqa: E402
 from docintel.api import Service, create_app  # noqa: E402
 from docintel.pipeline import Pipeline, PipelineConfig  # noqa: E402
 
-KEY = "test-key-123"
+KEY = "test-key-0123456789abcdef"
 
 
 @pytest.fixture

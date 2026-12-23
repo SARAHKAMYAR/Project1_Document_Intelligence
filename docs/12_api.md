@@ -16,8 +16,9 @@ Response headers: `X-Request-ID`, `X-Processing-Seconds`, `X-LLM-Calls`, `X-Revi
 
 ```bash
 docker build -t docintel .
-docker run --rm -p 127.0.0.1:8000:8000 --env-file .env -e DOCINTEL_API_KEYS=change-me docintel
-curl -F file=@contract.pdf -H "X-API-Key: change-me" localhost:8000/v1/extract
+export DOCINTEL_API_KEYS=$(openssl rand -hex 16)     # your own random key; short or example keys are refused
+docker run --rm -p 127.0.0.1:8000:8000 --env-file .env -e DOCINTEL_API_KEYS docintel
+curl -F file=@contract.pdf -H "X-API-Key: $DOCINTEL_API_KEYS" localhost:8000/v1/extract
 ```
 
 ## 2. Infrastructure: only what the numbers ask for

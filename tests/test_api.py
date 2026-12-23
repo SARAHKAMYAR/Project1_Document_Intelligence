@@ -19,7 +19,7 @@ from docintel.llm import LLMResult  # noqa: E402
 from docintel.pipeline import Pipeline, PipelineConfig  # noqa: E402
 from docintel.schema import ContractExtraction  # noqa: E402
 
-KEY = "test-key-123"
+KEY = "test-key-0123456789abcdef"
 PDF = make_pdf([PAGE1, PAGE2])
 
 
@@ -57,6 +57,14 @@ def test_server_refuses_to_start_without_keys(monkeypatch):
     monkeypatch.delenv("DOCINTEL_API_KEYS", raising=False)
     monkeypatch.delenv("DOCINTEL_AUTH", raising=False)
     with pytest.raises(RuntimeError):
+        Service(pipeline=Pipeline(PipelineConfig(cache=None), llm=FakeLLM(answer())))
+
+
+@pytest.mark.parametrize("keys", ["change-me", "short-key", f"{KEY},change-me", "CHANGE-ME"])
+def test_server_refuses_weak_or_example_keys(monkeypatch, keys):
+    monkeypatch.setenv("DOCINTEL_API_KEYS", keys)
+    monkeypatch.delenv("DOCINTEL_AUTH", raising=False)
+    with pytest.raises(RuntimeError, match="16 characters"):
         Service(pipeline=Pipeline(PipelineConfig(cache=None), llm=FakeLLM(answer())))
 
 

@@ -1,5 +1,6 @@
 # Contract Intelligence API (Step 12). Build:  docker build -t docintel .
-# Run:  docker run --rm -p 8000:8000 -e GEMINI_API_KEY -e DOCINTEL_API_KEYS docintel
+# Run:  docker run --rm -p 127.0.0.1:8000:8000 -e GEMINI_API_KEY -e DOCINTEL_API_KEYS docintel
+#       (127.0.0.1 keeps it off your network; DOCINTEL_API_KEYS: 16+ random characters)
 # Secrets come only from the environment at run time: .env is excluded from the image (.dockerignore).
 FROM python:3.14-slim
 
