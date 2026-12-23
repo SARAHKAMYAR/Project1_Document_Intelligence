@@ -179,6 +179,11 @@ src/docintel/evaluation/     # span + value scorers, bootstrap, experiment harne
 scripts/                     # one script per step + regression / monitoring tools
 reports/                     # every number used in the docs (generated)
 schema/  examples/           # exported JSON Schema, field registry, example output
-tests/                       # pytest suite (175 tests)
+tests/                       # pytest suite (176 tests)
 Dockerfile  .github/         # container, CI workflow
 ```
+
+## License
+
+Code: [MIT](LICENSE). CUAD data and the gold labels derived from it (`data/processed/`, `data/raw/CUAD_v1_README.txt`)
+stay under CUAD's own license, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (The Atticus Project).
