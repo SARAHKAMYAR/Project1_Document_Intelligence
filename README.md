@@ -124,7 +124,7 @@ Errors are JSON too: `{"error": {"code": "file_too_large", "message": "…"}, "r
 Data and cached model answers (CUAD from Zenodo, answers from this repo's GitHub release; both checksum-checked):
 
 ```bash
-.venv/bin/python scripts/fetch_data.py                # CUAD v1 + benchmark-cache-v1 (all model answers)
+.venv/bin/python scripts/fetch_data.py                # CUAD v1 + benchmark-cache-v2 (all model answers)
 .venv/bin/python scripts/prepare_data.py              # optional: rebuild gold values (already in git)
 ```
 
@@ -154,7 +154,8 @@ checked before the upload is read (until the audit, files over 1 MB were spooled
   term-as-duration: CUAD has no gold for them ([docs/01](docs/01_task_definition.md)).
 * Clause recall drops in long contracts (0.82 shortest quarter → 0.51 longest). The clause itself is found in
   94 % of cases at every length; CUAD marks it in 3.3 places in long contracts and the model quotes about one.
-  A selective second pass did not help ([docs/14 A8](docs/14_audit.md)).
+  A selective second pass did not help; a stronger "quote every place" prompt gave +0.016 span F1, not
+  significant, so it was not adopted ([docs/14 A8](docs/14_audit.md)).
 * "accepted" is not a guarantee: 62 % of validation contracts with a wrong value were accepted, mostly values
   stated in their own quote but taken from the wrong clause or party ([docs/14 A6](docs/14_audit.md)).
 * No second untouched test set: all 510 CUAD contracts are used; the test split stays as benchmark v1.

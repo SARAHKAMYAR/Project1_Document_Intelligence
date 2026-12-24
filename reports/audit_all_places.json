@@ -1,0 +1,104 @@
+{
+ "split": "validation",
+ "contracts": 102,
+ "failed": [],
+ "extra_prompt": "EVERY PLACE RULE: a clause is often written in several places of a contract (a main section, sub-sections, a later section that repeats or limits it, a schedule). For each clause field, quote EVERY separate passage that states or limits that clause, in the order they appear, not only the first one. Each quote must still be copied word for word and must be about this field.",
+ "configs": {
+  "default": {
+   "span": {
+    "p": 0.7971,
+    "r": 0.6334,
+    "f1": 0.7059,
+    "tp": 1116,
+    "fp": 284,
+    "fn": 646
+   },
+   "value": {
+    "p": 0.8546,
+    "r": 0.8605,
+    "f1": 0.8575,
+    "tp": 623,
+    "fp": 106,
+    "fn": 101
+   },
+   "presence_accuracy": 0.9105,
+   "input_tokens_per_doc": 13708,
+   "output_tokens_per_doc": 1288,
+   "span_f1_by_field": {
+    "anti_assignment": 0.7009,
+    "license_grant": 0.5517,
+    "cap_on_liability": 0.5133,
+    "termination_for_convenience": 0.7045,
+    "audit_rights": 0.4516,
+    "exclusivity": 0.4
+   },
+   "places_short_quarter": {
+    "present": 33,
+    "found_rate": 0.939,
+    "gold_places": 1.39,
+    "our_quotes": 1.15
+   },
+   "places_long_quarter": {
+    "present": 112,
+    "found_rate": 0.946,
+    "gold_places": 3.17,
+    "our_quotes": 1.11
+   },
+   "review_rate": 0.451
+  },
+  "all_places": {
+   "span": {
+    "p": 0.7811,
+    "r": 0.6703,
+    "f1": 0.7214,
+    "tp": 1181,
+    "fp": 331,
+    "fn": 581
+   },
+   "value": {
+    "p": 0.8581,
+    "r": 0.8605,
+    "f1": 0.8593,
+    "tp": 623,
+    "fp": 103,
+    "fn": 101
+   },
+   "presence_accuracy": 0.9118,
+   "input_tokens_per_doc": 13789,
+   "output_tokens_per_doc": 1367,
+   "span_f1_by_field": {
+    "anti_assignment": 0.7004,
+    "license_grant": 0.6508,
+    "cap_on_liability": 0.6512,
+    "termination_for_convenience": 0.7209,
+    "audit_rights": 0.4729,
+    "exclusivity": 0.4129
+   },
+   "places_short_quarter": {
+    "present": 33,
+    "found_rate": 0.97,
+    "gold_places": 1.39,
+    "our_quotes": 1.27
+   },
+   "places_long_quarter": {
+    "present": 112,
+    "found_rate": 0.955,
+    "gold_places": 3.17,
+    "our_quotes": 1.45
+   },
+   "review_rate": 0.471
+  }
+ },
+ "all_places_vs_default": {
+  "span": {
+   "low": -0.001,
+   "high": 0.031,
+   "share_better": 0.969
+  },
+  "value": {
+   "low": -0.009,
+   "high": 0.012,
+   "share_better": 0.615
+  }
+ }
+}

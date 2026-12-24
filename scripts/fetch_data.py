@@ -5,7 +5,7 @@
 
 1. CUAD_v1.zip, 105.9 MB, CC BY 4.0, The Atticus Project: https://doi.org/10.5281/zenodo.4595826
    -> data/raw/cuad_v1/CUAD_v1/   (md5 checked)
-2. benchmark-cache-v1.tar.gz from this repository's GitHub release "benchmark-cache-v1": every model answer
+2. benchmark-cache-v2.tar.gz from this repository's GitHub release "benchmark-cache-v2": every model answer
    used for the reports (data/interim/, ~4 MB compressed). Model outputs on public CUAD contracts only;
    no keys, no paths, no private data. -> data/interim/   (sha256 checked)
 
@@ -25,8 +25,8 @@ ROOT = Path(__file__).resolve().parents[1]
 CUAD_URL = "https://zenodo.org/api/records/4595826/files/CUAD_v1.zip/content"
 CUAD_MD5 = "c38f490a984420b8a62600db401fafd5"
 CACHE_URL = ("https://github.com/SARAHKAMYAR/contract-intelligence/releases/download/"
-             "benchmark-cache-v1/benchmark-cache-v1.tar.gz")
-CACHE_SHA256 = "793fb5f05825b57a79548d0680b08aea906036531affb29305eee1e877f034a8"
+             "benchmark-cache-v2/benchmark-cache-v2.tar.gz")
+CACHE_SHA256 = "0724a567e3d7aa89d196be2565be24e7175db3d56a12b17d857963bd6df445b1"
 
 
 def download(url: str, dest: Path, algo: str, digest: str) -> Path:
@@ -62,7 +62,7 @@ def main():
             f.extractall(raw)
         print("extracted to data/raw/cuad_v1/")
     if not a.no_cache:
-        t = download(CACHE_URL, ROOT / "data/benchmark-cache-v1.tar.gz", "sha256", CACHE_SHA256)
+        t = download(CACHE_URL, ROOT / "data/benchmark-cache-v2.tar.gz", "sha256", CACHE_SHA256)
         with tarfile.open(t) as f:
             f.extractall(ROOT, filter="data")                          # safe extraction (no links, no ../)
         print("cached model answers in data/interim/")

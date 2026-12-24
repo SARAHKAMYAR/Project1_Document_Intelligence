@@ -6,7 +6,7 @@ Rules kept:
 * The held-out **test split was not used** (no run, no score, no tuning). The Step 13 numbers stay as
   **benchmark v1** (span F1 0.712, value F1 0.846, CUAD `.txt` input).
 * Every fix was measured on **validation** with cached answers (0 model calls). New model calls were spent on
-  validation only: 102 PDF extractions + 12 page images (A7) and 26 second-pass calls (A8), all free tier,
+  validation only: 102 PDF extractions + 12 page images (A7) and 26 second-pass calls and 107 "every place" prompt calls (A8), all free tier,
   public CUAD contracts only.
 * Every confirmed bug has a regression test in `tests/test_audit.py`. 20 of its tests **fail on the code before
   the fixes** (checked by running them against the old `src/`); the others are control tests (correct input
@@ -34,7 +34,7 @@ fixed; **risk** = possible problem, not shown to happen in practice.
 | A5c | risk | `api.py` | `.txt` uploads have no character limit (20 MB text = one failing model call); no per-key rate limit | no |
 | A6 | finding | review status | review status is only a weak quality signal: 62 % of contracts with a wrong value are "accepted" | partly (A2) |
 | A7 | finding | PDF path | first full PDF benchmark: span F1 0.691 vs 0.706 from `.txt` (n.s.); value F1 0.881 vs 0.858 | – |
-| A8 | finding | long contracts | low recall is **not** missed clauses: clauses are found in 94 % of cases in short and long contracts; CUAD marks 3.3 places per clause in long contracts, the model quotes 1.1 | second pass rejected |
+| A8 | finding | long contracts | low recall is **not** missed clauses: clauses are found in 94 % of cases in short and long contracts; CUAD marks 3.3 places per clause in long contracts, the model quotes 1.1 | second pass rejected; "every place" prompt +0.016 span F1, n.s., not adopted |
 | A9 | gap | reproducibility | a fresh clone could not rebuild the reports: model-answer caches not published, CUAD download not scripted | yes |
 | A10 | claims | README | 6 claims too strong or unclear | yes |
 | A11 | gap | evaluation | there is no untouched CUAD data left for a second independent test | documented |
@@ -235,9 +235,26 @@ contracts, 70 k+ characters).
 * **Tested fix — selective second pass:** one extra call per long contract on the last two thirds of the
   text, used only for clause fields the first call marked not found. Of 44 such fields, gold has the clause in
   only 6; the second pass filled **0**. Span F1 unchanged (0.616 → 0.616), 26 extra calls. **Not added.**
-* **Justified next step (not done, needs ~102 validation calls):** a prompt that asks for *every* place a
-  clause appears, measured on validation. Whether that matters for users (one quote already locates the
-  clause) is a product question, not only a metric one.
+* **Tested next — a stronger "every place" rule** (`scripts/audit_all_places.py` →
+  `reports/audit_all_places.json`; 102 validation calls, 5 hit the per-minute limit and were re-run). The frozen
+  prompt already says "Give every passage that answers the field"; one paragraph was added that asks for every
+  separate passage of a clause, in order. Nothing else changed.
+
+| Validation, 102 contracts | Frozen prompt | + every-place rule |
+|---|---|---|
+| span F1 (P / R) | 0.706 (0.797 / 0.633) | 0.721 (0.781 / 0.670) |
+| Δ span F1, 95 % CI | – | **−0.001 … +0.031** (not significant) |
+| noise floor: same prompt run twice (Step 9) | −0.017 … +0.013 | |
+| value F1 / presence accuracy | 0.858 / 0.911 | 0.859 / 0.912 |
+| quotes per present clause, long quarter (gold 3.17) | 1.11 | 1.45 |
+| span F1 license grant / cap on liability | 0.552 / 0.513 | 0.651 / 0.651 |
+| review rate / output tokens per contract | 45.1 % / 1,288 | 47.1 % / 1,367 |
+
+  **Decision: not adopted.** The gain is in the expected direction (recall +0.037, two fields much better) but
+  not significant, precision falls (−0.016), and the project rule since Step 5 is to change the frozen
+  configuration only on a significant validation gain. Adopting it would also need a new independent test,
+  which does not exist (A11). It is the best-supported candidate for a v2 prompt; a second run of it
+  (~102 calls) would show whether the +0.016 is stable.
 
 ## A9. Reproducibility from a fresh clone
 
@@ -247,7 +264,7 @@ Checked by cloning the repository into an empty folder with a new virtual enviro
 |---|---|---|
 | `pip install -r requirements.txt` + `pytest` (no data) | passes, CUAD tests skip | passes (see §0 counts) |
 | get CUAD | manual, source not in the README | `python scripts/fetch_data.py` (Zenodo record 4595826, md5 checked) |
-| rebuild reports with 0 calls | **impossible**: model answers were only on the author's disk | `fetch_data.py` also downloads `benchmark-cache-v1.tar.gz` from the GitHub release (sha256 checked); `regression.py`, `step13_final_test.py report`, `step9_eval.py report`, `audit_*.py` then run with 0 calls |
+| rebuild reports with 0 calls | **impossible**: model answers were only on the author's disk | `fetch_data.py` also downloads `benchmark-cache-v2.tar.gz` from the GitHub release (sha256 checked); `regression.py`, `step13_final_test.py report`, `step9_eval.py report`, `audit_*.py` then run with 0 calls |
 
 Result of the fresh-clone check (network blocked by a guard, so any real model call would have stopped the
 run): 205 tests pass, 1 skips (it needs the official CUAD evaluator from `data/raw/cuad_split`, docs/02 §7),
@@ -291,5 +308,6 @@ temperature 0 is not fully deterministic, docs/09 noise floor).
 .venv/bin/python scripts/audit_acceptance.py --label after_fixes   # A6, 0 calls
 .venv/bin/python scripts/audit_pdf_eval.py                         # A7, cached (114 calls without cache)
 .venv/bin/python scripts/audit_long_second_pass.py                 # A8, cached (26 calls without cache)
+.venv/bin/python scripts/audit_all_places.py                       # A8, cached (102 calls without cache)
 .venv/bin/python -m pytest -q tests/test_audit.py                  # A1–A5 regression tests
 ```
