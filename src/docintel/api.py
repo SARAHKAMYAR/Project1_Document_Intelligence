@@ -31,6 +31,7 @@ import re
 import threading
 import time
 import uuid
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import Depends, FastAPI, File, Header, Request, UploadFile
@@ -139,9 +140,15 @@ def _setup_logging():
 
 def create_app(service: Service | None = None) -> FastAPI:
     _setup_logging()
-    app = FastAPI(title="Contract Intelligence API", version=API_VERSION,
+
+    @asynccontextmanager
+    async def lifespan(_app):
+        svc()                             # check settings at startup: bad keys stop the server (v1.0.1 fix)
+        yield
+
+    app = FastAPI(title="Contract Intelligence API", version=API_VERSION, lifespan=lifespan,
                   description="Contract PDF -> validated, evidence-backed JSON (15 CUAD fields). " + DATA_NOTICE)
-    app.state.service = service           # created lazily so importing the module needs no settings
+    app.state.service = service           # built at startup, not at import, so importing needs no settings
 
     def svc() -> Service:
         if app.state.service is None:

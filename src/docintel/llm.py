@@ -81,6 +81,10 @@ def _key(*parts: str) -> str:
     return h.hexdigest()[:24]
 
 
+class MissingKeyError(RuntimeError):
+    """No GEMINI_API_KEY: a setup error, so it is not retried (v1.0.1 fix; before, it waited ~5.5 min)."""
+
+
 class Gemini:
     def __init__(self, cache: Path | None, model: str = DEFAULT_MODEL, thinking: str | None = "minimal"):
         """cache=None: nothing is written to disk (answers contain contract quotes; the API default)."""
@@ -107,7 +111,10 @@ class Gemini:
             load_dotenv(ROOT / ".env")
             from google.genai import types
             sec = self.settings.get("timeout", 300)     # a call with no timeout once hung for 13 h
-            self._client = genai.Client(api_key=os.environ["GEMINI_API_KEY"],
+            key = os.environ.get("GEMINI_API_KEY")
+            if not key:
+                raise MissingKeyError("GEMINI_API_KEY is not set")
+            self._client = genai.Client(api_key=key,
                                         http_options=types.HttpOptions(timeout=sec * 1000))
             return self._client
 
@@ -159,6 +166,10 @@ class Gemini:
                     self.daily_quota_hit = True
                     break
                 time.sleep(min(90, 10 * 2 ** attempt))
+            except MissingKeyError as e:
+                rec.update(text=None, data=None, seconds=0.0, in_tok=0, out_tok=0, finish=None, error=str(e))
+                fails.append("MissingKeyError")
+                break
             except Exception as e:
                 rec.update(text=None, data=None, seconds=0.0, in_tok=0, out_tok=0, finish=None,
                            error=f"{type(e).__name__}: {str(e)[:300]}")
@@ -237,6 +248,10 @@ class Gemini:
                 if "InputTokensPerModelPerMinute" in msg and attempt >= 1:
                     break       # one request alone is over the per-minute token limit: waiting cannot help
                 time.sleep(min(90, 10 * 2 ** attempt))
+            except MissingKeyError as e:
+                rec.update(text=None, data=None, seconds=0.0, in_tok=0, out_tok=0, finish=None, error=str(e))
+                fails.append("MissingKeyError")
+                break
             except Exception as e:                      # network / transport errors: record, retry
                 rec.update(text=None, data=None, seconds=0.0, in_tok=0, out_tok=0, finish=None,
                            error=f"{type(e).__name__}: {str(e)[:300]}")

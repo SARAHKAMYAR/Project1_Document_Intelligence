@@ -60,3 +60,20 @@ The skipped test in the fresh clone needs the official CUAD evaluator from `data
 * Benchmark v1 (test split, CUAD `.txt`): span F1 0.712, value F1 0.846 (docs/13). It is not re-run.
 * Model answers for every report: release `benchmark-cache-v3`.
 * Changes are listed in [CHANGELOG.md](../CHANGELOG.md).
+
+## 4. Smoke test of v1.0.0 and patch v1.0.1
+
+A fresh clone of the `v1.0.0` tag was checked end to end: install, tests (206 pass after the data download),
+benchmark rebuild with 0 model calls (test span F1 0.712, value F1 0.846), the API run locally (health, schema,
+401 / 415 / 413 checks, a full PDF extraction from the cache) and the Docker image (non-root user, no `.env`,
+healthy). It found **no release blocker**, but two confirmed bugs in how the API handles setup mistakes. Both
+failed safely (no access, no data or secret leaked).
+
+| ID | Bug (v1.0.0) | Fix (v1.0.1) | Test | Before → after (Docker) |
+|---|---|---|---|---|
+| R3 | `api.py` · `create_app`: the service was built at the first request, so a server with missing or weak `DOCINTEL_API_KEYS` **started** and answered 500 to every request, `/health` included. The docs said it "refuses to start". | the service is built in the app's startup (`lifespan`) | `test_release_fixes.py`: missing, short and example keys stop the startup; a good key starts | runs, every request 500 → **exits at start** (code 3) with the message "every key needs at least 16 characters …" |
+| R4 | `llm.py` · `Gemini._client_`: a missing `GEMINI_API_KEY` raised `KeyError`, which was retried like a network error (6 attempts, waits 10 + 20 + 40 + 80 + 90 + 90 s) | new `MissingKeyError`, not retried, in `generate` and `transcribe` | `test_release_fixes.py`: 1 attempt, 0 seconds of waiting | extract answered 503 after **5 min 30 s** → 503 after **0.2 s**, 1 attempt |
+
+After the fixes: 213 tests pass + 1 xfail; pyflakes clean; validation regression unchanged (span F1 0.7059,
+value F1 0.8575, review rate 0.451, 0 cache misses). The API contract did not change, so `API_VERSION` stays
+1.0.0; the package version is 1.0.1.

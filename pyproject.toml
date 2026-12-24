@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "docintel"
-version = "1.0.0"
+version = "1.0.1"
 description = "Contract Intelligence: contract PDF -> validated, evidence-backed JSON (15 CUAD fields)"
 requires-python = ">=3.11"
 license = {text = "MIT"}
