@@ -79,7 +79,7 @@ PDF ─► read ─────────► clean ──► extract ───
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m pytest -q          # 207 tests; no key or data needed (CUAD-data tests skip)
+.venv/bin/python -m pytest -q          # 208 tests; no key or data needed (CUAD-data tests skip)
 cp .env.example .env                   # then put your free Gemini key in GEMINI_API_KEY
 ```
 
@@ -184,6 +184,7 @@ checked before the upload is read (until the audit, files over 1 MB were spooled
 | 12 | API, security, container, CI | [docs/12](docs/12_api.md) |
 | 13 | Monitoring, regression check, final test | [docs/13](docs/13_monitoring.md) |
 | 14 | Final technical audit and hardening | [docs/14](docs/14_audit.md) |
+| 15 | Release-readiness check, v1.0.0 | [docs/15](docs/15_release.md) |
 
 ## Layout
 
@@ -207,7 +208,7 @@ src/docintel/evaluation/     # span + value scorers, bootstrap, experiment harne
 scripts/                     # one script per step + regression / monitoring tools
 reports/                     # every number used in the docs (generated)
 schema/  examples/           # exported JSON Schema, field registry, example output
-tests/                       # pytest suite (207 tests; test_audit.py = audit regressions)
+tests/                       # pytest suite (208 tests; test_audit.py = audit regressions)
 Dockerfile  .github/         # container, CI workflow
 ```
 
