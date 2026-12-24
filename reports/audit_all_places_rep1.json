@@ -1,0 +1,258 @@
+{
+ "split": "validation",
+ "contracts": 102,
+ "failed": [],
+ "extra_prompt": "EVERY PLACE RULE: a clause is often written in several places of a contract (a main section, sub-sections, a later section that repeats or limits it, a schedule). For each clause field, quote EVERY separate passage that states or limits that clause, in the order they appear, not only the first one. Each quote must still be copied word for word and must be about this field.",
+ "configs": {
+  "default": {
+   "span": {
+    "p": 0.7971,
+    "r": 0.6334,
+    "f1": 0.7059,
+    "tp": 1116,
+    "fp": 284,
+    "fn": 646
+   },
+   "value": {
+    "p": 0.8546,
+    "r": 0.8605,
+    "f1": 0.8575,
+    "tp": 623,
+    "fp": 106,
+    "fn": 101
+   },
+   "presence_accuracy": 0.9105,
+   "input_tokens_per_doc": 13708,
+   "output_tokens_per_doc": 1288,
+   "span_f1_by_field": {
+    "anti_assignment": 0.7009,
+    "license_grant": 0.5517,
+    "cap_on_liability": 0.5133,
+    "termination_for_convenience": 0.7045,
+    "audit_rights": 0.4516,
+    "exclusivity": 0.4
+   },
+   "places_short_quarter": {
+    "present": 33,
+    "found_rate": 0.939,
+    "gold_places": 1.39,
+    "our_quotes": 1.15
+   },
+   "places_long_quarter": {
+    "present": 112,
+    "found_rate": 0.946,
+    "gold_places": 3.17,
+    "our_quotes": 1.11
+   },
+   "review_rate": 0.451
+  },
+  "all_places": {
+   "span": {
+    "p": 0.7811,
+    "r": 0.6703,
+    "f1": 0.7214,
+    "tp": 1181,
+    "fp": 331,
+    "fn": 581
+   },
+   "value": {
+    "p": 0.8581,
+    "r": 0.8605,
+    "f1": 0.8593,
+    "tp": 623,
+    "fp": 103,
+    "fn": 101
+   },
+   "presence_accuracy": 0.9118,
+   "input_tokens_per_doc": 13789,
+   "output_tokens_per_doc": 1367,
+   "span_f1_by_field": {
+    "anti_assignment": 0.7004,
+    "license_grant": 0.6508,
+    "cap_on_liability": 0.6512,
+    "termination_for_convenience": 0.7209,
+    "audit_rights": 0.4729,
+    "exclusivity": 0.4129
+   },
+   "places_short_quarter": {
+    "present": 33,
+    "found_rate": 0.97,
+    "gold_places": 1.39,
+    "our_quotes": 1.27
+   },
+   "places_long_quarter": {
+    "present": 112,
+    "found_rate": 0.955,
+    "gold_places": 3.17,
+    "our_quotes": 1.45
+   },
+   "review_rate": 0.471
+  },
+  "default_rep1": {
+   "span": {
+    "p": 0.7907,
+    "r": 0.6345,
+    "f1": 0.704,
+    "tp": 1118,
+    "fp": 296,
+    "fn": 644
+   },
+   "value": {
+    "p": 0.8579,
+    "r": 0.8674,
+    "f1": 0.8626,
+    "tp": 628,
+    "fp": 104,
+    "fn": 96
+   },
+   "presence_accuracy": 0.919,
+   "input_tokens_per_doc": 13708,
+   "output_tokens_per_doc": 1293,
+   "span_f1_by_field": {
+    "anti_assignment": 0.6667,
+    "license_grant": 0.5617,
+    "cap_on_liability": 0.5487,
+    "termination_for_convenience": 0.7556,
+    "audit_rights": 0.4271,
+    "exclusivity": 0.3971
+   },
+   "places_short_quarter": {
+    "present": 33,
+    "found_rate": 0.97,
+    "gold_places": 1.39,
+    "our_quotes": 1.21
+   },
+   "places_long_quarter": {
+    "present": 112,
+    "found_rate": 0.964,
+    "gold_places": 3.17,
+    "our_quotes": 1.15
+   },
+   "review_rate": 0.49
+  },
+  "all_places_rep1": {
+   "span": {
+    "p": 0.7754,
+    "r": 0.6663,
+    "f1": 0.7167,
+    "tp": 1174,
+    "fp": 340,
+    "fn": 588
+   },
+   "value": {
+    "p": 0.8552,
+    "r": 0.8646,
+    "f1": 0.8599,
+    "tp": 626,
+    "fp": 106,
+    "fn": 98
+   },
+   "presence_accuracy": 0.9131,
+   "input_tokens_per_doc": 13789,
+   "output_tokens_per_doc": 1368,
+   "span_f1_by_field": {
+    "anti_assignment": 0.6781,
+    "license_grant": 0.622,
+    "cap_on_liability": 0.648,
+    "termination_for_convenience": 0.764,
+    "audit_rights": 0.4898,
+    "exclusivity": 0.4403
+   },
+   "places_short_quarter": {
+    "present": 33,
+    "found_rate": 0.97,
+    "gold_places": 1.39,
+    "our_quotes": 1.33
+   },
+   "places_long_quarter": {
+    "present": 112,
+    "found_rate": 0.955,
+    "gold_places": 3.17,
+    "our_quotes": 1.42
+   },
+   "review_rate": 0.539
+  }
+ },
+ "all_places_vs_default": {
+  "span": {
+   "low": -0.001,
+   "high": 0.031,
+   "share_better": 0.969
+  },
+  "value": {
+   "low": -0.009,
+   "high": 0.012,
+   "share_better": 0.615
+  }
+ },
+ "all_places_rep1_vs_default": {
+  "span": {
+   "low": -0.007,
+   "high": 0.027,
+   "share_better": 0.881
+  },
+  "value": {
+   "low": -0.009,
+   "high": 0.012,
+   "share_better": 0.681
+  }
+ },
+ "all_places_rep1_vs_default_rep1": {
+  "span": {
+   "low": -0.004,
+   "high": 0.029,
+   "share_better": 0.93
+  },
+  "value": {
+   "low": -0.015,
+   "high": 0.009,
+   "share_better": 0.327
+  }
+ },
+ "all_places_rep1_vs_all_places": {
+  "span": {
+   "low": -0.016,
+   "high": 0.007,
+   "share_better": 0.221
+  },
+  "value": {
+   "low": -0.008,
+   "high": 0.009,
+   "share_better": 0.589
+  }
+ },
+ "default_rep1_vs_default": {
+  "span": {
+   "low": -0.017,
+   "high": 0.013,
+   "share_better": 0.441
+  },
+  "value": {
+   "low": -0.005,
+   "high": 0.015,
+   "share_better": 0.852
+  }
+ },
+ "pooled_two_runs": {
+  "span_f1": {
+   "all_places": 0.7191,
+   "default": 0.705
+  },
+  "value_f1": {
+   "all_places": 0.8596,
+   "default": 0.8601
+  },
+  "all_places_vs_default": {
+   "span": {
+    "low": 0.0,
+    "high": 0.027,
+    "share_better": 0.976
+   },
+   "value": {
+    "low": -0.01,
+    "high": 0.008,
+    "share_better": 0.455
+   }
+  }
+ }
+}

@@ -8,4 +8,4 @@ data/interim/
 .DS_Store
 *.egg-info/
 data/raw/CUAD_v1.zip
-data/benchmark-cache-v2.tar.gz
+data/benchmark-cache-v*.tar.gz
