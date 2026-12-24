@@ -1,0 +1,2068 @@
+{
+ "split": "validation",
+ "contracts": 102,
+ "scored": 102,
+ "failed": [],
+ "all": {
+  "docs": 102,
+  "pdf": {
+   "span_f1": 0.6587,
+   "span_recall": 0.5778,
+   "value_f1": 0.881
+  },
+  "pdf_ws": {
+   "span_f1": 0.6907,
+   "span_recall": 0.6101,
+   "value_f1": 0.881
+  },
+  "txt": {
+   "span_f1": 0.7059,
+   "span_recall": 0.6334,
+   "value_f1": 0.8575
+  },
+  "pdf_ws_vs_txt": {
+   "span": {
+    "low": -0.036,
+    "high": 0.006,
+    "share_better": 0.079
+   },
+   "value": {
+    "low": 0.0,
+    "high": 0.057,
+    "share_better": 0.976
+   }
+  },
+  "review_rate_pdf": 0.461,
+  "review_rate_txt": 0.451
+ },
+ "native_only": {
+  "docs": 96,
+  "pdf": {
+   "span_f1": 0.6547,
+   "span_recall": 0.5719,
+   "value_f1": 0.8783
+  },
+  "pdf_ws": {
+   "span_f1": 0.6882,
+   "span_recall": 0.6057,
+   "value_f1": 0.8783
+  },
+  "txt": {
+   "span_f1": 0.7007,
+   "span_recall": 0.6262,
+   "value_f1": 0.8542
+  },
+  "pdf_ws_vs_txt": {
+   "span": {
+    "low": -0.035,
+    "high": 0.012,
+    "share_better": 0.143
+   },
+   "value": {
+    "low": 0.001,
+    "high": 0.062,
+    "share_better": 0.98
+   }
+  },
+  "review_rate_pdf": 0.469,
+  "review_rate_txt": 0.458
+ },
+ "with_image_pages": {
+  "docs": 6,
+  "pdf": {
+   "span_f1": 0.7172,
+   "span_recall": 0.6698,
+   "value_f1": 0.9213
+  },
+  "pdf_ws": {
+   "span_f1": 0.7273,
+   "span_recall": 0.6792,
+   "value_f1": 0.9213
+  },
+  "txt": {
+   "span_f1": 0.7822,
+   "span_recall": 0.7453,
+   "value_f1": 0.9091
+  },
+  "pdf_ws_vs_txt": {
+   "span": {
+    "low": -0.102,
+    "high": -0.0,
+    "share_better": 0.019
+   },
+   "value": {
+    "low": -0.032,
+    "high": 0.061,
+    "share_better": 0.657
+   }
+  },
+  "review_rate_pdf": 0.333,
+  "review_rate_txt": 0.333
+ },
+ "image_pages_read": {
+  "multimodal": 6,
+  "ocr": 0,
+  "blank": 7,
+  "empty": 0
+ },
+ "unreadable_page_flags": 0,
+ "input_tokens_per_doc_pdf": 14294,
+ "docs": [
+  {
+   "title": "ALLIANCEBANCORPINCOFPENNSYLVANIA_10_18_2006-EX-1.2-AGENCY AGREEMENT",
+   "pages": 41,
+   "by_source": {
+    "native": 41,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 30206,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "ALLISONTRANSMISSIONHOLDINGSINC_12_15_2014-EX-99.1-COOPERATION AGREEMENT",
+   "pages": 10,
+   "by_source": {
+    "native": 10,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 10391,
+   "review_pdf": "needs_review",
+   "review_txt": "needs_review",
+   "flags_pdf": [
+    "ambiguous_value",
+    "unsupported_evidence"
+   ]
+  },
+  {
+   "title": "AMERICASSHOPPINGMALLINC_12_10_1999-EX-10.2-SITE DEVELOPMENT AND HOSTING AGREEMENT",
+   "pages": 5,
+   "by_source": {
+    "native": 5,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 7338,
+   "review_pdf": "needs_review",
+   "review_txt": "needs_review",
+   "flags_pdf": [
+    "ambiguous_value"
+   ]
+  },
+  {
+   "title": "ANIXABIOSCIENCESINC_06_09_2020-EX-10.1-COLLABORATION AGREEMENT",
+   "pages": 15,
+   "by_source": {
+    "native": 14,
+    "multimodal": 1,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "multimodal",
+   "calls": 2,
+   "new_calls": 0,
+   "input_tokens": 13036,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "ASHWORTHINC_01_29_1999-EX-10.(D)-PROMOTION AGREEMENT AND NANTZ COMMUNICATIONS, INC.",
+   "pages": 6,
+   "by_source": {
+    "native": 6,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 8487,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "ASIANDRAGONGROUPINC_08_11_2005-EX-10.5-Reseller Agreement",
+   "pages": 18,
+   "by_source": {
+    "native": 16,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 2,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 13007,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "AlliedEsportsEntertainmentInc_20190815_8-K_EX-10.19_11788293_EX-10.19_Content License Agreement",
+   "pages": 10,
+   "by_source": {
+    "native": 10,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 10981,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "AudibleInc_20001113_10-Q_EX-10.32_2599586_EX-10.32_Co-Branding Agreement_ Marketing Agreement_ Investment Distribution Agreement",
+   "pages": 13,
+   "by_source": {
+    "native": 13,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 19682,
+   "review_pdf": "needs_review",
+   "review_txt": "needs_review",
+   "flags_pdf": [
+    "ambiguous_value",
+    "unsupported_evidence"
+   ]
+  },
+  {
+   "title": "BANGIINC_05_25_2005-EX-10-Premium Managed Hosting Agreement",
+   "pages": 2,
+   "by_source": {
+    "native": 2,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 3904,
+   "review_pdf": "needs_review",
+   "review_txt": "needs_review",
+   "flags_pdf": [
+    "ambiguous_value"
+   ]
+  },
+  {
+   "title": "BANUESTRAFINANCIALCORP_09_08_2006-EX-10.16-AGENCY AGREEMENT",
+   "pages": 14,
+   "by_source": {
+    "native": 14,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 12833,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "BELLICUMPHARMACEUTICALS,INC_05_07_2019-EX-10.1-Supply Agreement",
+   "pages": 54,
+   "by_source": {
+    "native": 54,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 43639,
+   "review_pdf": "accepted",
+   "review_txt": "needs_review",
+   "flags_pdf": []
+  },
+  {
+   "title": "BELLRINGBRANDS,INC_02_07_2020-EX-10.18-MASTER SUPPLY AGREEMENT",
+   "pages": 13,
+   "by_source": {
+    "native": 13,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 11042,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT",
+   "pages": 7,
+   "by_source": {
+    "native": 7,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 9940,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "BravatekSolutionsInc_20170418_8-K_EX-10.1_10205739_EX-10.1_Reseller Agreement",
+   "pages": 8,
+   "by_source": {
+    "native": 8,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 6700,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "COOLTECHNOLOGIES,INC_10_25_2017-EX-10.71-Strategic Alliance Agreement",
+   "pages": 6,
+   "by_source": {
+    "native": 6,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 6199,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "CUROGROUPHOLDINGSCORP_05_04_2020-EX-10.3-SERVICING AGREEMENT",
+   "pages": 10,
+   "by_source": {
+    "native": 10,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 11182,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "CardlyticsInc_20180112_S-1_EX-10.16_11002987_EX-10.16_Maintenance Agreement1",
+   "pages": 47,
+   "by_source": {
+    "native": 47,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 36208,
+   "review_pdf": "needs_review",
+   "review_txt": "needs_review",
+   "flags_pdf": [
+    "ambiguous_value"
+   ]
+  },
+  {
+   "title": "CoherusBiosciencesInc_20200227_10-K_EX-10.29_12021376_EX-10.29_Development Agreement",
+   "pages": 48,
+   "by_source": {
+    "native": 48,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 34542,
+   "review_pdf": "needs_review",
+   "review_txt": "needs_review",
+   "flags_pdf": [
+    "ambiguous_value",
+    "unsupported_evidence"
+   ]
+  },
+  {
+   "title": "CybergyHoldingsInc_20140520_10-Q_EX-10.27_8605784_EX-10.27_Affiliate Agreement",
+   "pages": 16,
+   "by_source": {
+    "native": 16,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 10514,
+   "review_pdf": "needs_review",
+   "review_txt": "needs_review",
+   "flags_pdf": [
+    "ambiguous_value",
+    "unsupported_evidence"
+   ]
+  },
+  {
+   "title": "ELANDIAINTERNATIONALINC_04_25_2007-EX-10.21-Outsourcing Agreement",
+   "pages": 60,
+   "by_source": {
+    "native": 60,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 21868,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "ELECTRAMECCANICA VEHICLES CORP. - Manufacturing Agreement",
+   "pages": 20,
+   "by_source": {
+    "native": 20,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 12933,
+   "review_pdf": "needs_review",
+   "review_txt": "needs_review",
+   "flags_pdf": [
+    "ambiguous_value"
+   ]
+  },
+  {
+   "title": "ENERGYXXILTD_05_08_2015-EX-10.13-Transportation AGREEMENT",
+   "pages": 25,
+   "by_source": {
+    "native": 25,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 18556,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "ENTRUSTINC_07_24_1998-EX-10.5-STRATEGIC ALLIANCE AGREEMENT",
+   "pages": 9,
+   "by_source": {
+    "native": 9,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 12008,
+   "review_pdf": "needs_review",
+   "review_txt": "needs_review",
+   "flags_pdf": [
+    "ambiguous_value",
+    "unsupported_evidence"
+   ]
+  },
+  {
+   "title": "ETELOS,INC_03_09_2004-EX-10.8-DISTRIBUTOR AGREEMENT",
+   "pages": 9,
+   "by_source": {
+    "native": 9,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 8762,
+   "review_pdf": "needs_review",
+   "review_txt": "needs_review",
+   "flags_pdf": [
+    "ambiguous_value"
+   ]
+  },
+  {
+   "title": "EmbarkComInc_19991008_S-1A_EX-10.10_6487661_EX-10.10_Co-Branding Agreement",
+   "pages": 9,
+   "by_source": {
+    "native": 9,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 10507,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV AGREE-SERVICES AGREEMENT_AMENDMENT",
+   "pages": 1,
+   "by_source": {
+    "native": 1,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 4137,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "FIBROGENINC_10_01_2014-EX-10.11-COLLABORATION AGREEMENT",
+   "pages": 53,
+   "by_source": {
+    "native": 53,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 37695,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "FIDELITYNATIONALINFORMATIONSERVICES,INC_08_05_2009-EX-10.3-INTELLECTUAL PROPERTY AGREEMENT",
+   "pages": 31,
+   "by_source": {
+    "native": 31,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 33228,
+   "review_pdf": "accepted",
+   "review_txt": "needs_review",
+   "flags_pdf": []
+  },
+  {
+   "title": "FLOTEKINDUSTRIESINCCN_05_09_2019-EX-10.1-SUPPLY AGREEMENT",
+   "pages": 6,
+   "by_source": {
+    "native": 6,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 7530,
+   "review_pdf": "needs_review",
+   "review_txt": "needs_review",
+   "flags_pdf": [
+    "ambiguous_value",
+    "unsupported_evidence"
+   ]
+  },
+  {
+   "title": "Freecook_20180605_S-1_EX-10.3_11233807_EX-10.3_Hosting Agreement",
+   "pages": 3,
+   "by_source": {
+    "native": 3,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 4713,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "GLOBALTECHNOLOGIESLTD_06_08_2020-EX-10.16-CONSULTING AGREEMENT",
+   "pages": 7,
+   "by_source": {
+    "native": 7,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 7552,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "GSVINC_05_15_1998-EX-10-SPONSORSHIP AGREEMENT",
+   "pages": 10,
+   "by_source": {
+    "native": 10,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 11571,
+   "review_pdf": "needs_review",
+   "review_txt": "needs_review",
+   "flags_pdf": [
+    "ambiguous_value",
+    "unsupported_evidence"
+   ]
+  },
+  {
+   "title": "GlobalTechnologiesGroupInc_20050928_10KSB_EX-10.9_4148808_EX-10.9_Content License Agreement",
+   "pages": 12,
+   "by_source": {
+    "native": 12,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 11544,
+   "review_pdf": "needs_review",
+   "review_txt": "needs_review",
+   "flags_pdf": [
+    "ambiguous_value",
+    "unsupported_evidence"
+   ]
+  },
+  {
+   "title": "GluMobileInc_20070319_S-1A_EX-10.09_436630_EX-10.09_Content License Agreement3",
+   "pages": 2,
+   "by_source": {
+    "native": 2,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 4196,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "GpaqAcquisitionHoldingsInc_20200123_S-4A_EX-10.6_11951677_EX-10.6_License Agreement",
+   "pages": 17,
+   "by_source": {
+    "native": 17,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 13013,
+   "review_pdf": "needs_review",
+   "review_txt": "needs_review",
+   "flags_pdf": [
+    "ambiguous_value"
+   ]
+  },
+  {
+   "title": "HYDRONTECHNOLOGIESINC_03_31_1997-EX-10.47-SPONSORSHIP AGREEMENT",
+   "pages": 6,
+   "by_source": {
+    "native": 6,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 9003,
+   "review_pdf": "needs_review",
+   "review_txt": "accepted",
+   "flags_pdf": [
+    "ambiguous_value",
+    "unsupported_evidence"
+   ]
+  },
+  {
+   "title": "IDREAMSKYTECHNOLOGYLTD_07_03_2014-EX-10.39-Cooperation Agreement on Mobile Game Business",
+   "pages": 29,
+   "by_source": {
+    "native": 29,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 19447,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "IGENEBIOTECHNOLOGYINC_05_13_2003-EX-1-JOINT VENTURE AGREEMENT",
+   "pages": 17,
+   "by_source": {
+    "native": 17,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 18805,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "INKTOMICORP_06_08_1998-EX-10.14-SOFTWARE HOSTING AGREEMENT",
+   "pages": 17,
+   "by_source": {
+    "native": 17,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 18296,
+   "review_pdf": "needs_review",
+   "review_txt": "needs_review",
+   "flags_pdf": [
+    "ambiguous_value",
+    "unsupported_evidence"
+   ]
+  },
+  {
+   "title": "INTERNATIONALFASTFOODCORP_04_04_1997-EX-99-FRANCHISE AGREEMENT",
+   "pages": 27,
+   "by_source": {
+    "native": 27,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 27100,
+   "review_pdf": "needs_review",
+   "review_txt": "needs_review",
+   "flags_pdf": [
+    "ambiguous_value",
+    "not_processed",
+    "unsupported_evidence"
+   ]
+  },
+  {
+   "title": "INTRICONCORP_03_10_2009-EX-10.22-Strategic Alliance Agreement",
+   "pages": 25,
+   "by_source": {
+    "native": 25,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 14421,
+   "review_pdf": "needs_review",
+   "review_txt": "accepted",
+   "flags_pdf": [
+    "ambiguous_value"
+   ]
+  },
+  {
+   "title": "ImpresseCorp_20000322_S-1A_EX-10.11_5199234_EX-10.11_Co-Branding Agreement",
+   "pages": 8,
+   "by_source": {
+    "native": 8,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 14228,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "JINGWEIINTERNATIONALLTD_10_04_2007-EX-10.7-INTELLECTUAL PROPERTY AGREEMENT",
+   "pages": 7,
+   "by_source": {
+    "native": 7,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 7000,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "KALLOINC_11_03_2011-EX-10.1-STRATEGIC ALLIANCE AGREEMENT",
+   "pages": 46,
+   "by_source": {
+    "native": 44,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 2,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 19884,
+   "review_pdf": "needs_review",
+   "review_txt": "needs_review",
+   "flags_pdf": [
+    "ambiguous_value",
+    "unsupported_evidence"
+   ]
+  },
+  {
+   "title": "LECLANCH\u00c9 S.A. - JOINT DEVELOPMENT AND MARKETING AGREEMENT",
+   "pages": 13,
+   "by_source": {
+    "native": 12,
+    "multimodal": 1,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "multimodal",
+   "calls": 2,
+   "new_calls": 0,
+   "input_tokens": 9307,
+   "review_pdf": "needs_review",
+   "review_txt": "needs_review",
+   "flags_pdf": [
+    "ambiguous_value"
+   ]
+  },
+  {
+   "title": "LEGACYTECHNOLOGYHOLDINGS,INC_12_09_2005-EX-10.2-DISTRIBUTOR AGREEMENT",
+   "pages": 3,
+   "by_source": {
+    "native": 3,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 6074,
+   "review_pdf": "accepted",
+   "review_txt": "needs_review",
+   "flags_pdf": []
+  },
+  {
+   "title": "LeadersonlineInc_20000427_S-1A_EX-10.8_4991089_EX-10.8_Co-Branding Agreement",
+   "pages": 10,
+   "by_source": {
+    "native": 10,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 15222,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "LifewayFoodsInc_20160316_10-K_EX-10.24_9489766_EX-10.24_Endorsement Agreement",
+   "pages": 4,
+   "by_source": {
+    "native": 4,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 5633,
+   "review_pdf": "needs_review",
+   "review_txt": "accepted",
+   "flags_pdf": [
+    "ambiguous_value",
+    "unsupported_evidence"
+   ]
+  },
+  {
+   "title": "LiquidmetalTechnologiesInc_20200205_8-K_EX-10.1_11968198_EX-10.1_Development Agreement",
+   "pages": 27,
+   "by_source": {
+    "native": 27,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 20929,
+   "review_pdf": "needs_review",
+   "review_txt": "needs_review",
+   "flags_pdf": [
+    "ambiguous_value"
+   ]
+  },
+  {
+   "title": "Loop Industries, Inc. - Marketing Agreement",
+   "pages": 17,
+   "by_source": {
+    "native": 17,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 10700,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "MARTINMIDSTREAMPARTNERSLP_01_23_2004-EX-10.3-TRANSPORTATION SERVICES AGREEMENT",
+   "pages": 5,
+   "by_source": {
+    "native": 5,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 6253,
+   "review_pdf": "needs_review",
+   "review_txt": "accepted",
+   "flags_pdf": [
+    "ambiguous_value",
+    "unsupported_evidence"
+   ]
+  },
+  {
+   "title": "MIDDLEBROOKPHARMACEUTICALS,INC_03_18_2010-EX-10.1-PROMOTION AGREEMENT",
+   "pages": 22,
+   "by_source": {
+    "native": 22,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 16424,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "NANOPHASETECHNOLOGIESCORP_11_01_2005-EX-99.1-DISTRIBUTOR AGREEMENT",
+   "pages": 16,
+   "by_source": {
+    "native": 16,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 13997,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "NETGEAR,INC_04_21_2003-EX-10.16-DISTRIBUTOR AGREEMENT",
+   "pages": 8,
+   "by_source": {
+    "native": 8,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 11976,
+   "review_pdf": "accepted",
+   "review_txt": "needs_review",
+   "flags_pdf": []
+  },
+  {
+   "title": "NETZEEINC_11_14_2002-EX-10.3-MAINTENANCE AGREEMENT",
+   "pages": 1,
+   "by_source": {
+    "native": 1,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 4096,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "OFGBANCORP_03_28_2007-EX-10.23-OUTSOURCING AGREEMENT",
+   "pages": 47,
+   "by_source": {
+    "native": 44,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 3,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 36221,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "OLDAPIWIND-DOWNLTD_01_08_2016-EX-1.3-AGENCY AGREEMENT2",
+   "pages": 3,
+   "by_source": {
+    "native": 3,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 4265,
+   "review_pdf": "accepted",
+   "review_txt": "needs_review",
+   "flags_pdf": []
+  },
+  {
+   "title": "ORBSATCORP_08_17_2007-EX-7.3-STRATEGIC ALLIANCE AGREEMENT",
+   "pages": 8,
+   "by_source": {
+    "native": 8,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 7259,
+   "review_pdf": "needs_review",
+   "review_txt": "needs_review",
+   "flags_pdf": [
+    "ambiguous_value",
+    "unsupported_evidence"
+   ]
+  },
+  {
+   "title": "PapaJohnsInternationalInc_20190617_8-K_EX-10.1_11707365_EX-10.1_Endorsement Agreement",
+   "pages": 23,
+   "by_source": {
+    "native": 23,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 18840,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "ParatekPharmaceuticalsInc_20170505_10-KA_EX-10.29_10323872_EX-10.29_Outsourcing Agreement",
+   "pages": 49,
+   "by_source": {
+    "native": 49,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 27024,
+   "review_pdf": "needs_review",
+   "review_txt": "needs_review",
+   "flags_pdf": [
+    "ambiguous_value"
+   ]
+  },
+  {
+   "title": "PharmagenInc_20120803_8-KA_EX-10.1_7693204_EX-10.1_Endorsement Agreement",
+   "pages": 7,
+   "by_source": {
+    "native": 7,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 7370,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "PrecheckHealthServicesInc_20200320_8-K_EX-99.2_12070169_EX-99.2_Distributor Agreement",
+   "pages": 6,
+   "by_source": {
+    "native": 6,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 4544,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "Principal Life Insurance Company - Broker Dealer Marketing and Servicing Agreement",
+   "pages": 13,
+   "by_source": {
+    "native": 9,
+    "multimodal": 4,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "multimodal",
+   "calls": 5,
+   "new_calls": 0,
+   "input_tokens": 15627,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "QIWI_06_16_2017-EX-99.(D)(2)-COOPERATION AGREEMENT",
+   "pages": 14,
+   "by_source": {
+    "native": 14,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 9182,
+   "review_pdf": "needs_review",
+   "review_txt": "needs_review",
+   "flags_pdf": [
+    "ambiguous_value"
+   ]
+  },
+  {
+   "title": "QuantumGroupIncFl_20090120_8-K_EX-99.2_3672910_EX-99.2_Hosting Agreement",
+   "pages": 36,
+   "by_source": {
+    "native": 36,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 25525,
+   "review_pdf": "needs_review",
+   "review_txt": "needs_review",
+   "flags_pdf": [
+    "ambiguous_value"
+   ]
+  },
+  {
+   "title": "RISEEDUCATIONCAYMANLTD_04_17_2020-EX-4.23-SERVICE AGREEMENT",
+   "pages": 9,
+   "by_source": {
+    "native": 9,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 6603,
+   "review_pdf": "needs_review",
+   "review_txt": "needs_review",
+   "flags_pdf": [
+    "ambiguous_value",
+    "not_processed",
+    "unsupported_evidence"
+   ]
+  },
+  {
+   "title": "ROCKYMOUNTAINCHOCOLATEFACTORY,INC_12_23_2019-EX-10.2-STRATEGIC ALLIANCE AGREEMENT",
+   "pages": 40,
+   "by_source": {
+    "native": 40,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 29063,
+   "review_pdf": "needs_review",
+   "review_txt": "needs_review",
+   "flags_pdf": [
+    "unsupported_evidence"
+   ]
+  },
+  {
+   "title": "RUBIOSRESTAURANTSINC_03_31_2008-EX-10.75-SPONSORSHIP AGREEMENT",
+   "pages": 9,
+   "by_source": {
+    "native": 9,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 11074,
+   "review_pdf": "needs_review",
+   "review_txt": "accepted",
+   "flags_pdf": [
+    "ambiguous_value"
+   ]
+  },
+  {
+   "title": "RandWorldwideInc_20010402_8-KA_EX-10.2_2102464_EX-10.2_Co-Branding Agreement",
+   "pages": 11,
+   "by_source": {
+    "native": 11,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 13084,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "RevolutionMedicinesInc_20200117_S-1_EX-10.1_11948417_EX-10.1_Development Agreement",
+   "pages": 85,
+   "by_source": {
+    "native": 85,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 59726,
+   "review_pdf": "needs_review",
+   "review_txt": "needs_review",
+   "flags_pdf": [
+    "ambiguous_value"
+   ]
+  },
+  {
+   "title": "SANDRIDGEENERGYINC_08_06_2009-EX-10.6-OPERATIONS AND MAINTENANCE AGREEMENT",
+   "pages": 29,
+   "by_source": {
+    "native": 29,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 19183,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "SCOUTCAMINC_05_12_2020-EX-10.22-SERVICES AGREEMENT",
+   "pages": 3,
+   "by_source": {
+    "native": 3,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 5088,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "SLINGERBAGINC_05_27_2020-EX-10.7-CONSULTING AGREEMENT",
+   "pages": 14,
+   "by_source": {
+    "native": 14,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 10404,
+   "review_pdf": "needs_review",
+   "review_txt": "needs_review",
+   "flags_pdf": [
+    "ambiguous_value",
+    "unsupported_evidence"
+   ]
+  },
+  {
+   "title": "SLOVAKWIRELESSFINANCECOBV_03_28_2001-EX-4.(B)(II).3-Maintenance and support contract for SICAP(R) modules",
+   "pages": 9,
+   "by_source": {
+    "native": 9,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 8809,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "SONUSCORP_03_12_1997-EX-10.11-SPONSORSHIP AGREEMENT",
+   "pages": 9,
+   "by_source": {
+    "native": 9,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 8939,
+   "review_pdf": "needs_review",
+   "review_txt": "accepted",
+   "flags_pdf": [
+    "ambiguous_value"
+   ]
+  },
+  {
+   "title": "SPARKLINGSPRINGWATERHOLDINGSLTD_07_03_2002-EX-10.13-SOFTWARE LICENSE AND MAINTENANCE AGREEMENT",
+   "pages": 7,
+   "by_source": {
+    "native": 7,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 8618,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "SalesforcecomInc_20171122_10-Q_EX-10.1_10961535_EX-10.1_Reseller Agreement",
+   "pages": 2,
+   "by_source": {
+    "native": 2,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 4015,
+   "review_pdf": "needs_review",
+   "review_txt": "needs_review",
+   "flags_pdf": [
+    "ambiguous_value"
+   ]
+  },
+  {
+   "title": "SmartRxSystemsInc_20180914_1-A_EX1A-6 MAT CTRCT_11351705_EX1A-6 MAT CTRCT_Distributor Agreement",
+   "pages": 18,
+   "by_source": {
+    "native": 18,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 11425,
+   "review_pdf": "needs_review",
+   "review_txt": "accepted",
+   "flags_pdf": [
+    "ambiguous_value"
+   ]
+  },
+  {
+   "title": "SouthernStarEnergyInc_20051202_SB-2A_EX-9_801890_EX-9_Affiliate Agreement",
+   "pages": 8,
+   "by_source": {
+    "native": 8,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 8012,
+   "review_pdf": "needs_review",
+   "review_txt": "needs_review",
+   "flags_pdf": [
+    "fewer_than_two_parties"
+   ]
+  },
+  {
+   "title": "StampscomInc_20001114_10-Q_EX-10.47_2631630_EX-10.47_Co-Branding Agreement",
+   "pages": 19,
+   "by_source": {
+    "native": 19,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 19714,
+   "review_pdf": "needs_review",
+   "review_txt": "needs_review",
+   "flags_pdf": [
+    "ambiguous_value",
+    "not_processed",
+    "unsupported_evidence"
+   ]
+  },
+  {
+   "title": "SteelVaultCorp_20081224_10-K_EX-10.16_3074935_EX-10.16_Affiliate Agreement",
+   "pages": 4,
+   "by_source": {
+    "native": 4,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 7109,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "TALCOTTRESOLUTIONLIFEINSURANCECO-SEPARATEACCOUNTTWELVE_04_30_2020-EX-99.8(L)-SERVICE AGREEMENT",
+   "pages": 11,
+   "by_source": {
+    "native": 11,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 9400,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "TALLGRASSENERGY,LP_02_20_2020-EX-99.26-JOINT FILING AGREEMENT",
+   "pages": 3,
+   "by_source": {
+    "native": 3,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 4422,
+   "review_pdf": "needs_review",
+   "review_txt": "needs_review",
+   "flags_pdf": [
+    "ambiguous_value"
+   ]
+  },
+  {
+   "title": "TELKOMSALTD_01_30_2003-EX-10-LICENCE AND MAINTENANCE AGREEMENT",
+   "pages": 69,
+   "by_source": {
+    "native": 69,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 27129,
+   "review_pdf": "needs_review",
+   "review_txt": "needs_review",
+   "flags_pdf": [
+    "ambiguous_value",
+    "unsupported_evidence"
+   ]
+  },
+  {
+   "title": "TRANSMONTAIGNEPARTNERSLLC_03_13_2020-EX-10.9-SERVICES AGREEMENT",
+   "pages": 4,
+   "by_source": {
+    "native": 4,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 4567,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "TRANSPHORM,INC_02_14_2020-EX-10.12(1)-JOINT VENTURE AGREEMENT",
+   "pages": 36,
+   "by_source": {
+    "native": 36,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 27115,
+   "review_pdf": "needs_review",
+   "review_txt": "needs_review",
+   "flags_pdf": [
+    "ambiguous_value"
+   ]
+  },
+  {
+   "title": "TomOnlineInc_20060501_20-F_EX-4.46_749700_EX-4.46_Co-Branding Agreement",
+   "pages": 31,
+   "by_source": {
+    "native": 31,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 27101,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "TubeMediaCorp_20060310_8-K_EX-10.1_513921_EX-10.1_Affiliate Agreement",
+   "pages": 24,
+   "by_source": {
+    "native": 24,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 18001,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "UNITEDNATIONALBANCORP_03_03_1999-EX-99-Outsourcing Agreement with the BISYS Group, Inc.",
+   "pages": 1,
+   "by_source": {
+    "native": 1,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 3770,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "URSCORPNEW_03_17_2014-EX-99-COOPERATION AGREEMENT",
+   "pages": 14,
+   "by_source": {
+    "native": 14,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 11720,
+   "review_pdf": "needs_review",
+   "review_txt": "needs_review",
+   "flags_pdf": [
+    "not_processed"
+   ]
+  },
+  {
+   "title": "UpjohnInc_20200121_10-12G_EX-2.6_11948692_EX-2.6_Manufacturing Agreement_ Supply Agreement",
+   "pages": 82,
+   "by_source": {
+    "native": 82,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 49613,
+   "review_pdf": "needs_review",
+   "review_txt": "needs_review",
+   "flags_pdf": [
+    "ambiguous_value",
+    "unsupported_evidence"
+   ]
+  },
+  {
+   "title": "UsioInc_20040428_SB-2_EX-10.11_1723988_EX-10.11_Affiliate Agreement 2",
+   "pages": 6,
+   "by_source": {
+    "native": 6,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 8636,
+   "review_pdf": "needs_review",
+   "review_txt": "needs_review",
+   "flags_pdf": [
+    "ambiguous_value"
+   ]
+  },
+  {
+   "title": "VERTICALNETINC_04_01_2002-EX-10.19-MAINTENANCE AND SUPPORT AGREEMENT",
+   "pages": 14,
+   "by_source": {
+    "native": 14,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 18526,
+   "review_pdf": "needs_review",
+   "review_txt": "needs_review",
+   "flags_pdf": [
+    "not_processed",
+    "unsupported_evidence"
+   ]
+  },
+  {
+   "title": "VISIUMTECHNOLOGIES,INC_10_20_2004-EX-10.20-DISTRIBUTOR AGREEMENT",
+   "pages": 10,
+   "by_source": {
+    "native": 10,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 14194,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "VNUE,INC_07_10_2015-EX-10.1-SPONSORSHIP AGREEMENT",
+   "pages": 9,
+   "by_source": {
+    "native": 9,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 7980,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "VnueInc_20150914_8-K_EX-10.1_9259571_EX-10.1_Promotion Agreement",
+   "pages": 3,
+   "by_source": {
+    "native": 3,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 5520,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "WELLSFARGOMORTGAGEBACKEDSECURITIES2006-6TRUST_05_11_2006-EX-10.3-Yield Maintenance Agreement",
+   "pages": 8,
+   "by_source": {
+    "native": 8,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 11042,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "XACCT Technologies, Inc.SUPPORT AND MAINTENANCE AGREEMENT",
+   "pages": 3,
+   "by_source": {
+    "native": 3,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 5886,
+   "review_pdf": "needs_review",
+   "review_txt": "needs_review",
+   "flags_pdf": [
+    "ambiguous_value",
+    "unsupported_evidence"
+   ]
+  },
+  {
+   "title": "XLITECHNOLOGIES,INC_12_02_2015-EX-10.02-STRATEGIC ALLIANCE AGREEMENT",
+   "pages": 2,
+   "by_source": {
+    "native": 2,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 4639,
+   "review_pdf": "needs_review",
+   "review_txt": "needs_review",
+   "flags_pdf": [
+    "not_processed"
+   ]
+  },
+  {
+   "title": "XYBERNAUTCORP_07_12_2002-EX-4-SPONSORSHIP AGREEMENT",
+   "pages": 9,
+   "by_source": {
+    "native": 9,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 12544,
+   "review_pdf": "accepted",
+   "review_txt": "accepted",
+   "flags_pdf": []
+  },
+  {
+   "title": "ZONDWINDSYSTEMPARTNERSLTDSERIES85-B_04_03_2006-EX-10-MANAGEMENT AND MAINTENANCE AGREEMENT",
+   "pages": 5,
+   "by_source": {
+    "native": 5,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 5771,
+   "review_pdf": "accepted",
+   "review_txt": "needs_review",
+   "flags_pdf": []
+  },
+  {
+   "title": "ZtoExpressCaymanInc_20160930_F-1_EX-10.10_9752871_EX-10.10_Transportation Agreement",
+   "pages": 4,
+   "by_source": {
+    "native": 4,
+    "multimodal": 0,
+    "ocr": 0,
+    "blank": 0,
+    "empty": 0
+   },
+   "text_source": "native_pdf",
+   "calls": 1,
+   "new_calls": 0,
+   "input_tokens": 5254,
+   "review_pdf": "needs_review",
+   "review_txt": "needs_review",
+   "flags_pdf": [
+    "ambiguous_value",
+    "unsupported_evidence"
+   ]
+  }
+ ]
+}

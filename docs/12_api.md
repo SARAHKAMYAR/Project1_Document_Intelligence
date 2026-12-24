@@ -63,7 +63,8 @@ After a daily-quota error the service stops calling the model for 15 minutes (it
 
 | Topic | Policy | How it is checked |
 |---|---|---|
-| **storage** | uploaded file and text exist **only in memory** during the request; nothing is written to disk | test: the working folder stays empty after a request |
+| **storage** | uploaded file and text exist **only in memory** during the request; nothing is written to disk | tests: the working folder stays empty; a 2 MB upload is not spooled to a temp file (`tests/test_audit.py`) |
+| **upload size, key** | checked on the headers and the byte stream **before** the body is read: no key → 401, too large (Content-Length or counted bytes) → 413 | `tests/test_audit.py` (8 MB upload, chunked 4 MB upload, no key) |
 | answer cache | **off** in the API (`DOCINTEL_CACHE` unset). Cached answers contain contract quotes; the cache is for experiments on public CUAD data only | `Gemini(cache=None)` writes nothing |
 | **deletion** | nothing is stored, so there is nothing to delete; the response goes only to the caller | – |
 | **logs** | one JSON line per request: request id, hash prefix of the file, bytes, pages, status, timings, calls, tokens, review status, quota name. **No contract text, no file names, no keys** | test with a secret file name and party names; container log checked: 0 file or party names |
@@ -74,6 +75,12 @@ After a daily-quota error the service stops calling the model for 15 minutes (it
 
 A privacy bug was found by the tests: the pipeline's own log line printed the file name
 (`SecretCo_merger.pdf`). File names often contain company names; it now logs the document hash.
+
+**Correction (audit, [docs/14](14_audit.md) A5):** the "only in memory" row above was not true for files over
+1 MB. Starlette reads the whole multipart body before any endpoint code runs and writes parts over 1 MB to a
+temporary file on disk; it also did this before the key and size checks, so a client with no key could make the
+server store an upload of any size. The old test only checked the working folder with a small file. Fixed with
+a guard that runs before the body is read; uploads now stay in memory up to the size limit.
 
 ## 5. Latency, resources, reliability (running container, 4 dev PDFs, no cache)
 

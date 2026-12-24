@@ -119,6 +119,8 @@ So only about **1 in 3** sampled "wrong values" is a real model error. Value F1 
   ("lost in the middle"). Step 7's chunks found more clauses (+0.07 recall) but with more false alarms
   and worse values, and Step 9 found no significant span gain at 2× cost. So no change here; this is
   the clearest place for future work (for example, clause-only chunk calls for contracts above ~25 k tokens).
+* **Correction (docs/14 A8):** the cause is not missed clauses. The clause is found in 94 % of cases in short
+  and long contracts alike; CUAD marks it in 3.3 places per long contract and the model quotes about one.
 
 ## 5. Does validation reject correct values?
 

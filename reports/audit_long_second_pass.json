@@ -1,0 +1,95 @@
+{
+ "split": "validation",
+ "contracts": 26,
+ "diagnosis": {
+  "shortest_quarter": {
+   "clause_fields_present": 33,
+   "found": 31,
+   "found_rate": 0.939,
+   "gold_spans_per_present_field": 1.39,
+   "our_quotes_per_present_field": 1.15
+  },
+  "longest_quarter": {
+   "clause_fields_present": 106,
+   "found": 100,
+   "found_rate": 0.943,
+   "gold_spans_per_present_field": 3.26,
+   "our_quotes_per_present_field": 1.08
+  },
+  "first_pass_not_found_clause_fields": 44,
+  "of_which_gold_has_the_clause": 6
+ },
+ "min_chars": 70625,
+ "calls": 26,
+ "new_calls": 0,
+ "clause_fields_filled": 0,
+ "all_fields_span": {
+  "first": {
+   "p": 0.806,
+   "r": 0.4985,
+   "f1": 0.616,
+   "tp": 324,
+   "fp": 78,
+   "fn": 326
+  },
+  "second_pass": {
+   "p": 0.806,
+   "r": 0.4985,
+   "f1": 0.616,
+   "tp": 324,
+   "fp": 78,
+   "fn": 326
+  }
+ },
+ "clause_fields_span": {
+  "first": {
+   "p": 0.7786,
+   "r": 0.2948,
+   "f1": 0.4277,
+   "tp": 102,
+   "fp": 29,
+   "fn": 244
+  },
+  "second_pass": {
+   "p": 0.7786,
+   "r": 0.2948,
+   "f1": 0.4277,
+   "tp": 102,
+   "fp": 29,
+   "fn": 244
+  }
+ },
+ "second_pass_vs_first": {
+  "span": {
+   "low": 0.0,
+   "high": 0.0,
+   "share_better": 0.0
+  }
+ },
+ "clause_f1_by_field": {
+  "anti_assignment": {
+   "first": 0.554,
+   "second_pass": 0.554
+  },
+  "license_grant": {
+   "first": 0.4,
+   "second_pass": 0.4
+  },
+  "cap_on_liability": {
+   "first": 0.505,
+   "second_pass": 0.505
+  },
+  "termination_for_convenience": {
+   "first": 0.611,
+   "second_pass": 0.611
+  },
+  "audit_rights": {
+   "first": 0.303,
+   "second_pass": 0.303
+  },
+  "exclusivity": {
+   "first": 0.273,
+   "second_pass": 0.273
+  }
+ }
+}

@@ -7,3 +7,5 @@ data/raw/cuad_split/
 data/interim/
 .DS_Store
 *.egg-info/
+data/raw/CUAD_v1.zip
+data/benchmark-cache-v1.tar.gz

@@ -16,6 +16,9 @@ Settings (environment variables):
 Storage policy (docs/12_api.md §4): the uploaded file and the extracted text live only in memory for the
 duration of the request; nothing is written to disk unless DOCINTEL_CACHE is set; logs hold no contract text
 and no file names, only a hash prefix, sizes, timings, counts and status codes.
+Audit fix (2026-12): Starlette reads the whole multipart body before any endpoint code runs and writes parts
+over 1 MB to a temporary file on disk. UploadGuard now checks the key and the size on the headers and on the
+byte stream BEFORE the body is read, and uploads stay in memory (spool limit raised to the upload limit).
 """
 from __future__ import annotations
 
@@ -33,6 +36,7 @@ from pathlib import Path
 from fastapi import Depends, FastAPI, File, Header, Request, UploadFile
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, Response
+from starlette.formparsers import MultiPartParser
 
 from .llm import DEFAULT_MODEL
 from .monitoring import Metrics, alerts, prometheus
@@ -59,6 +63,7 @@ def _env_int(name: str, default: int) -> int:
     return int(os.environ.get(name, default))
 
 
+MULTIPART_OVERHEAD = 64 * 1024   # form boundaries and part headers on top of the file itself
 MIN_KEY_LENGTH = 16
 PLACEHOLDER_KEYS = {"change-me", "changeme", "your-key", "secret", "password", "test", "api-key"}
 
@@ -88,10 +93,38 @@ class Service:
         self.counts = {"requests": 0, "ok": 0, "rejected": 0, "failed": 0}
         self.metrics = Metrics()
         self._lock = threading.Lock()
+        # keep uploads in memory: the body is capped by UploadGuard, so this bounds memory, not disk
+        MultiPartParser.spool_max_size = max(MultiPartParser.spool_max_size, self.max_bytes + MULTIPART_OVERHEAD)
 
     def count(self, kind: str):
         with self._lock:
             self.counts[kind] += 1
+
+    def key_ok(self, key: str | None) -> bool:
+        return not self.auth or (bool(key) and any(hmac.compare_digest(key, k) for k in self.keys))
+
+    def reject(self, event: str, status: int, code: str, **extra):
+        """Count and log a request refused before the pipeline ran (never the key, never document text)."""
+        if event == "extract":                                    # only extract requests are counted
+            self.count("requests")
+            self.count("rejected")
+        rec = {**({"request_id": extra.pop("request_id")} if extra.get("request_id") else {}),
+               "event": event, "status": status, "error": code, **extra}
+        self.metrics.record(rec)
+        log.info(json.dumps(rec))
+
+
+class _TooLarge(Exception):
+    pass
+
+
+async def _send_error(send, status: int, code: str, message: str, rid: str, headers: dict | None = None):
+    body = json.dumps({"error": {"code": code, "message": message}, "request_id": rid}).encode()
+    hdrs = [(b"content-type", b"application/json"), (b"content-length", str(len(body)).encode()),
+            (b"x-request-id", rid.encode()), (b"connection", b"close")]
+    hdrs += [(k.lower().encode(), v.encode()) for k, v in (headers or {}).items()]
+    await send({"type": "http.response.start", "status": status, "headers": hdrs})
+    await send({"type": "http.response.body", "body": body})
 
 
 def _setup_logging():
@@ -135,23 +168,65 @@ def create_app(service: Service | None = None) -> FastAPI:
                               "event": "unexpected_error", "type": type(e).__name__}))
         return error_response(request, 500, "internal_error", "unexpected error; see server log by request_id")
 
-    @app.middleware("http")
-    async def _request_id(request: Request, call_next):
-        request.state.request_id = uuid.uuid4().hex[:16]
-        return await call_next(request)
+    class UploadGuard:
+        """Pure ASGI, runs before the request body is read: request id, then for POST /v1/extract the key and
+        the size (Content-Length, and the real byte count for chunked uploads). Without it a client with no key
+        could make the server receive and store an upload of any size (audit fix)."""
+
+        def __init__(self, inner):
+            self.inner = inner
+
+        async def __call__(self, scope, receive, send):
+            if scope["type"] != "http":
+                return await self.inner(scope, receive, send)
+            rid = uuid.uuid4().hex[:16]
+            scope.setdefault("state", {})["request_id"] = rid
+            if scope["path"] != "/v1/extract" or scope["method"] != "POST":
+                return await self.inner(scope, receive, send)
+            s = svc()
+            h = {k.decode("latin-1").lower(): v.decode("latin-1") for k, v in scope["headers"]}
+            if not s.key_ok(h.get("x-api-key")):
+                s.reject("extract", 401, "unauthorized", key_sent=bool(h.get("x-api-key")))
+                return await _send_error(send, 401, "unauthorized", "missing or wrong X-API-Key header", rid)
+            limit, too_big = s.max_bytes + MULTIPART_OVERHEAD, \
+                f"file is larger than {s.max_bytes // (1024 * 1024)} MB"
+            try:
+                declared = int(h.get("content-length") or 0)
+            except ValueError:
+                declared = 0
+            if declared > limit:
+                s.reject("extract", 413, "file_too_large", request_id=rid, bytes_declared=declared)
+                return await _send_error(send, 413, "file_too_large", too_big, rid)
+            seen, over = 0, False
+
+            async def counted_receive():
+                nonlocal seen, over
+                msg = await receive()
+                if msg["type"] == "http.request":
+                    seen += len(msg.get("body", b""))
+                    if seen > limit:
+                        over = True
+                        raise _TooLarge()                         # stop reading here
+                return msg
+
+            async def guarded_send(msg):
+                if not over:                                      # the app's own reply to the abort is dropped
+                    await send(msg)
+            try:
+                await self.inner(scope, counted_receive, guarded_send)
+            except _TooLarge:
+                pass
+            if over:
+                s.reject("extract", 413, "file_too_large", request_id=rid, bytes_received=seen)
+                await _send_error(send, 413, "file_too_large", too_big, rid)
+
+    app.add_middleware(UploadGuard)
 
     def check_key(request: Request, x_api_key: str | None = Header(default=None)):
         s = svc()
-        if not s.auth:
-            return
-        if not x_api_key or not any(hmac.compare_digest(x_api_key, k) for k in s.keys):
+        if not s.key_ok(x_api_key):
             event = "extract" if request.url.path == "/v1/extract" else request.url.path.strip("/")
-            if event == "extract":                                # only extract requests are counted
-                s.count("requests")
-                s.count("rejected")
-            rec = {"event": event, "status": 401, "error": "unauthorized", "key_sent": bool(x_api_key)}
-            s.metrics.record(rec)
-            log.info(json.dumps(rec))                                 # never the key itself
+            s.reject(event, 401, "unauthorized", key_sent=bool(x_api_key))    # never the key itself
             raise ApiError(401, "unauthorized", "missing or wrong X-API-Key header")
 
     # ------------------------------------------------------------------ endpoints

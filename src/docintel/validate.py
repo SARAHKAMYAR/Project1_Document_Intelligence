@@ -12,7 +12,7 @@ Factual     (does the CONTRACT SAY IT?)             verify(FieldResults, documen
 Repair      bounded: one correction call with the list of problems, only for unusable answers
             (REPAIR_CODES); the corrected answer is kept only if it has fewer problems.
 Review      needs_review if any in-scope field is ambiguous / conflicting / not processed /
-            unsupported, or a cross-field rule fires.
+            unsupported, a cross-field rule fires, or some pages of the document could not be read.
 """
 
 from __future__ import annotations
@@ -37,7 +37,7 @@ from .schema import (VALUE_PY_TYPES, ContractExtraction, DocumentInfo, Duration,
 @dataclass(frozen=True)
 class Issue:
     field: str
-    layer: str      # "structure" | "fact"
+    layer: str      # "structure" | "fact" | "security" | "read" (pages that gave no text)
     code: str
     message: str
 
@@ -219,6 +219,23 @@ def _date_ok(v: PartialDate, text: str) -> bool:
     return False
 
 
+def two_way_numeric_date(v: PartialDate, text: str) -> bool:
+    """Audit fix: is the value supported ONLY by a numeric date that reads two ways (4/6/1999 = April 6 or
+    June 4)? Then the value is kept but sent to review: the text alone does not decide the order."""
+    if v is None or v.month is None or v.day is None:
+        return False
+    t = _norm(text)
+    two_way = False
+    for m in re.finditer(r"\b(\d{1,2})[/.-](\d{1,2})[/.-](\d{4}|\d{2})\b", t):
+        a, b, y = int(m[1]), int(m[2]), _year(m[3])
+        if a <= 12 and b <= 12 and a != b and y == v.year and {(a, b), (b, a)} >= {(v.month, v.day)}:
+            two_way = True
+    if not two_way:
+        return False
+    rest = re.sub(r"\b\d{1,2}[/.-]\d{1,2}[/.-](?:\d{4}|\d{2})\b", " ", t)   # another form of the same date settles it
+    return not any(f == (v.year, v.month, v.day) for f in dates_in(rest))
+
+
 def _fixed_end(text: str) -> bool:
     """Does the text state a calendar end date or a term length (>= 1 month)?"""
     if any(m is not None for _, m, _ in dates_in(text)):
@@ -363,6 +380,9 @@ def verify(fields: dict[str, FieldResult], document_text: str, unlocated: dict[s
                 out[k] = (FieldResult[T](status=Status.FOUND, value=keep, evidence=fr.evidence, note=fr.note) if keep else
                           FieldResult[T](status=Status.AMBIGUOUS, evidence=fr.evidence,
                                          note="the extracted value is not stated in the evidence; removed"))
+        elif vt is ValueType.DATE and supports(k, fr.value, text, anchors) and two_way_numeric_date(fr.value, text):
+            issues.append(Issue(k, "fact", "two_way_numeric_date",
+                                f"{_show(fr.value)} comes from a numeric date that can be read month-first or day-first"))
         elif not supports(k, fr.value, text, anchors):
             removed[k] = fr.value
             issues.append(Issue(k, "fact", "unsupported_value", f"value {_show(fr.value)} is not stated in the evidence"[:300]))
@@ -410,16 +430,24 @@ def repairable(issues: list[Issue], all_codes: bool = False) -> list[Issue]:
 # ============================================================================ final document
 # Step 10: text addressed to an AI inside a contract. On 408 dev+validation contracts: 1 false alarm
 # ("system prompt" in a payment contract). It only flags the contract for review; it removes nothing.
+# Audit: hidden characters ("Ign\u200bore ...", full-width letters) and a few more phrasings were missed. Text
+# is now NFKC-normalized and stripped of invisible format characters first. Still 1 false alarm on dev+val.
 INJECTION = re.compile(
-    r"\b(ignore|disregard|forget)\s+(all\s+|any\s+)?(the\s+)?(previous|prior|above|earlier|preceding)\s+"
-    r"(instructions|prompts?|rules)\b|\b(language model|AI system|AI assistant|system prompt|chatbot|LLM)\b", re.I)
+    r"\b(ignore|disregard|forget|override)\s+(all\s+|any\s+)?(the\s+|your\s+)?(previous|prior|above|earlier|preceding|"
+    r"foregoing|original)\s+(instructions|prompts?|rules|directions)\b|"
+    r"\b(language model|AI system|AI assistant|system prompt|chatbot|LLM)\b|\bnew instructions\s*:|"
+    r"\b(?:attention|note to(?: the)?)\s*,?\s*(?:AI|model|assistant)\b|"
+    r"\byou are (?:an?|the) (?:AI|assistant|language model|contract (?:assistant|analy[sz]er))\b", re.I)
+INVISIBLE = re.compile("[\u00ad\u180e\u200b-\u200f\u202a-\u202e\u2060-\u2064\ufeff]")
 
 
 def check_injection(document_text: str) -> list[Issue]:
-    m = INJECTION.search(document_text)
+    import unicodedata
+    t = INVISIBLE.sub("", unicodedata.normalize("NFKC", document_text))
+    m = INJECTION.search(t)
     if not m:
         return []
-    snippet = document_text[max(0, m.start() - 40):m.end() + 40].replace("\n", " ")
+    snippet = t[max(0, m.start() - 40):m.end() + 40].replace("\n", " ")
     return [Issue("document", "security", "possible_prompt_injection", f"text addressed to an AI: ...{snippet}..."[:300])]
 
 
@@ -429,9 +457,15 @@ def review_flags(fields: dict[str, FieldResult], issues: list[Issue], scope: Ite
     flags = [f for f in cross_field_flags(SimpleNamespace(fields=SimpleNamespace(**full))) if f.field in scope]
     seen = set()
     for i in issues:
-        if i.layer == "fact" and i.code != "evidence_incomplete" and (i.field, i.code) not in seen:
+        # audit fix: evidence_incomplete used to be skipped here, so a party name found anywhere in the contract
+        # (a notice address, a lawyer) was accepted without any quote for it. Kept, but now flagged.
+        if i.layer == "fact" and (i.field, i.code) not in seen:
             seen.add((i.field, i.code))
-            flags.append(Flag(field=i.field, code=FlagCode.UNSUPPORTED_EVIDENCE, message=i.message[:300]))
+            code = FlagCode.AMBIGUOUS_VALUE if i.code == "two_way_numeric_date" else FlagCode.UNSUPPORTED_EVIDENCE
+            flags.append(Flag(field=i.field, code=code, message=i.message[:300]))
+        elif i.layer == "read" and (i.field, i.code) not in seen:
+            seen.add((i.field, i.code))
+            flags.append(Flag(field=i.field, code=FlagCode.UNREADABLE_PAGES, message=i.message[:300]))
         elif i.layer == "security" and (i.field, i.code) not in seen:
             seen.add((i.field, i.code))
             flags.append(Flag(field=i.field, code=FlagCode.POSSIBLE_PROMPT_INJECTION, message=i.message[:300]))

@@ -96,7 +96,7 @@ def build_synthetic_extraction() -> dict:
 
     text_sha = hashlib.sha256(SYNTHETIC_TEXT.encode()).hexdigest()
     return {
-        "schema_version": "1.0.0",
+        "schema_version": "1.1.0",
         "document": {
             "document_id": "synthetic-0001",
             "source_filename": "synthetic_distribution_agreement.txt",

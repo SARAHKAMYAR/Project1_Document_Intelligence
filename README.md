@@ -2,8 +2,8 @@
 
 [![tests](https://github.com/SARAHKAMYAR/contract-intelligence/actions/workflows/tests.yml/badge.svg)](https://github.com/SARAHKAMYAR/contract-intelligence/actions/workflows/tests.yml)
 ![Python 3.12 | 3.14](https://img.shields.io/badge/python-3.12%20%7C%203.14-blue)
-![Test span F1 0.712](https://img.shields.io/badge/test%20span%20F1-0.712-informational)
-![Test value F1 0.846](https://img.shields.io/badge/test%20value%20F1-0.846-informational)
+![Test span F1 0.712 (CUAD txt)](https://img.shields.io/badge/test%20span%20F1%20(txt)-0.712-informational)
+![Test value F1 0.846 (CUAD txt)](https://img.shields.io/badge/test%20value%20F1%20(txt)-0.846-informational)
 
 **Evidence-backed extraction from legal contracts**: PDF → validated JSON, measured on CUAD.
 
@@ -11,15 +11,19 @@ Turns commercial contracts (PDF) into **validated, evidence-backed JSON**: 15 ke
 [CUAD v1](https://www.atticusprojectai.org/cuad) dataset (CC BY 4.0), each with the exact quote, its character
 offsets and page, a normalized value (dates, durations, parties, jurisdictions) and a review status.
 
-Built in 13 measured steps. **Every number in this repository was measured**; the reports behind them are in
-`reports/`, and each step's doc says how to rebuild them. Total model cost: **$0** (Gemini free tier).
+Built in 13 measured steps plus a final audit ([docs/14](docs/14_audit.md)). **Every number in this repository was
+measured**; the reports behind them are in `reports/`, and each step's doc says how to rebuild them. Model cost of
+the whole project: $0, because it ran on the Gemini **free tier** (daily quota; Google may use the inputs). At paid
+prices the same pipeline costs about $7 per 1,000 contracts.
 
 ![Demo: the CLI turns a CUAD contract PDF into JSON](docs/demo.gif)
 
 *Real run on a public CUAD contract (Clickstream / InfinixSoft development agreement, 11 pages); output not edited.
 Rebuild: `python scripts/make_demo_gif.py <contract.pdf>`.*
 
-## Results (held-out CUAD test set, 102 contracts, measured once)
+## Results (held-out CUAD test set, 102 contracts, measured once = benchmark v1)
+
+Input for these numbers: CUAD's own `.txt` files, not the PDFs. The PDF path is measured separately below.
 
 | Metric | Test | 95 % CI | Validation (used for selection) |
 |---|---|---|---|
@@ -30,10 +34,22 @@ Rebuild: `python scripts/make_demo_gif.py <contract.pdf>`.*
 | cost at paid list prices / actual | $6.96 per 1,000 contracts / $0 | | |
 | time per contract (API, measured) | median 3–6 s, longest seen 41 s | | |
 
-Validation numbers lie inside the test intervals: no overfitting to the selection set
-([docs/13 §6](docs/13_monitoring.md)). Error analysis: 77 % of span "errors" put the quote in the right place
+Validation numbers lie inside the test intervals, so there is no sign of a large overfit to the selection set
+([docs/13 §6](docs/13_monitoring.md)). One test run cannot prove there is none: validation was reused for many
+decisions. The 15 fields are not equally good: test span F1 ranges from 0.40 (warranty duration) to 0.87
+(parties); 9 of the 15 fields are below 0.65 ([docs/13 §6](docs/13_monitoring.md)). Error analysis: 77 % of span "errors" put the quote in the right place
 but with different boundaries than the CUAD annotator, and a manual review found only 9 of 25 sampled "wrong
 values" to be real model errors ([docs/10](docs/10_error_analysis_robustness.md)).
+
+### PDF input (validation, 102 real CUAD PDFs, [docs/14 A7](docs/14_audit.md))
+
+| Input | Span F1 | Value F1 | Review rate |
+|---|---|---|---|
+| CUAD `.txt` (as in the table above) | 0.706 | 0.858 | 45 % |
+| original PDF through the full pipeline | 0.691 (Δ −0.036 … +0.006, n.s.) | 0.881 | 46 % |
+
+Scanned contracts: no real scans in CUAD; simulated scans lose span F1 −0.19 and value F1 −0.09
+([docs/10 §6](docs/10_error_analysis_robustness.md)).
 
 ## How it works
 
@@ -63,7 +79,7 @@ PDF ─► read ─────────► clean ──► extract ───
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m pytest -q          # 175 tests; no key or data needed (CUAD-data tests skip)
+.venv/bin/python -m pytest -q          # 207 tests; no key or data needed (CUAD-data tests skip)
 cp .env.example .env                   # then put your free Gemini key in GEMINI_API_KEY
 ```
 
@@ -105,18 +121,20 @@ Errors are JSON too: `{"error": {"code": "file_too_large", "message": "…"}, "r
 
 ## Reproduce
 
-Data (needs `CUAD_v1.zip` in `data/raw/cuad_v1` and the official split in `data/raw/cuad_split`):
+Data and cached model answers (CUAD from Zenodo, answers from this repo's GitHub release; both checksum-checked):
 
 ```bash
-.venv/bin/python scripts/prepare_data.py              # gold values + dev / validation / test split
+.venv/bin/python scripts/fetch_data.py                # CUAD v1 + benchmark-cache-v1 (all model answers)
+.venv/bin/python scripts/prepare_data.py              # optional: rebuild gold values (already in git)
 ```
 
-Benchmarks (model answers are cached in `data/interim/`, so re-runs cost nothing):
+Benchmarks (with the cached answers, re-runs make 0 model calls):
 
 ```bash
 .venv/bin/python scripts/step9_eval.py report         # configuration comparison (validation)
 .venv/bin/python scripts/regression.py                # quality regression check, 0 calls
-.venv/bin/python scripts/step13_final_test.py report  # final test numbers
+.venv/bin/python scripts/step13_final_test.py report  # final test numbers (benchmark v1)
+.venv/bin/python scripts/audit_pdf_eval.py            # PDF vs txt benchmark (validation)
 docker logs docintel 2>&1 | .venv/bin/python scripts/monitor_report.py   # monitoring report + alerts
 ```
 
@@ -126,17 +144,24 @@ Every step has its own script `scripts/stepN_*.py`; the doc of each step lists t
 
 Per request: latency, model calls, retries (with error codes), tokens, cost, schema issues, unsupported values,
 review flags. Alerts fire at about 2× the normal values measured on validation. Logs and metrics contain no
-contract text, no file names and no keys; uploads are processed in memory and never stored
-([docs/13](docs/13_monitoring.md), [docs/12 §4](docs/12_api.md)).
+contract text, no file names and no keys; uploads are processed in memory and never stored. Key and size are
+checked before the upload is read (until the audit, files over 1 MB were spooled to a temp file:
+[docs/14 A5](docs/14_audit.md)) ([docs/13](docs/13_monitoring.md), [docs/12 §4](docs/12_api.md)).
 
 ## Limits
 
 * 15 of the 41 CUAD categories are extracted; English US-style commercial contracts. No contract amount and no
   term-as-duration: CUAD has no gold for them ([docs/01](docs/01_task_definition.md)).
-* Clause recall drops in long contracts (0.82 shortest quarter → 0.51 longest) and is lowest in the middle of
-  the document ([docs/10 §4](docs/10_error_analysis_robustness.md)).
+* Clause recall drops in long contracts (0.82 shortest quarter → 0.51 longest). The clause itself is found in
+  94 % of cases at every length; CUAD marks it in 3.3 places in long contracts and the model quotes about one.
+  A selective second pass did not help ([docs/14 A8](docs/14_audit.md)).
+* "accepted" is not a guarantee: 62 % of validation contracts with a wrong value were accepted, mostly values
+  stated in their own quote but taken from the wrong clause or party ([docs/14 A6](docs/14_audit.md)).
+* No second untouched test set: all 510 CUAD contracts are used; the test split stays as benchmark v1.
 * Scanned input: span F1 −0.19, value F1 −0.09 (simulated scans, [docs/10 §6](docs/10_error_analysis_robustness.md)).
-* Prompt injection: one tested attack failed (0/20 hijacks) and is flagged; stronger attacks were not tested.
+* Prompt injection: one tested attack failed (0/20 hijacks). A text detector flags known phrasings (also with
+  hidden characters) for review, and code drops any value its quote does not state. Attacks that make the model
+  *leave out* a clause cannot be caught this way; stronger attacks were not tested.
 * Free tier: about 250 contracts per day; one process, in-memory metrics.
 * CI runs on GitHub on every push: tests on Ubuntu + macOS, Python 3.12 + 3.14, and a Docker check; all pass.
 
@@ -157,6 +182,7 @@ contract text, no file names and no keys; uploads are processed in memory and ne
 | 11 | End-to-end pipeline, CLI, tests | [docs/11](docs/11_pipeline.md) |
 | 12 | API, security, container, CI | [docs/12](docs/12_api.md) |
 | 13 | Monitoring, regression check, final test | [docs/13](docs/13_monitoring.md) |
+| 14 | Final technical audit and hardening | [docs/14](docs/14_audit.md) |
 
 ## Layout
 
@@ -180,7 +206,7 @@ src/docintel/evaluation/     # span + value scorers, bootstrap, experiment harne
 scripts/                     # one script per step + regression / monitoring tools
 reports/                     # every number used in the docs (generated)
 schema/  examples/           # exported JSON Schema, field registry, example output
-tests/                       # pytest suite (176 tests)
+tests/                       # pytest suite (207 tests; test_audit.py = audit regressions)
 Dockerfile  .github/         # container, CI workflow
 ```
 

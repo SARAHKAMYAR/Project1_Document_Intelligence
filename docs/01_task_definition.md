@@ -1,7 +1,7 @@
 # Step 1 — Task Definition and Schema Design
 
 Status: **complete (design + structural validation implemented and tested)**
-Schema version: `1.0.0`
+Schema version: `1.1.0` (1.1.0 added the flag code `unreadable_pages`)
 Source of truth for categories: `data/raw/CUAD_v1_README.txt` (CUAD v1)
 
 > Scope note. Everything here is a *design decision*, not a measured result. No model has
@@ -97,7 +97,7 @@ and error analysis:
 
 ```jsonc
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "document": {            // what was processed
     "document_id", "source_filename",
     "source_sha256",       // hash of the uploaded file

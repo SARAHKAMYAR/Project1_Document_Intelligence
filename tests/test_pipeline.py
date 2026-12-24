@@ -92,7 +92,7 @@ def test_page_without_text_layer_read_from_image_and_values_only_flagged():
     llm = FakeLLM(bad, transcription=PAGE2)
     res = run_pdf([PAGE1, None], llm, image_pages=("gemini",))
     x = res.extraction
-    assert llm.images == 1 and res.log["read"]["by_source"] == {"native": 1, "multimodal": 1, "ocr": 0, "empty": 0}
+    assert llm.images == 1 and res.log["read"]["by_source"] == {"native": 1, "multimodal": 1, "ocr": 0, "blank": 0, "empty": 0}
     assert x.document.text_source == "multimodal" and res.log["verify_mode"] == "flag"
     assert x.fields.governing_law.evidence[0].page == 2
     assert x.fields.agreement_date.value.year == 1998                    # kept (Step 10: flag, do not remove) ...

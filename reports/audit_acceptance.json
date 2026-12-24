@@ -1,0 +1,126 @@
+{
+ "before": {
+  "split": "validation",
+  "docs": 102,
+  "cache_misses": 0,
+  "review_rate": 0.431,
+  "groups": {
+   "accepted": {
+    "docs": 58,
+    "bad_docs": 37,
+    "value_precision": 0.893,
+    "value_f1": 0.892,
+    "span_f1": 0.756,
+    "wrong_values": 46
+   },
+   "needs_review": {
+    "docs": 44,
+    "bad_docs": 21,
+    "value_precision": 0.8,
+    "value_f1": 0.808,
+    "span_f1": 0.65,
+    "wrong_values": 60
+   }
+  },
+  "bad_docs": 58,
+  "clean_docs": 44,
+  "false_acceptance_rate": 0.638,
+  "false_rejection_rate": 0.523,
+  "accepted_output_value_precision": 0.893,
+  "wrong_values_total": 106,
+  "wrong_values_without_flag_on_field": 104,
+  "flagged_value_fields": 42,
+  "flagged_value_fields_actually_wrong": 25,
+  "flags_by_code": {
+   "ambiguous_value": 60,
+   "fewer_than_two_parties": 2,
+   "not_processed": 7,
+   "renewal_notice_without_renewal": 1,
+   "unsupported_evidence": 31
+  },
+  "wrong_values_by_field": {
+   "accepted": {
+    "parties": 12,
+    "agreement_date": 8,
+    "document_name": 7,
+    "effective_date": 6,
+    "expiration_date": 6,
+    "renewal_term": 3,
+    "notice_to_terminate_renewal": 3,
+    "governing_law": 1
+   },
+   "needs_review": {
+    "parties": 44,
+    "document_name": 6,
+    "effective_date": 4,
+    "expiration_date": 3,
+    "governing_law": 2,
+    "notice_to_terminate_renewal": 1,
+    "agreement_date": 0,
+    "renewal_term": 0
+   }
+  }
+ },
+ "after_fixes": {
+  "split": "validation",
+  "docs": 102,
+  "cache_misses": 0,
+  "review_rate": 0.451,
+  "groups": {
+   "accepted": {
+    "docs": 56,
+    "bad_docs": 36,
+    "value_precision": 0.894,
+    "value_f1": 0.893,
+    "span_f1": 0.756,
+    "wrong_values": 44
+   },
+   "needs_review": {
+    "docs": 46,
+    "bad_docs": 22,
+    "value_precision": 0.803,
+    "value_f1": 0.811,
+    "span_f1": 0.653,
+    "wrong_values": 62
+   }
+  },
+  "bad_docs": 58,
+  "clean_docs": 44,
+  "false_acceptance_rate": 0.621,
+  "false_rejection_rate": 0.545,
+  "accepted_output_value_precision": 0.894,
+  "wrong_values_total": 106,
+  "wrong_values_without_flag_on_field": 97,
+  "flagged_value_fields": 48,
+  "flagged_value_fields_actually_wrong": 27,
+  "flags_by_code": {
+   "ambiguous_value": 65,
+   "fewer_than_two_parties": 2,
+   "not_processed": 7,
+   "renewal_notice_without_renewal": 1,
+   "unsupported_evidence": 32
+  },
+  "wrong_values_by_field": {
+   "accepted": {
+    "parties": 12,
+    "document_name": 7,
+    "agreement_date": 7,
+    "effective_date": 6,
+    "expiration_date": 5,
+    "renewal_term": 3,
+    "notice_to_terminate_renewal": 3,
+    "governing_law": 1
+   },
+   "needs_review": {
+    "parties": 44,
+    "document_name": 6,
+    "effective_date": 4,
+    "expiration_date": 4,
+    "governing_law": 2,
+    "agreement_date": 1,
+    "notice_to_terminate_renewal": 1,
+    "renewal_term": 0
+   }
+  }
+ }
+}

@@ -5,9 +5,9 @@
  "span_f1": 0.7059,
  "value_f1": 0.8575,
  "presence_accuracy": 0.9105,
- "review_rate": 0.4314,
+ "review_rate": 0.451,
  "schema_issue_doc_rate": 0.1176,
- "unsupported_per_doc": 0.363,
+ "unsupported_per_doc": 0.412,
  "span_f1_by_field": {
   "document_name": 0.9216,
   "parties": 0.8917,

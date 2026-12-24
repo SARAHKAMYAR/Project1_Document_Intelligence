@@ -1212,7 +1212,8 @@
         "conflicting_values",
         "not_processed",
         "unsupported_evidence",
-        "possible_prompt_injection"
+        "possible_prompt_injection",
+        "unreadable_pages"
       ],
       "title": "FlagCode",
       "type": "string"
@@ -1465,8 +1466,8 @@
   "additionalProperties": false,
   "properties": {
     "schema_version": {
-      "const": "1.0.0",
-      "default": "1.0.0",
+      "const": "1.1.0",
+      "default": "1.1.0",
       "title": "Schema Version",
       "type": "string"
     },

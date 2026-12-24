@@ -59,6 +59,8 @@ class PipelineConfig:
     image_pages: tuple[str, ...] = IMAGE_READERS   # readers tried in order for pages without a text layer; () = skip
     min_page_chars: int = 20                       # fewer native characters -> the page counts as an image
     render_dpi: int = 200
+    max_image_pages: int = 50                      # model/OCR reads per document (CUAD max: 16); later image pages
+                                                   # are not read and the document is flagged (audit fix)
     repair: bool = True
     cache: Path | None = DEFAULT_CACHE              # None: no disk cache (API default)
     cache_version: str = "step9-v1"                # part of the cache key; "step9-v1" = same answers as the evaluation
@@ -68,7 +70,7 @@ class PipelineConfig:
 class Page:
     number: int
     text: str
-    source: str                                    # native | multimodal | ocr | empty
+    source: str                                    # native | multimodal | ocr | blank | empty
     engine: str | None = None
     error: str | None = None
     usage: dict | None = None                      # model usage when the page was read from its image
@@ -98,43 +100,55 @@ class Pipeline:
     def read_pdf(self, data: bytes) -> list[Page]:
         import pypdfium2 as pdfium
         pages: list[Page | None] = []
-        images = {}
         with PDFIUM_LOCK:                                  # PDFium is not thread-safe (crashed under load, Step 13)
             pdf = pdfium.PdfDocument(data)
-            try:
+        try:
+            with PDFIUM_LOCK:
                 for i in range(len(pdf)):
                     page = pdf[i]
                     tp = page.get_textpage()
                     text = tp.get_text_range().replace("\r\n", "\n").replace("\r", "\n").translate(SPACES)
                     tp.close()
+                    page.close()
                     if len(text.strip()) >= self.cfg.min_page_chars or not self.cfg.image_pages:
                         pages.append(Page(i + 1, text, "native" if text.strip() else "empty"))
                     else:
-                        images[i] = page.render(scale=self.cfg.render_dpi / 72, grayscale=True).to_pil()
                         pages.append(None)
+            todo = [i for i, p in enumerate(pages) if p is None]
+            for n, i in enumerate(todo):
+                if n >= self.cfg.max_image_pages:
+                    pages[i] = Page(i + 1, "", "empty", None, f"not read: limit of {self.cfg.max_image_pages} image pages")
+                    continue
+                with PDFIUM_LOCK:                          # one page image in memory at a time (audit fix:
+                    page = pdf[i]                          # all images were rendered first, ~3.7 MB each)
+                    img = page.render(scale=self.cfg.render_dpi / 72, grayscale=True).to_pil()
                     page.close()
-            finally:
+                pages[i] = self._read_image(i + 1, img)    # model / OCR calls outside the lock
+        finally:
+            with PDFIUM_LOCK:
                 pdf.close()
-        for i, img in images.items():                      # model / OCR calls outside the lock
-            pages[i] = self._read_image(i + 1, img)
         return pages
 
     def _read_image(self, number: int, img) -> Page:
-        errors = []
+        errors, blank = [], 0                                     # blank: a reader worked and found no text
         for reader in self.cfg.image_pages:
             try:
                 if reader == "gemini":
                     buf = io.BytesIO()
                     img.save(buf, "PNG")
                     r = self.llm.transcribe(self.cfg.cache_version, TRANSCRIBE_PROMPT, buf.getvalue(), meta={"page": number})
-                    if r.error or not (r.text or "").strip():
-                        raise RuntimeError(r.error or "empty transcription")
+                    if not r.error and not (r.text or "").strip():
+                        blank += 1
+                        raise RuntimeError("no text")
+                    if r.error:
+                        raise RuntimeError(r.error)
                     return Page(number, r.text, "multimodal", "gemini", usage=_usage(r))
                 if reader == "applevision":
                     from ocrmac import ocrmac                     # macOS only
                     text = "\n".join(t for t, _, _ in ocrmac.OCR(img, recognition_level="accurate").recognize())
                     if text.strip():
                         return Page(number, text, "ocr", "applevision")
+                    blank += 1
                     raise RuntimeError("no text")
                 if reader == "tesseract":
                     import pytesseract
@@ -148,10 +162,13 @@ class Pipeline:
                     text = pytesseract.image_to_string(img)
                     if text.strip():
                         return Page(number, text, "ocr", "tesseract")
+                    blank += 1
                     raise RuntimeError("no text")
                 raise ValueError(f"unknown image reader {reader!r}")
             except Exception as e:                                # next reader
                 errors.append(f"{reader}: {type(e).__name__}: {str(e)[:120]}")
+        if errors and blank == len(errors):                       # every reader worked and agreed: a blank page
+            return Page(number, "", "blank", None, None)
         return Page(number, "", "empty", None, "; ".join(errors) or "no image reader configured")
 
     # ------------------------------------------------------------------ public entry points
@@ -167,12 +184,13 @@ class Pipeline:
                 text += "\n\n"
             starts.append(len(text))
             text += p.text
-        srcs = {p.source for p in pages if p.source != "empty"}
+        srcs = {p.source for p in pages if p.source not in ("empty", "blank")}
         text_source = "native_pdf" if srcs <= {"native"} else ("ocr" if "ocr" in srcs else "multimodal")
         res = self.extract_text(text, filename=filename, source_bytes=data, text_source=text_source,
-                                page_starts=starts, page_count=len(pages), document_id=document_id)
+                                page_starts=starts, page_count=len(pages), document_id=document_id,
+                                read_issues=unread_pages(pages))
         res.log["read"] = {"pages": len(pages), "by_source": {s: sum(p.source == s for p in pages) for s in
-                                                                ("native", "multimodal", "ocr", "empty")},
+                                                                ("native", "multimodal", "ocr", "blank", "empty")},
                            "page_errors": {p.number: p.error for p in pages if p.error}}
         img = [p.usage for p in pages if p.usage]
         res.log["image_calls"] = len(img)
@@ -190,7 +208,8 @@ class Pipeline:
 
     def extract_text(self, text: str, *, filename: str, source_bytes: bytes | None = None,
                      text_source: str = "cuad_txt", page_starts: list[int] | None = None,
-                     page_count: int | None = None, document_id: str | None = None) -> Result:
+                     page_count: int | None = None, document_id: str | None = None,
+                     read_issues: list[Issue] | None = None) -> Result:
         t0 = time.perf_counter()
         source_bytes = source_bytes if source_bytes is not None else text.encode()
         document_id = document_id or hashlib.sha256(source_bytes).hexdigest()[:16]
@@ -201,7 +220,7 @@ class Pipeline:
         cl = clean(text)
         ctx = context(self.cfg.context, cl.text)
         system = self.base + ("\n\n" + ctx if ctx else "")
-        issues: list[Issue] = []
+        issues: list[Issue] = list(read_issues or [])
         raw = None
         if not cl.text.strip():
             lg["errors"].append("no readable text")
@@ -218,6 +237,9 @@ class Pipeline:
                     if not r2.error and len(repairable(check_structure(r2.data))) < len(todo):
                         raw, struct, lg["repaired"] = r2.data, check_structure(r2.data), True
                 issues += struct
+                if not isinstance(raw, dict):                      # audit fix: a JSON list/string crashed here
+                    lg["errors"].append("model answer is not a JSON object")
+                    raw = None
 
         t1 = time.perf_counter()
         if raw is None:                                            # nothing usable: say so, never guess
@@ -225,6 +247,9 @@ class Pipeline:
         else:
             loc = Locator(text, cl, page_starts)
             fields, merged = process([parse_answer(raw, resolve=False)], loc, "prefer_first")
+            for i in issues:                   # audit fix: a field the answer left out (or gave a bad status) was
+                if i.code in ("missing_field", "bad_status") and i.field in fields:   # reported as not_found
+                    fields[i.field] = _not_processed(i.field, f"model answer: {i.message}")
             mode = "remove" if text_source in NATIVE_SOURCES else "flag"     # Step 10 §8
             v = verify(fields, text, {k: m.unlocated_quotes for k, m in merged.items()}, mode=mode)
             fields = v.fields
@@ -257,6 +282,19 @@ class Pipeline:
         lg["llm_seconds"] = round(lg["llm_seconds"] + r.seconds, 3)
         _add_usage(lg, _usage(r))
         return r
+
+
+def unread_pages(pages: list[Page]) -> list[Issue]:
+    """Audit fix: a page that gave no text (all image readers failed, quota, or image reading switched off)
+    used to be dropped silently, and the contract could still be "accepted". Now it is a document-level
+    review flag that names the pages. "blank" pages (every image reader worked and found no text; 7 pages in
+    3 of 102 validation PDFs) are not flagged; a page is flagged when a reader failed or none was allowed."""
+    bad = [p.number for p in pages if p.source == "empty"]
+    if not bad:
+        return []
+    shown = ", ".join(map(str, bad[:20])) + (" …" if len(bad) > 20 else "")
+    return [Issue("document", "read", "unreadable_pages",
+                  f"{len(bad)} of {len(pages)} page(s) gave no text and were not analysed: page {shown}")]
 
 
 def _usage(r) -> dict:

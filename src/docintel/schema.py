@@ -1,4 +1,4 @@
-"""Output contract of the Contract Intelligence pipeline (schema v1.0.0).
+"""Output contract of the Contract Intelligence pipeline (schema v1.1.0).
 
 Design rules (see docs/01_task_definition.md for the reasoning):
 * Every one of the 41 CUAD categories is always present in the output, with an
@@ -25,7 +25,7 @@ from pydantic import BaseModel, ConfigDict, Field, create_model, model_validator
 
 from .categories import CATEGORIES, ValueType
 
-SCHEMA_VERSION = "1.0.0"
+SCHEMA_VERSION = "1.1.0"   # 1.1.0: flag code unreadable_pages (audit, 2026-12)
 
 
 class _Strict(BaseModel):
@@ -274,6 +274,7 @@ class FlagCode(str, Enum):
     NOT_PROCESSED = "not_processed"
     UNSUPPORTED_EVIDENCE = "unsupported_evidence"  # set by factual verification (Step 8)
     POSSIBLE_PROMPT_INJECTION = "possible_prompt_injection"  # text addressed to an AI inside the document (Step 10)
+    UNREADABLE_PAGES = "unreadable_pages"  # some pages gave no text: the document was not fully read (audit)
 
 
 class Flag(_Strict):
@@ -308,7 +309,7 @@ class Extensions(_Strict):
 
 
 class ContractExtraction(_Strict):
-    schema_version: Literal["1.0.0"] = SCHEMA_VERSION
+    schema_version: Literal["1.1.0"] = SCHEMA_VERSION
     document: DocumentInfo
     run: RunInfo
     fields: Fields  # type: ignore[valid-type]
